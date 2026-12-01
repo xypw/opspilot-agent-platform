@@ -1,11 +1,11 @@
-# OpsPilot
+# 电商售后智能助手
 
 当前本机默认使用Ollama；等待提示、异常响应、失败重试及政策单例验证见 [本地修复报告](reports/local-model-bugfix-20261022.md) 与 [运行说明](docs/local-model-runtime.md)。一条真实政策任务已通过但耗时约64秒，不代表通用效果或速度达标。历史账号/云端429记录及 [持久化链路](reports/persistent-stack-20261021.md) 保留，不混写评测口径。
 
 [![CI](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml/badge.svg)](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml)
 [![Release](https://img.shields.io/github/v/release/xypw/opspilot-agent-platform)](https://github.com/xypw/opspilot-agent-platform/releases/tag/v1.0.0)
 
-OpsPilot 是一个面向电商售后的 **订单感知 Agent + RAG + Java 业务服务**。用户可以在对话中同时询问订单事实和售后政策；Agent 按需调用订单查询与知识检索，再用已验证的结果回答。固定的订单查询和申请办理也提供直达页面与 API。
+在同一会话查询订单和售后政策，查看带原文与页码的回答。用户可以生成退货草稿，核对后提交正式申请。页面也提供直接办理入口。系统使用 LangGraph 编排工具调用，通过 RAG 检索政策，由 Spring Boot 校验业务规则。
 
 Python 服务负责 PDF 入库、检索、证据复核、引用及受控业务 API；Java Spring Boot 服务负责权威订单规则、事务和数据库写入。模型不能决定退货资格，也不能绕过用户确认。
 

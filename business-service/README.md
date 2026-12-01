@@ -1,12 +1,12 @@
-# OpsPilot Java 业务服务
+# 电商售后智能助手的 Java 业务服务
 
-`business-service` 是 OpsPilot 的 Java 后端模块，负责订单查询、退货资格判断、退货原因预审，以及退货草稿和正式申请的管理。
+`business-service` 是 电商售后智能助手的 Java 后端模块，负责订单查询、退货资格判断、退货原因预审，以及退货草稿和正式申请的管理。
 
 它使用 **Java 17、Spring Boot 3.5.16 和 Maven**。默认地址为 `http://127.0.0.1:8081`，通过 HTTP 向 Python 服务提供业务能力。
 
 ## 1. 在整个项目中的职责
 
-OpsPilot 面向电商售后与工单协作场景。Python 负责模型调用、RAG、工具调度和确认交互；Java 负责执行确定性的业务规则与业务写入。
+电商售后智能助手支持订单查询、退货办理与工单协作。Python 负责模型调用、RAG、工具调度和确认交互；Java 负责执行确定性的业务规则与业务写入。
 
 ```text
 用户 → Python API / Agent → Java HTTP 接口

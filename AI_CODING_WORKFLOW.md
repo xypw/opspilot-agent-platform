@@ -1,4 +1,4 @@
-# OpsPilot 的 AI Coding 工作流
+# 电商售后智能助手的 AI Coding 工作流
 
 这份记录说明开发者如何使用编码 Agent，而不是把“AI 辅助”写成一句无法验证的话。
 
@@ -37,7 +37,7 @@ FastAPI与真实LangGraph测试验证暂停、状态恢复、刷新和再次确�
 
 - 当前任务提示：本次需求、临时假设和验收条件。
 - `AGENTS.md`：跨任务稳定存在的架构边界、安全规则和测试命令。
-- LangGraph Checkpoint：OpsPilot运行期间某个用户会话的业务流程状态。
+- LangGraph Checkpoint：电商售后智能助手运行期间某个用户会话的业务流程状态。
 - 数据库：业务事实与幂等记录，不能被聊天记忆代替。
 - Skill：把已经稳定重复的执行流程封装为可调用能力。第一个项目级Skill是
   [opspilot-regression](.codex/skills/opspilot-regression/SKILL.md)，负责按改动边界选择测试并解释结果。

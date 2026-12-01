@@ -1,4 +1,4 @@
-"""OpsPilot API：证据问答、显式售后业务接口与历史 Agent 演示。"""
+"""电商售后智能助手的知识问答、业务办理与演示接口。"""
 
 from io import BytesIO
 from pathlib import Path
@@ -102,7 +102,7 @@ from portal_auth import build_auth_router
 from portal_api import build_portal_router
 
 app = FastAPI(
-    title="OpsPilot 售后知识与业务服务",
+    title="电商售后智能助手",
     description="/service 提供证据式知识问答、订单与退货接口；历史 Agent 图保留为实验入口。",
     version="0.1.0",
 )
