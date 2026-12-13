@@ -51,7 +51,7 @@ function portalHarness(responder, allControls=false) {
   });
   const el=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
   vm.runInNewContext(fs.readFileSync(require.resolve("./portal.js"),"utf8"),{
-    document:{getElementById:el,createElement:node,cookie:"opspilot_csrf=test-csrf",
+    document:{getElementById:el,createElement:node,cookie:"aftersales_csrf=test-csrf",
       querySelectorAll:selector=>allControls && selector==="button,input,textarea,select"?[...nodes.values()]:[]},
     window:{confirm:()=>false},
     sessionStorage:{removeItem(){}},FormData:class{},crypto:{randomUUID:()=>"unit-request-"+(++sequence)},
@@ -278,8 +278,8 @@ test("等待超时停止占用界面，但不假装取消服务端任务或自�
 });
 
 test("Cookie只取指定CSRF字段，不读取HttpOnly会话",()=>{
-  assert.equal(cookieValue("other=x; opspilot_csrf=unit-token", "opspilot_csrf"),"unit-token");
-  assert.equal(cookieValue("other=x","opspilot_csrf"),"");
+  assert.equal(cookieValue("other=x; aftersales_csrf=unit-token", "aftersales_csrf"),"unit-token");
+  assert.equal(cookieValue("other=x","aftersales_csrf"),"");
 });
 
 test("退出账号清除未发送文本、文件选择和外发授权，避免下个账号看到残留",async()=>{

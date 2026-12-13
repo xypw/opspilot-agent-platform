@@ -23,7 +23,7 @@ class AuthenticatedUser:
 
 
 _current_user: ContextVar[AuthenticatedUser | None] = ContextVar(
-    "opspilot_current_user", default=None
+    "aftersales_current_user", default=None
 )
 
 
@@ -32,24 +32,24 @@ def _local_values() -> dict:
 
 
 def auth_required() -> bool:
-    raw = os.getenv("OPSPILOT_AUTH_REQUIRED")
+    raw = os.getenv("AFTERSALES_AUTH_REQUIRED")
     if raw is None:
-        raw = _local_values().get("OPSPILOT_AUTH_REQUIRED", "true")
+        raw = _local_values().get("AFTERSALES_AUTH_REQUIRED", "true")
     return str(raw).strip().lower() in {"1", "true", "yes", "on"}
 
 
 def _configured_tokens() -> dict[str, AuthenticatedUser]:
-    raw = os.getenv("OPSPILOT_AUTH_TOKENS")
+    raw = os.getenv("AFTERSALES_AUTH_TOKENS")
     if raw is None:
-        raw = _local_values().get("OPSPILOT_AUTH_TOKENS", "")
+        raw = _local_values().get("AFTERSALES_AUTH_TOKENS", "")
     if not str(raw).strip():
         return {}
     try:
         data = json.loads(str(raw))
     except json.JSONDecodeError as error:
-        raise RuntimeError("OPSPILOT_AUTH_TOKENS 必须是合法 JSON。") from error
+        raise RuntimeError("AFTERSALES_AUTH_TOKENS 必须是合法 JSON。") from error
     if not isinstance(data, dict):
-        raise RuntimeError("OPSPILOT_AUTH_TOKENS 必须是 token 到用户信息的对象。")
+        raise RuntimeError("AFTERSALES_AUTH_TOKENS 必须是 token 到用户信息的对象。")
 
     result: dict[str, AuthenticatedUser] = {}
     for token, details in data.items():
@@ -68,9 +68,9 @@ def _configured_tokens() -> dict[str, AuthenticatedUser]:
 
 
 def _internal_service_token() -> str:
-    raw = os.getenv("OPSPILOT_INTERNAL_SERVICE_TOKEN")
+    raw = os.getenv("AFTERSALES_INTERNAL_SERVICE_TOKEN")
     if raw is None:
-        raw = _local_values().get("OPSPILOT_INTERNAL_SERVICE_TOKEN", "")
+        raw = _local_values().get("AFTERSALES_INTERNAL_SERVICE_TOKEN", "")
     return str(raw).strip()
 
 
@@ -89,7 +89,7 @@ def authenticate_request(request: Request) -> AuthenticatedUser:
         raise HTTPException(status_code=503, detail="服务端鉴权配置无效。") from None
     if not tokens or len(_internal_service_token()) < 16:
         raise HTTPException(status_code=503, detail="服务端鉴权配置不完整。")
-    if not request.headers.get("Authorization") and request.cookies.get("opspilot_session"):
+    if not request.headers.get("Authorization") and request.cookies.get("aftersales_session"):
         from portal_auth import authenticate_session
         return authenticate_session(request)
     scheme, _, credential = request.headers.get("Authorization", "").partition(" ")
@@ -105,7 +105,7 @@ def authenticate_service_request(request: Request) -> AuthenticatedUser:
     """浏览器售后入口只接受登录会话，旧调试 Bearer 不能替代账号登录。"""
     if not auth_required():
         return authenticate_request(request)  # 仅显式关闭鉴权的离线教学/测试模式。
-    if not request.cookies.get("opspilot_session"):
+    if not request.cookies.get("aftersales_session"):
         raise HTTPException(status_code=401, detail="请先登录后办理售后。")
     # 先核验部署配置；随后独立验证 Cookie，不能仅信任 Bearer 或中间件缓存身份。
     authenticate_request(request)
@@ -114,9 +114,9 @@ def authenticate_service_request(request: Request) -> AuthenticatedUser:
 
 
 def debug_enabled() -> bool:
-    raw = os.getenv("OPSPILOT_DEBUG_ENABLED")
+    raw = os.getenv("AFTERSALES_DEBUG_ENABLED")
     if raw is None:
-        raw = _local_values().get("OPSPILOT_DEBUG_ENABLED", "false")
+        raw = _local_values().get("AFTERSALES_DEBUG_ENABLED", "false")
     return str(raw).strip().lower() in {"1", "true", "yes", "on"}
 
 
@@ -147,5 +147,5 @@ def current_authorization_header() -> dict[str, str]:
         "Authorization": "Bearer " + (
             issue_business_identity(user.user_id)
             if user.token.startswith('portal:') else user.token),
-        "X-OpsPilot-Service-Token": internal_token,
+        "X-AfterSales-Service-Token": internal_token,
     }

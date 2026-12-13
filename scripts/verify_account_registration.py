@@ -34,7 +34,7 @@ def run(output=None):
         with httpx.Client(base_url='http://127.0.0.1:8011',trust_env=False,timeout=20) as admin, \
              httpx.Client(base_url='http://127.0.0.1:8011',trust_env=False,timeout=20) as a, \
              httpx.Client(base_url='http://127.0.0.1:8011',trust_env=False,timeout=20) as b:
-            admin.cookies.set('opspilot_session',admin_token);admin.cookies.set('opspilot_csrf',csrf)
+            admin.cookies.set('aftersales_session',admin_token);admin.cookies.set('aftersales_csrf',csrf)
             def check(label,condition):
                 rows.append({'check':label,'passed':bool(condition)})
                 if not condition:raise AssertionError(label)
@@ -48,7 +48,7 @@ def run(output=None):
             check('owned_order_java',a.get('/service/orders/'+own['demo_order_id']).status_code==200)
             check('foreign_order_java',b.get('/service/orders/'+own['demo_order_id']).status_code==404)
             check('no_admin_list',a.get('/auth/admin/users').status_code==403)
-            check('no_policy_upload',a.post('/documents/upload',headers={'X-CSRF-Token':a.cookies['opspilot_csrf']},
+            check('no_policy_upload',a.post('/documents/upload',headers={'X-CSRF-Token':a.cookies['aftersales_csrf']},
                 data={'title':'qa','document_id':'qa'},files={'file':('qa.pdf',b'not a pdf','application/pdf')}).status_code==403)
             check('admin_roles',{'admin','knowledge_admin'}<=set(admin.get('/auth/me').json()['roles']))
             listing=admin.get('/auth/admin/users')
@@ -61,7 +61,7 @@ def run(output=None):
             check('old_session_revoked',a.get('/auth/me').status_code==401)
             with httpx.Client(trust_env=False) as java:
                 token=issue_business_identity(own['user_id'])
-                headers={'Authorization':'Bearer '+token,'X-OpsPilot-Service-Token':_internal_service_token()}
+                headers={'Authorization':'Bearer '+token,'X-AfterSales-Service-Token':_internal_service_token()}
                 check('java_rejects_disabled',java.get('http://127.0.0.1:8081/api/orders/'+own['demo_order_id'],headers=headers).status_code==401)
                 forged=issue_business_identity(other['user_id'])
                 forged=forged.rsplit('.',1)[0]+'.invalid'

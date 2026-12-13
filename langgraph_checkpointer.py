@@ -1,4 +1,4 @@
-"""为 OpsPilot Agent 创建 LangGraph Checkpointer。"""
+"""为电商售后智能助手 Agent 创建 LangGraph Checkpointer。"""
 
 import os
 

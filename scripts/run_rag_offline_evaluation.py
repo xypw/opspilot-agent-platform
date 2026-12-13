@@ -95,7 +95,7 @@ def build_report() -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="复跑 OpsPilot 的离线 RAG 多阶段评测")
+    parser = argparse.ArgumentParser(description="复跑电商售后智能助手的离线 RAG 多阶段评测")
     parser.add_argument("--output", default=DEFAULT_REPORT, help="输出 JSON 报告路径")
     args = parser.parse_args()
     output = Path(args.output)

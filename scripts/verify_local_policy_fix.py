@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.smoke_customer_portal import create_database_connection,customer_username
 
-SCOPE="opspilot-local-policy-fix-20261022-v1"
+SCOPE="aftersales-local-policy-fix-20261022-v1"
 
 
 def valid_policy_result(result):
@@ -32,13 +32,13 @@ def valid_policy_result(result):
 
 def run(attempt):
     expected={"provider":"ollama","scope":SCOPE,"limit":"6","window":"86400"}
-    configured=json.loads(subprocess.check_output(["docker","exec","opspilot-api","python","-c",
-        "import os,json; print(json.dumps({'provider':os.getenv('OPSPILOT_MODEL_PROVIDER'),"
+    configured=json.loads(subprocess.check_output(["docker","exec","aftersales-api","python","-c",
+        "import os,json; print(json.dumps({'provider':os.getenv('AFTERSALES_MODEL_PROVIDER'),"
         "'scope':os.getenv('MODEL_RATE_LIMIT_SCOPE'),'limit':os.getenv('MODEL_RATE_LIMIT_REQUESTS'),"
         "'window':os.getenv('MODEL_RATE_LIMIT_WINDOW_SECONDS')}))"],text=True))
     if configured!=expected:raise RuntimeError("没有部署本批次本地硬预算，拒绝调用")
     quota=redis.Redis(host="127.0.0.1",port=6380,socket_timeout=3)
-    key="opspilot:model-quota:v1:"+hashlib.sha256(SCOPE.encode()).hexdigest()
+    key="aftersales:model-quota:v1:"+hashlib.sha256(SCOPE.encode()).hexdigest()
     used=int(quota.get(key) or 0)
     if used>=6:raise RuntimeError("本批6次已用完")
     target=ROOT/f"reports/local-policy-fix-20261022-attempt-{attempt}.json"
@@ -54,7 +54,7 @@ def run(attempt):
         try:
             with httpx.Client(base_url="http://127.0.0.1:8011",timeout=240,trust_env=False) as client:
                 def request(method,path,**kwargs):
-                    headers={"X-CSRF-Token":client.cookies.get("opspilot_csrf") or ""} if method!="GET" else {}
+                    headers={"X-CSRF-Token":client.cookies.get("aftersales_csrf") or ""} if method!="GET" else {}
                     return client.request(method,path,headers=headers,**kwargs)
                 response=request("POST","/auth/login",json={"username":username,"password":credentials[username]})
                 if response.status_code!=200:raise RuntimeError("本机登录失败，未发送模型问题")

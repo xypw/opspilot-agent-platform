@@ -47,7 +47,7 @@ class RedisModelRateLimiter:
             raise ValueError("模型限流配置无效")
         self.client = client
         # scope 是服务端配置的供应商账户别名，不是 API Key 或用户可控参数。
-        self.key = "opspilot:model-quota:v1:" + hashlib.sha256(scope.encode()).hexdigest()
+        self.key = os.getenv("AFTERSALES_REDIS_NAMESPACE", "aftersales") + ":model-quota:v1:" + hashlib.sha256(scope.encode()).hexdigest()
         self.limit = limit
         self.window_ms = window_seconds * 1000
 

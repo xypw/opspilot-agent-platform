@@ -28,7 +28,7 @@ class FixedEmbedding:
                      "显式设置 RUN_POSTGRES_INTEGRATION=true 后运行本机 PG 集成")
 class PostgresHybridIntegrationTests(unittest.TestCase):
     def setUp(self):
-        self.schema = "opspilot_hybrid_it_" + uuid.uuid4().hex
+        self.schema = "aftersales_hybrid_it_" + uuid.uuid4().hex
         self.url = load_database_url()
         if urlsplit(self.url).hostname not in {"127.0.0.1", "localhost", "::1"}:
             self.skipTest("此集成测试只允许本机 PostgreSQL")
@@ -45,7 +45,7 @@ class PostgresHybridIntegrationTests(unittest.TestCase):
 
     def cleanup(self):
         # 只删除当前测试随机创建的 schema；名字由本类生成，不接受外部参数。
-        assert self.schema.startswith("opspilot_hybrid_it_") and len(self.schema) == 51
+        assert self.schema.startswith("aftersales_hybrid_it_") and len(self.schema) == 51
         with psycopg.connect(self.url) as connection:
             connection.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(self.schema)))
 

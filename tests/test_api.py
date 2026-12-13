@@ -33,7 +33,7 @@ class ApiTests(unittest.TestCase):
     def test_health(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"status": "ok", "service": "opspilot"})
+        self.assertEqual(response.json(), {"status": "ok", "service": "aftersales"})
 
     def test_interactive_docs(self):
         response = self.client.get("/docs")

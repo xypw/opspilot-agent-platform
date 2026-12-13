@@ -42,7 +42,7 @@ class FakeGateway:
 
 class ServiceApiTests(unittest.TestCase):
     def setUp(self):
-        self.auth = patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"})
+        self.auth = patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"})
         self.auth.start()
         self.addCleanup(self.auth.stop)
         self.gateway = FakeGateway()
@@ -115,11 +115,11 @@ class ServiceApiTests(unittest.TestCase):
 
     def test_explicit_business_route_requires_authentication(self):
         with patch.dict(os.environ, {
-            "OPSPILOT_AUTH_REQUIRED": "true",
-            "OPSPILOT_AUTH_TOKENS": json.dumps({
+            "AFTERSALES_AUTH_REQUIRED": "true",
+            "AFTERSALES_AUTH_TOKENS": json.dumps({
                 "test-token-0000000000001": {"user_id": "U-1001", "roles": ["customer"]},
             }),
-            "OPSPILOT_INTERNAL_SERVICE_TOKEN": "test-internal-token-0000001",
+            "AFTERSALES_INTERNAL_SERVICE_TOKEN": "test-internal-token-0000001",
         }):
             response = self.client.get("/service/orders/O-2001")
             bearer = self.client.get("/service/orders/O-2001", headers={

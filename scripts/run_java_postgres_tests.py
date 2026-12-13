@@ -27,7 +27,7 @@ def run(maven: str) -> int:
     database = unquote(parsed.path.lstrip("/"))
     if not re.fullmatch(r"[a-zA-Z0-9_]+", database):
         raise ValueError("不支持的数据库名称")
-    schema = "opspilot_java_it_" + uuid.uuid4().hex
+    schema = "aftersales_java_it_" + uuid.uuid4().hex
     environment = dict(os.environ)
     for name in list(environment):
         if name.upper().endswith(("_API_KEY", "_TOKEN", "_TOKENS")):
@@ -39,7 +39,7 @@ def run(maven: str) -> int:
         "POSTGRES_PASSWORD": unquote(parsed.password or ""),
     })
     # 显式给测试 Spring 上下注入隔离库；不依赖开发机资源扫描/外部配置的默认值。
-    environment["SPRING_APPLICATION_JSON"] = json.dumps({"opspilot": {"return-store": {
+    environment["SPRING_APPLICATION_JSON"] = json.dumps({"aftersales": {"return-store": {
         "jdbc-url": environment["BUSINESS_DATABASE_URL"],
         "username": environment["POSTGRES_USER"],
         "password": environment["POSTGRES_PASSWORD"],
@@ -59,7 +59,7 @@ def run(maven: str) -> int:
         print(log.read_text(encoding="utf-8", errors="replace")[-9000:])
         return result.returncode
     finally:
-        if not re.fullmatch(r"opspilot_java_it_[a-f0-9]{32}", schema):
+        if not re.fullmatch(r"aftersales_java_it_[a-f0-9]{32}", schema):
             raise RuntimeError("拒绝清理不属于本轮测试的 schema")
         with psycopg.connect(url, connect_timeout=5, options="-c lock_timeout=5000") as connection:
             connection.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))

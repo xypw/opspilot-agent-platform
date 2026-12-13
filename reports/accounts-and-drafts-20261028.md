@@ -19,7 +19,7 @@
 
 ## 部署与复现
 
-应用迁移005，旧数据不删除；原镜像保留为 `opspilot-api:before-accounts-20261028` 与 `opspilot-business-service:before-accounts-20261028`。最终API/Java镜像复用原运行镜像依赖与本地Maven缓存增量构建，未清空数据卷。首次常规构建遇到浮动基础镜像与缺少离线Surefire组件后停止，改用本机已完整缓存的Maven构建；没有因此跳过实际Java测试。
+应用迁移005，旧数据不删除；原镜像保留为 `aftersales-api:before-accounts-20261028` 与 `aftersales-business-service:before-accounts-20261028`。最终API/Java镜像复用原运行镜像依赖与本地Maven缓存增量构建，未清空数据卷。首次常规构建遇到浮动基础镜像与缺少离线Surefire组件后停止，改用本机已完整缓存的Maven构建；没有因此跳过实际Java测试。
 
 离线命令沿用README隔离环境，再运行 `python -m unittest discover -s tests` 与 `node --test static/demo.test.cjs static/service.test.cjs static/portal.test.cjs`。PG显式设置 `RUN_PORTAL_POSTGRES_INTEGRATION=1`；每项随机schema并只清理本项schema。
 

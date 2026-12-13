@@ -12,11 +12,11 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY . .
 
-RUN useradd --create-home --uid 10001 opspilot \
-    && mkdir -p /home/opspilot/.cache/fastembed \
-    && chown -R opspilot:opspilot /app /home/opspilot/.cache
+RUN useradd --create-home --uid 10001 aftersales \
+    && mkdir -p /home/aftersales/.cache/fastembed \
+    && chown -R aftersales:aftersales /app /home/aftersales/.cache
 
-USER opspilot
+USER aftersales
 
 EXPOSE 8011
 

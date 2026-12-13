@@ -59,8 +59,8 @@ def _run_checks():
                 other.post('/auth/login',json={'username':name,'password':credentials[name]}).raise_for_status()
                 check('foreign_source_hidden',other.get(path+'/turns/'+ids[0]).status_code==404)
                 check('foreign_cursor_hidden',other.get(path).status_code==404)
-                other.post('/auth/logout',headers={'X-CSRF-Token':other.cookies.get('opspilot_csrf')})
-            client.post('/auth/logout',headers={'X-CSRF-Token':client.cookies.get('opspilot_csrf')})
+                other.post('/auth/logout',headers={'X-CSRF-Token':other.cookies.get('aftersales_csrf')})
+            client.post('/auth/logout',headers={'X-CSRF-Token':client.cookies.get('aftersales_csrf')})
         assets=str(ROOT/'.models/memory-bge')
         os.environ['MEMORY_EMBEDDING_PATH']=assets
         service=ConversationMemory(cached_embedder(assets));indexed=0

@@ -1,4 +1,4 @@
-"""从命令行批量运行 OpsPilot Agent 评测集。"""
+"""从命令行批量运行电商售后智能助手 Agent 评测集。"""
 
 import argparse
 import sys
@@ -44,7 +44,7 @@ def build_report_cases_file(cases_path: Path) -> str:
 
 def parse_args() -> argparse.Namespace:
     """解析评测文件、模型模式和运行环境；默认完全离线。"""
-    parser = argparse.ArgumentParser(description="运行 OpsPilot Agent 批量评测")
+    parser = argparse.ArgumentParser(description="运行电商售后智能助手 Agent 批量评测")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_FILE)
     parser.add_argument("--mode", choices=("mock", "live"), default="mock")
     parser.add_argument(

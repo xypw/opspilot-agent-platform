@@ -20,7 +20,7 @@ $env:REDIS_URL=' '
 $env:TICKET_REPOSITORY_BACKEND='memory'
 $env:KNOWLEDGE_STORE_BACKEND='memory'
 $env:ORDER_QUERY_BACKEND='memory'
-$env:OPSPILOT_AUTH_REQUIRED='false'
+$env:AFTERSALES_AUTH_REQUIRED='false'
 $env:MODEL_RATE_LIMIT_REQUESTS='0'
 $env:RUN_REDIS_RATE_LIMIT_INTEGRATION='1'
 .\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_langgraph_checkpointer tests.test_runtime_boundaries tests.test_model_rate_limit tests.test_retry_policy tests.test_agent_graph tests.test_auth_boundary tests.test_service_api -q

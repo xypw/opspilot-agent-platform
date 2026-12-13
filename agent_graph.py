@@ -1,4 +1,4 @@
-"""OpsPilot 的 LangGraph Agent：模型选工具，图负责执行和安全状态转换。
+"""电商售后智能助手的 LangGraph Agent：模型选工具，图负责执行和安全状态转换。
 
 模型不能直接改工单。它只能提出 request_priority_change；图会暂停等待用户确认，
 然后由受控的 PendingActionStore 执行一次写操作。

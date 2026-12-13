@@ -26,7 +26,7 @@ $env:OLLAMA_MODEL='qwen3-vl:4b'
 
 Compose 将 `.models/context-tokenizer` 和 `.models/memory-bge` 只读挂载到API。Python直接启动时，另配置 `QWEN_TOKENIZER_PATH` 与 `MEMORY_EMBEDDING_PATH` 为对应本机绝对目录。新部署按README初始化账号和003/004迁移；已有数据卷执行初始化脚本只补缺失表，不重置账号。
 
-默认Compose使用 `OPSPILOT_MODEL_PROVIDER=ollama`，通过 `host.docker.internal:11434` 访问Windows宿主机；Python直跑默认 `http://127.0.0.1:11434`。地址与模型只由服务端配置，用户不能传入模型URL。
+默认Compose使用 `AFTERSALES_MODEL_PROVIDER=ollama`，通过 `host.docker.internal:11434` 访问Windows宿主机；Python直跑默认 `http://127.0.0.1:11434`。地址与模型只由服务端配置，用户不能传入模型URL。
 
 - 仍通过本机HTTP API调用，不向智谱外发、不使用云端Key、不自动切换供应商。模型未运行时明确失败，不回退模拟回答。
 - 工具选择、图片观察和证据审查均接入本地模型；问候和缺编号指引不必请求模型。本地模式禁用旧SiliconFlow Key对应的云端重排，保留检索和RRF。

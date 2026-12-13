@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-os.environ["OPSPILOT_AUTH_REQUIRED"] = "false"
+os.environ["AFTERSALES_AUTH_REQUIRED"] = "false"
 
 from order_query_factory import build_order_query, build_return_eligibility_query
 from return_draft_client import JavaReturnDraftGateway

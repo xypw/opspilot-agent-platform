@@ -2,7 +2,7 @@
 
 ## 部署范围
 
-仅通过现有构建缓存重建并替换 API 应用；Java、PostgreSQL、Redis 和原有数据卷保持不变，沿用现有鉴权配置。更新前镜像保留为 `opspilot-api:before-runtime-20260924`，未清空数据库或 Redis。没有请求外部模型。
+仅通过现有构建缓存重建并替换 API 应用；Java、PostgreSQL、Redis 和原有数据卷保持不变，沿用现有鉴权配置。更新前镜像保留为 `aftersales-api:before-runtime-20260924`，未清空数据库或 Redis。没有请求外部模型。
 
 本机入口：`http://127.0.0.1:8011/demo`；业务页面：`http://127.0.0.1:8011/service`。
 
@@ -35,8 +35,8 @@ docker compose exec -T api python scripts/smoke_deployed_runtime.py --allow-demo
 生产镜像排除了 `tests` 目录，容器内额外复测时只复制一个测试文件到 `/tmp`：
 
 ```powershell
-docker cp tests/test_model_rate_limit.py opspilot-api:/tmp/test_model_rate_limit.py
-docker exec -e PYTHONPATH=/app:/tmp -e RUN_REDIS_RATE_LIMIT_INTEGRATION=1 -e RATE_LIMIT_TEST_REDIS_URL=redis://redis:6379/0 opspilot-api python -m unittest test_model_rate_limit.RedisRateLimitIntegrationTests -q
+docker cp tests/test_model_rate_limit.py aftersales-api:/tmp/test_model_rate_limit.py
+docker exec -e PYTHONPATH=/app:/tmp -e RUN_REDIS_RATE_LIMIT_INTEGRATION=1 -e RATE_LIMIT_TEST_REDIS_URL=redis://redis:6379/0 aftersales-api python -m unittest test_model_rate_limit.RedisRateLimitIntegrationTests -q
 ```
 
 这些结果验证部署、身份、业务写入和请求限额，不是模型效果或吞吐量基准。

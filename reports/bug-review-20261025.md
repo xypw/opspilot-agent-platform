@@ -2,7 +2,7 @@
 
 ## 范围
 
-收拢此前尚未提交的账号门户、图片问答、本地 Ollama、会话上下文与恢复功能，并审查其边界。本轮未修改 Java 业务规则或 TracePilot，未调用本地/云端大模型，未下载依赖，未重建或部署应用。
+收拢此前尚未提交的账号门户、图片问答、本地 Ollama、会话上下文与恢复功能，并审查其边界。本轮未修改 Java 业务规则或 Java 故障排查与补丁验证助手，未调用本地/云端大模型，未下载依赖，未重建或部署应用。
 
 ## 已复现并修复
 
@@ -40,8 +40,8 @@ $env:REDIS_URL=' '
 $env:TICKET_REPOSITORY_BACKEND='memory'
 $env:ORDER_QUERY_BACKEND='memory'
 $env:KNOWLEDGE_STORE_BACKEND='memory'
-$env:OPSPILOT_AUTH_REQUIRED='false'
-$env:OPSPILOT_MODEL_PROVIDER='zhipu'
+$env:AFTERSALES_AUTH_REQUIRED='false'
+$env:AFTERSALES_MODEL_PROVIDER='zhipu'
 $env:MODEL_RATE_LIMIT_REQUESTS='0'
 $env:SILICONFLOW_API_KEY=' '
 $env:RUN_REDIS_INTEGRATION='0'
@@ -58,6 +58,6 @@ node --test static/demo.test.cjs static/service.test.cjs static/portal.test.cjs
 
 ## 简历与未覆盖项
 
-简历只补充已存在的账号/历史、多模态、本地模型、有界上下文与源文追溯，不改个人信息、毕业年份及 TracePilot 原表述；历史新冻结集 16/20、旧回归 20/20 保持原口径。一页 DOCX 已本地渲染并逐页检查，再交付对应 PDF，个人文件不进入仓库。
+简历只补充已存在的账号/历史、多模态、本地模型、有界上下文与源文追溯，不改个人信息、毕业年份及 Java 故障排查与补丁验证助手 原表述；历史新冻结集 16/20、旧回归 20/20 保持原口径。一页 DOCX 已本地渲染并逐页检查，再交付对应 PDF，个人文件不进入仓库。
 
 本次审查不是完整渗透测试，也不能证明全部并发故障已消除；未新增真实模型任务成功率。图片 token 仍需后端超窗拒绝兜底，摘要仍可能损失信息，会话内语义召回不是跨会话长期记忆。应用部署和真实浏览器验收未在本轮重跑。

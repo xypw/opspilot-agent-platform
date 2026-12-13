@@ -1,4 +1,4 @@
-"""根据 REDIS_URL 选择 OpsPilot 的状态仓库实现。"""
+"""根据 REDIS_URL 选择电商售后智能助手的状态仓库实现。"""
 
 import os
 from dataclasses import dataclass
@@ -68,6 +68,7 @@ def build_runtime_stores(
         return RuntimeStores(action_store, run_store, repository, redis_enabled=False)
 
     client = create_redis_client(url)
-    action_store = RedisPendingActionStore(client, ticket_repository=repository)
-    run_store = RedisAgentRunStore(client, action_store)
+    namespace = os.getenv("AFTERSALES_REDIS_NAMESPACE", "aftersales")
+    action_store = RedisPendingActionStore(client, namespace=namespace, ticket_repository=repository)
+    run_store = RedisAgentRunStore(client, action_store, namespace=namespace)
     return RuntimeStores(action_store, run_store, repository, redis_enabled=True)

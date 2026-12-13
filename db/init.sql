@@ -1,4 +1,4 @@
--- OpsPilot 的本地 PostgreSQL 初始化脚本。
+-- 电商售后智能助手的本地 PostgreSQL 初始化脚本。
 -- Docker 只会在空数据卷的首次启动时执行本文件。
 
 CREATE EXTENSION IF NOT EXISTS vector;

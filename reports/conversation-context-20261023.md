@@ -20,8 +20,8 @@
 在隔离内存配置中运行：
 
 ```powershell
-$env:OPSPILOT_AUTH_REQUIRED='false'
-$env:OPSPILOT_DEBUG_ENABLED='true'
+$env:AFTERSALES_AUTH_REQUIRED='false'
+$env:AFTERSALES_DEBUG_ENABLED='true'
 $env:REDIS_URL=' '
 $env:TICKET_REPOSITORY_BACKEND='memory'
 $env:ORDER_QUERY_BACKEND='memory'

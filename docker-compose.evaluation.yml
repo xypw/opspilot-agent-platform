@@ -16,3 +16,15 @@ services:
   api:
     container_name: !reset null
     ports: !override []
+
+# 本机业务数据卷不参与评测。
+volumes:
+  aftersales_postgres_data:
+    name: ${COMPOSE_PROJECT_NAME}_postgres_data
+    external: false
+  aftersales_redis_data:
+    name: ${COMPOSE_PROJECT_NAME}_redis_data
+    external: false
+  aftersales_model_cache:
+    name: ${COMPOSE_PROJECT_NAME}_model_cache
+    external: false

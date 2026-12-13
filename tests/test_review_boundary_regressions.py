@@ -28,10 +28,10 @@ DESTINATION = {"chunk_id": "refund-destination", "title": "退款政策", "page"
 COMPOUND_QUESTION = "退款多久到账，退回哪个账户？"
 TOKEN = "offline-review-customer-token"
 AUTH_ENV = {
-    "OPSPILOT_AUTH_REQUIRED": "true",
-    "OPSPILOT_DEBUG_ENABLED": "true",
-    "OPSPILOT_AUTH_TOKENS": json.dumps({TOKEN: {"user_id": "U-1002", "roles": ["customer", "developer"]}}),
-    "OPSPILOT_INTERNAL_SERVICE_TOKEN": "offline-review-internal-token",
+    "AFTERSALES_AUTH_REQUIRED": "true",
+    "AFTERSALES_DEBUG_ENABLED": "true",
+    "AFTERSALES_AUTH_TOKENS": json.dumps({TOKEN: {"user_id": "U-1002", "roles": ["customer", "developer"]}}),
+    "AFTERSALES_INTERNAL_SERVICE_TOKEN": "offline-review-internal-token",
 }
 
 
@@ -89,7 +89,7 @@ class DeploymentTicketBoundaryTests(unittest.TestCase):
             self.assertIn(enabled_tool, system)
         self.assertEqual(messages[1]["content"], "查询工单 T-1003，并把优先级改为 high")
 
-    @patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"})
+    @patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"})
     def test_offline_prompt_retains_legacy_ticket_instructions(self):
         system = build_initial_messages()[0]["content"]
         self.assertIn("工单查询使用 query_ticket", system)
@@ -142,7 +142,7 @@ class DeploymentTicketBoundaryTests(unittest.TestCase):
         self.repository.change_priority.assert_not_called()
 
     def _create_legacy_checkpoint(self):
-        with patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"}):
+        with patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"}):
             response = start_agent_graph(self.graph, AgentGraphStartRequest(
                 thread_id="legacy-ticket", message="把工单 T-1003 优先级改为 high", mode="mock",
             ), user_id="U-1002")
@@ -176,7 +176,7 @@ class DeploymentTicketBoundaryTests(unittest.TestCase):
         self.repository.change_priority.assert_not_called()
 
     def test_completed_ticket_checkpoint_is_hidden_after_auth_enabled(self):
-        with patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"}):
+        with patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"}):
             response = start_agent_graph(self.graph, AgentGraphStartRequest(
                 thread_id="legacy-query", message="查询工单 T-1003", mode="mock",
             ), user_id="U-1002")
@@ -184,7 +184,7 @@ class DeploymentTicketBoundaryTests(unittest.TestCase):
         with patch.dict(os.environ, AUTH_ENV), self.assertRaises(PermissionError):
             get_agent_graph_state(self.graph, "legacy-query", user_id="U-1002")
 
-    @patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"})
+    @patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"})
     def test_offline_ticket_teaching_flow_still_executes_after_confirmation(self):
         self._create_legacy_checkpoint()
         state = self.graph.invoke(Command(resume={"approved": True}),
@@ -193,7 +193,7 @@ class DeploymentTicketBoundaryTests(unittest.TestCase):
         self.repository.change_priority.assert_called_once_with("T-1003", "high")
 
 
-@patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"})
+@patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"})
 class GroundedAnswerBoundaryTests(unittest.TestCase):
     def test_final_model_cannot_replace_verified_three_days_with_24_hours(self):
         graph = build_agent_graph(

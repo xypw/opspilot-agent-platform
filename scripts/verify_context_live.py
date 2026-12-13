@@ -100,7 +100,7 @@ def run(selected):
 def run_reserved(selected, ledger, saved, report, report_file):
     from ollama_gateway import ollama_chat
     from model_runtime import ollama_configuration
-    os.environ.update(OPSPILOT_MODEL_PROVIDER='ollama', OLLAMA_BASE_URL='http://127.0.0.1:11434',
+    os.environ.update(AFTERSALES_MODEL_PROVIDER='ollama', OLLAMA_BASE_URL='http://127.0.0.1:11434',
                       OLLAMA_MODEL='qwen3-vl:4b', QWEN_TOKENIZER_PATH=str(ROOT/'.models/context-tokenizer'),
                       REDIS_URL='redis://127.0.0.1:6380/0', MODEL_RATE_LIMIT_REQUESTS='12',
                       MODEL_RATE_LIMIT_WINDOW_SECONDS='86400', MODEL_RATE_LIMIT_SCOPE='context-calibration-20261023')

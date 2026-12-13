@@ -68,8 +68,8 @@ def run(verify_restart=False):
 
     def request(client, method, path, expected=200, **kwargs):
         headers = dict(kwargs.pop("headers", {}))
-        if method != "GET" and client.cookies.get("opspilot_csrf"):
-            headers["X-CSRF-Token"] = client.cookies.get("opspilot_csrf")
+        if method != "GET" and client.cookies.get("aftersales_csrf"):
+            headers["X-CSRF-Token"] = client.cookies.get("aftersales_csrf")
         response = client.request(method, path, headers=headers, **kwargs)
         if response.status_code != expected:
             raise AssertionError(f"{method} {path}: expected {expected}, got {response.status_code}; {response.text[:300]}")
@@ -184,9 +184,9 @@ def run(verify_restart=False):
             with create_database_connection() as db:
                 count=db.execute("SELECT COUNT(*) FROM return_applications WHERE order_id=%s",(order_id,)).fetchone()[0]
             check("one_business_write",count==1)
-            old_cookie=customer.cookies.get("opspilot_session")
+            old_cookie=customer.cookies.get("aftersales_session")
             request(customer,"POST","/auth/logout")
-            request(customer,"GET","/auth/me",expected=401,headers={"Cookie":"opspilot_session="+old_cookie})
+            request(customer,"GET","/auth/me",expected=401,headers={"Cookie":"aftersales_session="+old_cookie})
             check("logout_revokes_old_session",True)
             request(customer,"POST","/auth/login",json={"username":primary,"password":credentials[primary]})
             check("history_survives_relogin",len(request(customer,"GET",path)["turns"])==6)

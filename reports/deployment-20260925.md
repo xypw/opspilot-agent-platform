@@ -2,7 +2,7 @@
 
 ## 最新结果：9/26 格式纠正与问题粒度修正已部署
 
-最后镜像为 `sha256:a36fa4929b6e934845aea25dd06245b2d3665c613ba89d8aaa297b531bcf4f4f`，前一版本保留为 `opspilot-api:before-format-retry-20260926`。最终 `evidence_review.py` 源码 SHA-256 为 `dc5725fd4c1d77abffdd09b09137f3ad8c956146161cf4e1011b79f465077e75`，已在容器内核对。
+最后镜像为 `sha256:a36fa4929b6e934845aea25dd06245b2d3665c613ba89d8aaa297b531bcf4f4f`，前一版本保留为 `aftersales-api:before-format-retry-20260926`。最终 `evidence_review.py` 源码 SHA-256 为 `dc5725fd4c1d77abffdd09b09137f3ad8c956146161cf4e1011b79f465077e75`，已在容器内核对。
 
 - 仅 API 再次使用缓存重建；Java、数据库、Redis 和数据卷保持不变，四个容器均 healthy。
 - 最终镜像业务冒烟再次通过：页面、鉴权/订单归属、错误快照 409、重复确认返回同一申请、共享配额和过期恢复。仍使用原 SUBMITTED 演示草稿，未冒称首次创建。
@@ -15,7 +15,7 @@
 已部署代码提交 `482c59b17811fab59cb846cd33294211f4ec7d8c`。仅重建 API 应用，依赖安装使用缓存；保留原鉴权配置，Java、PostgreSQL、Redis 容器及数据卷未重建。四个服务均为 healthy。
 
 - 新 API 镜像：`sha256:98e6fd746e56553777f5fe4d931694f2974371f42425c8917cbb96b37be8a68f`。
-- 旧镜像保留为 `opspilot-api:before-evidence-20260925`，原 ID 为 `sha256:e91c1d4649ff827f6a67c951e34c4db3dc454676a5f2754a082e658524b6081c`。
+- 旧镜像保留为 `aftersales-api:before-evidence-20260925`，原 ID 为 `sha256:e91c1d4649ff827f6a67c951e34c4db3dc454676a5f2754a082e658524b6081c`。
 - 容器内 `evidence_review.py`、`evidence_support.py`、`evidence_holdout_evaluation.py` 的 SHA-256 与本地已提交源码一致。
 - 本机入口：`http://127.0.0.1:8011/demo`；业务页面：`http://127.0.0.1:8011/service`。
 
@@ -37,7 +37,7 @@
 复现（需先配置鉴权并启动已有服务；写入授权只针对虚构演示订单）：
 
 ```powershell
-docker exec opspilot-api python scripts/smoke_deployed_runtime.py --allow-demo-write
+docker exec aftersales-api python scripts/smoke_deployed_runtime.py --allow-demo-write
 node --test static/demo.test.cjs static/service.test.cjs
 .\.venv\Scripts\python.exe -X utf8 scripts/run_agent_evaluation.py --mode mock --runtime isolated --output output/evaluation/<新报告名>.json
 .\.venv\Scripts\python.exe -X utf8 scripts/check_agent_regression.py --baseline reports/agent-v2-offline-20260923.json --current output/evaluation/<新报告名>.json

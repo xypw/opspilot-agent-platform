@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--allow-demo-write", action="store_true")
     args = parser.parse_args()
     result = {}
-    configured = json.loads(os.environ["OPSPILOT_AUTH_TOKENS"])
+    configured = json.loads(os.environ["AFTERSALES_AUTH_TOKENS"])
     token = next(key for key, value in configured.items() if value["user_id"] == "U-1001")
     with httpx.Client(base_url="http://127.0.0.1:8011", trust_env=False, timeout=15) as client:
         for path in ("/health", "/demo", "/service", "/openapi.json"):

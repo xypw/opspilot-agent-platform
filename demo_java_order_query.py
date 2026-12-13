@@ -1,6 +1,6 @@
 """真实 HTTP 联调：Python -> 本机 Java；使用虚构订单，模型请求次数为 0。
 
-先启动 business-service，再从 OpsPilot 目录运行本文件。
+先启动 business-service，再从电商售后智能助手目录运行本文件。
 这是客户端演示，尚未替换 /chat 或 tool_executor 的默认内存订单工具。
 """
 

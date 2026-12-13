@@ -12,11 +12,11 @@ FROM ${IMAGE_REGISTRY}/library/eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
-RUN addgroup -S opspilot && adduser -S opspilot -G opspilot
+RUN addgroup -S aftersales && adduser -S aftersales -G aftersales
 
 COPY --from=build /workspace/target/business-service-0.1.0.jar app.jar
 
-USER opspilot
+USER aftersales
 
 EXPOSE 8081
 

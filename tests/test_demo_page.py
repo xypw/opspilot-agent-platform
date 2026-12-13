@@ -30,7 +30,7 @@ class DemoPageTests(unittest.TestCase):
     def test_legacy_debug_page_retains_explicit_confirmation(self):
         client = TestClient(app)
         # 离线教学模式检查旧页面结构；部署权限另有角色和默认关闭回归。
-        with patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED":"false"}):
+        with patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED":"false"}):
             page = client.get("/demo/legacy")
         self.assertEqual(page.status_code, 200)
         self.assertIn('id="approval-details"', page.text)

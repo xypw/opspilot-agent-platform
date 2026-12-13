@@ -16,7 +16,7 @@
   pageshow重新校验，避免浏览器返回缓存页面继续展示操作区。
 - 门户未登录时隐藏直接售后链接；开发调试链接完全从用户页面移除。
 - 调试页、原始 /agent-graph 接口、OpenAPI/Swagger/ReDoc默认关闭。
-  必须显式设置 OPSPILOT_DEBUG_ENABLED=true 且具备独立 developer 角色才可访问；
+  必须显式设置 AFTERSALES_DEBUG_ENABLED=true 且具备独立 developer 角色才可访问；
   knowledge_admin 不自动获得该权限。正常会话在进程内调用图函数，不依赖原始调试HTTP接口。
 - 普通用户不展示政策上传表单；服务端 knowledge_admin 校验保留。
 
@@ -35,5 +35,5 @@
   身份隔离、确认前无业务写入及重复确认幂等。
 - API已更新且健康，原数据库、Redis及数据卷保留。
   从已备份应用镜像无网络复制代码更新，未下载依赖。
-  回退镜像：opspilot-api:before-service-auth-20261022。
+  回退镜像：aftersales-api:before-service-auth-20261022。
 - 本轮未运行完整全量回归；模型均为模拟模式，不代表真实识图效果。

@@ -47,12 +47,12 @@ def run(business_only=False):
     if saved.get("redis_scope"):
         # 部署验收专用覆盖文件使全部本地模型入口共用剩余12次硬上限。
         expected={"scope":saved["redis_scope"],"limit":"12","window":"86400"}
-        configured=json.loads(subprocess.check_output(["docker","exec","opspilot-api","python","-c",
+        configured=json.loads(subprocess.check_output(["docker","exec","aftersales-api","python","-c",
             "import os,json; print(json.dumps({'scope':os.getenv('MODEL_RATE_LIMIT_SCOPE'),"
             "'limit':os.getenv('MODEL_RATE_LIMIT_REQUESTS'),'window':os.getenv('MODEL_RATE_LIMIT_WINDOW_SECONDS')}))"],text=True))
         if configured!=expected:raise RuntimeError("部署未启用本批次硬预算，停止验收")
         quota_client=redis.Redis(host="127.0.0.1",port=6380,socket_timeout=3)
-        quota_key="opspilot:model-quota:v1:"+hashlib.sha256(saved["redis_scope"].encode()).hexdigest()
+        quota_key="aftersales:model-quota:v1:"+hashlib.sha256(saved["redis_scope"].encode()).hexdigest()
     def attempts():
         nonlocal charged
         if quota_client is not None:
@@ -78,7 +78,7 @@ def run(business_only=False):
         def request(method,path,**kwargs):
             headers=kwargs.pop("headers",{})
             if method!="GET":
-                headers["X-CSRF-Token"]=client.cookies.get("opspilot_csrf") or ""
+                headers["X-CSRF-Token"]=client.cookies.get("aftersales_csrf") or ""
             return client.request(method,path,headers=headers,**kwargs)
         login=request("POST","/auth/login",json={"username":username,"password":credentials[username]})
         if login.status_code!=200:raise RuntimeError("本机登录失败，未发送模型问题")

@@ -23,7 +23,7 @@ class PortalPostgresIntegrationTests(unittest.TestCase):
         self.url = load_database_url()
         if urlsplit(self.url).hostname not in {"127.0.0.1", "localhost", "::1"}:
             self.skipTest("只允许本机PostgreSQL")
-        self.schema = "opspilot_portal_it_" + uuid4().hex
+        self.schema = "aftersales_portal_it_" + uuid4().hex
         with psycopg.connect(self.url, connect_timeout=5) as db:
             db.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(self.schema)))
         self.addCleanup(self.cleanup)
@@ -37,7 +37,7 @@ class PortalPostgresIntegrationTests(unittest.TestCase):
         return psycopg.connect(self.url, connect_timeout=5, options=f"-c search_path={self.schema},public")
 
     def cleanup(self):
-        self.assertRegex(self.schema, r"^opspilot_portal_it_[a-f0-9]{32}$")
+        self.assertRegex(self.schema, r"^aftersales_portal_it_[a-f0-9]{32}$")
         with psycopg.connect(self.url, connect_timeout=5) as db:
             db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(self.schema)))
 

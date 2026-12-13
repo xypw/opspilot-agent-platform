@@ -19,8 +19,8 @@ def issue_business_identity(user_id: str) -> str:
     header = encode(b'{"alg":"HS256","typ":"JWT"}')
     now = int(time.time())
     payload = encode(json.dumps({'sub':user_id,'iat':now,'exp':now+30,
-                                 'iss':'opspilot-portal','aud':'opspilot-business'},separators=(',',':')).encode())
+                                 'iss':'aftersales-portal','aud':'aftersales-business'},separators=(',',':')).encode())
     data = header+'.'+payload
-    key = hmac.new(secret.encode(),b'opspilot-portal-identity-v1',hashlib.sha256).digest()
+    key = hmac.new(secret.encode(),b'aftersales-portal-identity-v1',hashlib.sha256).digest()
     signature = encode(hmac.new(key,data.encode(),hashlib.sha256).digest())
     return data+'.'+signature

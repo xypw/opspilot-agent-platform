@@ -4,9 +4,9 @@ services:
     build:
       dockerfile: Dockerfile.cached
       args:
-        BASE_IMAGE: ${OPSPILOT_API_BASE_IMAGE:?set an existing tested API base image}
+        BASE_IMAGE: ${AFTERSALES_API_BASE_IMAGE:?set an existing tested API base image}
   business-service:
     build:
       dockerfile: Dockerfile.cached
       args:
-        BASE_IMAGE: ${OPSPILOT_JAVA_BASE_IMAGE:?set an existing tested Java base image}
+        BASE_IMAGE: ${AFTERSALES_JAVA_BASE_IMAGE:?set an existing tested Java base image}

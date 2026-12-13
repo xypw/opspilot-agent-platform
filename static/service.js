@@ -6,7 +6,7 @@ let currentDraft = null;
 let eligibility = null;
 let reviewAccepted = false;
 let signedIn = false;
-sessionStorage.removeItem("opspilot-access-token");
+sessionStorage.removeItem("aftersales-access-token");
 
 function requireLogin() {
   signedIn = false;
@@ -22,7 +22,7 @@ function requireLogin() {
 async function request(path, method = "GET", body) {
   const headers = {};
   const csrf = typeof document.cookie === "string" ? document.cookie.split(";")
-    .map(item => item.trim()).find(item => item.startsWith("opspilot_csrf="))?.slice(14) : "";
+    .map(item => item.trim()).find(item => item.startsWith("aftersales_csrf="))?.slice("aftersales_csrf=".length) : "";
   if (csrf && method !== "GET") headers["X-CSRF-Token"] = decodeURIComponent(csrf);
   const options = { method, headers, cache: "no-store", credentials: "same-origin" };
   if (body instanceof FormData) options.body = body;

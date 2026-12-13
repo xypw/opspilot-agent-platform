@@ -87,7 +87,7 @@ class StateFailureTests(unittest.TestCase):
         gateway.confirm.assert_not_called()
         gateway.start.assert_not_called()
 
-    @patch.dict("os.environ", {"OPSPILOT_AUTH_REQUIRED": "false"})
+    @patch.dict("os.environ", {"AFTERSALES_AUTH_REQUIRED": "false"})
     def test_runtime_store_failure_is_503_without_connection_secret(self):
         for operation, method, path, body in (
             ("get_agent_graph_state", "get", "/agent-graph/runs/test", None),

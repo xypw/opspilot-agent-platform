@@ -15,7 +15,7 @@ from service_guidance import service_guidance
 from vision_service import ConfiguredVisionGateway, validate_image
 from tests.test_customer_portal import fixture_image
 
-LOCAL = {"OPSPILOT_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
+LOCAL = {"AFTERSALES_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
          "OLLAMA_MODEL":"qwen3-vl:4b"}
 
 

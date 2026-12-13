@@ -183,8 +183,8 @@ def service_page():
 @app.get("/demo/sample-policy.pdf", include_in_schema=False)
 def demo_sample_policy():
     return FileResponse(
-        _PROJECT_DIR / "sample_documents" / "opspilot_demo_policy.pdf",
-        media_type="application/pdf", filename="opspilot-demo-policy.pdf",
+        _PROJECT_DIR / "sample_documents" / "aftersales_demo_policy.pdf",
+        media_type="application/pdf", filename="aftersales-demo-policy.pdf",
     )
 
 @app.exception_handler(ReturnOrderChanged)
@@ -271,7 +271,7 @@ async def redis_unavailable_handler(request: Request, error: RedisError):
 
 @app.get("/health", summary="检查服务是否启动")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "opspilot"}
+    return {"status": "ok", "service": "aftersales"}
 
 
 @app.post(

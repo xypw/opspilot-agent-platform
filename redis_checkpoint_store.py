@@ -50,7 +50,7 @@ class RedisPendingActionStore:
         self,
         client: RedisClient,
         *,
-        namespace: str = "opspilot",
+        namespace: str = "aftersales",
         id_factory: Callable[[], str] | None = None,
         ticket_repository: TicketRepository | None = None,
     ) -> None:
@@ -134,7 +134,7 @@ class RedisAgentRunStore:
         client: RedisClient,
         action_store: RedisPendingActionStore,
         *,
-        namespace: str = "opspilot",
+        namespace: str = "aftersales",
         id_factory: Callable[[], str] | None = None,
     ) -> None:
         self._client = client

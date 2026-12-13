@@ -50,9 +50,9 @@ if (typeof document !== "undefined") {
   };
   let current = null;
   let busy = false;
-  el("access-token").value = sessionStorage.getItem("opspilot-access-token") || "";
+  el("access-token").value = sessionStorage.getItem("aftersales-access-token") || "";
   el("access-token").addEventListener("input", () => {
-    sessionStorage.setItem("opspilot-access-token", el("access-token").value.trim());
+    sessionStorage.setItem("aftersales-access-token", el("access-token").value.trim());
   });
 
   function syncControls() {

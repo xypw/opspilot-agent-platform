@@ -22,7 +22,7 @@ python scripts/initialize_customer_portal.py --initialize-missing
 
 ```powershell
 docker compose exec -T api python scripts/initialize_customer_portal.py --initialize-missing
-docker cp opspilot-api:/app/output/customer-login-access.txt ./output/customer-login-access.txt
+docker cp aftersales-api:/app/output/customer-login-access.txt ./output/customer-login-access.txt
 ```
 
 已有账号不会重新生成密码；原密码文件丢失须由管理员显式处理，不能靠重新初始化恢复明文。
@@ -91,7 +91,7 @@ docker compose -f docker-compose.yml -f docker-compose.vision.yml up -d --no-dep
 部署模式下“直接办理售后”须使用门户账号会话，旧调试令牌不能替代登录。
 未登录访问 /service 会跳回 /demo，API返回401；写操作仍要求CSRF和同源校验。
 用户页不展示开发调试入口。调试页、原始Agent HTTP接口及API文档默认关闭；
-只有显式开启 OPSPILOT_DEBUG_ENABLED 并配置独立 developer 角色才开放。
+只有显式开启 AFTERSALES_DEBUG_ENABLED 并配置独立 developer 角色才开放。
 knowledge_admin 仅负责知识库，不自动获得开发调试权限。
 
 本机 Compose 的 API、Java、PostgreSQL 和 Redis 映射端口均绑定 127.0.0.1。

@@ -1,4 +1,4 @@
-"""OpsPilot 的 PostgreSQL 连接入口。
+"""电商售后智能助手的 PostgreSQL 连接入口。
 
 本模块只管理连接与配置，不掺入工单、订单或检索业务逻辑。这样业务仓库可在
 内存教学版与 PostgreSQL 实现之间替换，FastAPI 和 Agent 不需要知道细节。

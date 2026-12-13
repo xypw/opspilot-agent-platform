@@ -37,7 +37,7 @@ class ModelContextTests(unittest.TestCase):
     def test_oversize_is_rejected_before_local_http_or_shared_quota(self):
         from ollama_gateway import ollama_chat
         client=Mock()
-        with patch.dict(os.environ,{"OPSPILOT_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
+        with patch.dict(os.environ,{"AFTERSALES_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
                                   "OLLAMA_MODEL":"qwen3-vl:4b"}),patch("ollama_gateway.acquire_model_request") as quota:
             with self.assertRaises(ContextBudgetExceeded):
                 ollama_chat(client,[{"role":"user","content":"长"*10000}])
@@ -46,7 +46,7 @@ class ModelContextTests(unittest.TestCase):
     def test_cloud_budget_failure_does_not_count_or_retry_http(self):
         from retry_policy import ModelRequestTelemetry, request_message_with_retry
         client=Mock();metrics=ModelRequestTelemetry();sleeper=Mock()
-        with patch.dict(os.environ,{"OPSPILOT_MODEL_PROVIDER":"zhipu"}),patch("preview_tool_call.acquire_model_request") as quota:
+        with patch.dict(os.environ,{"AFTERSALES_MODEL_PROVIDER":"zhipu"}),patch("preview_tool_call.acquire_model_request") as quota:
             with self.assertRaises(ContextBudgetExceeded):
                 request_message_with_retry("not-real",client,[{"role":"user","content":"x"*20000}],
                                            telemetry=metrics,sleeper=sleeper)
@@ -80,7 +80,7 @@ class ModelContextTests(unittest.TestCase):
     def test_local_vision_overflow_reports_zero_actual_http_attempts(self):
         from vision_service import ConfiguredVisionGateway
         metrics={}
-        with patch.dict(os.environ,{"OPSPILOT_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
+        with patch.dict(os.environ,{"AFTERSALES_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
                                   "OLLAMA_MODEL":"qwen3-vl:4b"}),patch("ollama_gateway.acquire_model_request") as quota:
             with self.assertRaises(ContextBudgetExceeded):
                 ConfiguredVisionGateway()("长"*10000,[{"content":b"synthetic"}],[],"live",telemetry=metrics)
@@ -88,7 +88,7 @@ class ModelContextTests(unittest.TestCase):
 
     def test_evidence_overflow_does_not_trigger_format_repair_or_any_http(self):
         from evidence_review import ConfiguredEvidenceReviewer
-        with patch.dict(os.environ,{"OPSPILOT_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
+        with patch.dict(os.environ,{"AFTERSALES_MODEL_PROVIDER":"ollama","OLLAMA_BASE_URL":"http://127.0.0.1:11434",
                                   "OLLAMA_MODEL":"qwen3-vl:4b"}),patch("ollama_gateway.acquire_model_request") as quota:
             with self.assertRaises(ContextBudgetExceeded) as caught:
                 ConfiguredEvidenceReviewer()("退款条件？",[{"chunk_id":"large","content":"长"*5000}])
@@ -98,7 +98,7 @@ class ModelContextTests(unittest.TestCase):
     def test_cloud_vision_overflow_is_checked_before_client_and_quota(self):
         from vision_service import ConfiguredVisionGateway
         metrics={}
-        with patch.dict(os.environ,{"OPSPILOT_MODEL_PROVIDER":"zhipu","VISION_ENABLED":"true"}),patch(
+        with patch.dict(os.environ,{"AFTERSALES_MODEL_PROVIDER":"zhipu","VISION_ENABLED":"true"}),patch(
                 "vision_service.load_api_key",return_value="not-real"),patch("vision_service.httpx.Client") as client,patch(
                 "vision_service.acquire_model_request") as quota:
             with self.assertRaises(ContextBudgetExceeded):

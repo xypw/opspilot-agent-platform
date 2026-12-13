@@ -1,6 +1,6 @@
 # 2026-10-28 账号功能提交前审查
 
-本次范围：注册与管理员用户管理、门户至 Java 身份验证、等待期间输入草稿，以及对应迁移、文档和回归。TracePilot 未修改。
+本次范围：注册与管理员用户管理、门户至 Java 身份验证、等待期间输入草稿，以及对应迁移、文档和回归。Java 故障排查与补丁验证助手 未修改。
 
 ## 审查发现与处理
 
@@ -36,9 +36,9 @@ GitHub Actions 将在推送后执行；最终状态与原始日志以该提交�
 
 ## 用户批准后的部署补充
 
-- 代码提交 `71dfba070fbb11c1a14bbaa612d032030e20ac44` 已推送；[GitHub Actions 40682062295](https://github.com/xypw/opspilot-agent-platform/actions/runs/40682062295) 的 Python/Node、真实PG账号事务、Java 和固定模拟任务回归均成功。
+- 代码提交 `71dfba070fbb11c1a14bbaa612d032030e20ac44` 已推送；[GitHub Actions 40682062295](https://github.com/xypw/ecommerce-after-sales-assistant/actions/runs/40682062295) 的 Python/Node、真实PG账号事务、Java 和固定模拟任务回归均成功。
 - 用户随后批准本机部署。启动 Docker Desktop 一次后引擎正常；复用原 PG/Redis 数据卷，增量构建 API 与 Java 镜像；Java 打包复用已通过测试的类文件和本机 Maven 缓存，不下载依赖。
-- 应用005及身份回填成功，API、Java、PostgreSQL、Redis 四容器均健康，端口仅绑定127.0.0.1。原应用镜像保留为 `opspilot-api:before-review-20261028-1956` 和 `opspilot-business-service:before-review-20261028-1956`。
+- 应用005及身份回填成功，API、Java、PostgreSQL、Redis 四容器均健康，端口仅绑定127.0.0.1。原应用镜像保留为 `aftersales-api:before-review-20261028-1956` 和 `aftersales-business-service:before-review-20261028-1956`。
 - 本机门户/注册测试显式启用PG后27项通过（含4项离线API边界、23项真实PG测试）。新的真实HTTP跨服务验收24项通过，见[本轮逐项报告](accounts-deployment-20261028-review.json)，临时测试账号和订单已清理。
 - 额外HTTP检查：健康与门户页面200，匿名管理员列表及订单查询401。已逐文件核对容器中的账号/会话代码、迁移脚本、门户JS与本地源码哈希一致。
 - 本轮模型调用0次，原用户密码、历史和业务数据保留。入口为 `http://127.0.0.1:8011/demo`。

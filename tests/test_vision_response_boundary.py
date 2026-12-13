@@ -13,7 +13,7 @@ class VisionResponseBoundaryTests(unittest.TestCase):
     def call_with(self, payload):
         client = httpx.Client(transport=httpx.MockTransport(
             lambda request: httpx.Response(200, json=payload)))
-        with patch.dict(os.environ, {"OPSPILOT_MODEL_PROVIDER": "zhipu",
+        with patch.dict(os.environ, {"AFTERSALES_MODEL_PROVIDER": "zhipu",
                                     "VISION_ENABLED": "true", "VISION_MODEL": "glm-4.6v-flash"}), \
                 patch("vision_service.httpx.Client", return_value=client), \
                 patch("vision_service.load_api_key", return_value="fixture-key-not-real"), \

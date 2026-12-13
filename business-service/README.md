@@ -1,6 +1,6 @@
 # 电商售后智能助手的 Java 业务服务
 
-`business-service` 是 电商售后智能助手的 Java 后端模块，负责订单查询、退货资格判断、退货原因预审，以及退货草稿和正式申请的管理。
+`business-service` 是电商售后智能助手的 Java 后端模块，负责订单查询、退货资格判断、退货原因预审，以及退货草稿和正式申请的管理。
 
 它使用 **Java 17、Spring Boot 3.5.16 和 Maven**。默认地址为 `http://127.0.0.1:8081`，通过 HTTP 向 Python 服务提供业务能力。
 
@@ -31,7 +31,7 @@
 
 ## 2. 代码结构与阅读顺序
 
-生产代码位于 `src/main/java/dev/opspilot/business/`。
+生产代码位于 `src/main/java/dev/aftersales/business/`。
 
 | 文件 / 类 | 作用 |
 | --- | --- |
@@ -62,10 +62,10 @@
 
 ### 最小本地演示配置
 
-找到 `dev.opspilot.business.BusinessApplication`，为它创建或编辑 Application 运行配置，在 **Environment variables** 中添加：
+找到 `dev.aftersales.business.BusinessApplication`，为它创建或编辑 Application 运行配置，在 **Environment variables** 中添加：
 
 ```text
-OPSPILOT_AUTH_REQUIRED=false
+AFTERSALES_AUTH_REQUIRED=false
 RETURN_DRAFT_STORE_BACKEND=memory
 ```
 
@@ -76,7 +76,7 @@ RETURN_DRAFT_STORE_BACKEND=memory
 也可以在 `business-service` 目录的 PowerShell 中启动：
 
 ```powershell
-$env:OPSPILOT_AUTH_REQUIRED = 'false'
+$env:AFTERSALES_AUTH_REQUIRED = 'false'
 $env:RETURN_DRAFT_STORE_BACKEND = 'memory'
 mvn spring-boot:run
 ```
@@ -103,7 +103,7 @@ Invoke-RestMethod "$baseUrl/health" | ConvertTo-Json
 预期返回：
 
 ```json
-{"status":"ok","service":"opspilot-business"}
+{"status":"ok","service":"aftersales-business"}
 ```
 
 `/health` 不要求认证；它只说明 HTTP 服务能响应，不代表完整业务流程已经验证。
@@ -224,20 +224,20 @@ $retry.application_id -eq $application.application_id
 
 ### 默认认证模式
 
-省略 `OPSPILOT_AUTH_REQUIRED` 时默认启用认证。调用方必须携带：
+省略 `AFTERSALES_AUTH_REQUIRED` 时默认启用认证。调用方必须携带：
 
 ```text
 Authorization: Bearer <用户令牌>
-X-OpsPilot-Service-Token: <内部服务令牌>
+X-AfterSales-Service-Token: <内部服务令牌>
 ```
 
-`OPSPILOT_AUTH_TOKENS` 是 JSON 格式的用户令牌映射，令牌至少 16 个字符。例如，以下仅为虚构的配置示意：
+`AFTERSALES_AUTH_TOKENS` 是 JSON 格式的用户令牌映射，令牌至少 16 个字符。例如，以下仅为虚构的配置示意：
 
 ```json
 {"demo-user-token-1001":{"user_id":"U-1001","roles":["customer"]}}
 ```
 
-`OPSPILOT_INTERNAL_SERVICE_TOKEN` 配置内部服务令牌，也至少 16 个字符。用户 `U-1001` 能看到 `O-2001` 和 `O-2003`，查询属于 `U-1002` 的 `O-2002` 会返回 `404 / ORDER_NOT_FOUND`。
+`AFTERSALES_INTERNAL_SERVICE_TOKEN` 配置内部服务令牌，也至少 16 个字符。用户 `U-1001` 能看到 `O-2001` 和 `O-2003`，查询属于 `U-1002` 的 `O-2002` 会返回 `404 / ORDER_NOT_FOUND`。
 
 认证配置缺失返回 `503 / AUTH_NOT_CONFIGURED`；用户令牌无效返回 401；内部服务令牌无效返回 `403 / TRUSTED_SERVICE_REQUIRED`。内部令牌由受控调用程序管理，不放入模型上下文或前端页面。
 
@@ -248,7 +248,7 @@ X-OpsPilot-Service-Token: <内部服务令牌>
 | 环境变量 | 配置内容 |
 | --- | --- |
 | `RETURN_DRAFT_STORE_BACKEND` | `postgres` |
-| `BUSINESS_DATABASE_URL` | 例如 `jdbc:postgresql://127.0.0.1:5432/opspilot` |
+| `BUSINESS_DATABASE_URL` | 例如 `jdbc:postgresql://127.0.0.1:5432/aftersales` |
 | `POSTGRES_USER` | 本地数据库用户名 |
 | `POSTGRES_PASSWORD` | 本地数据库密码 |
 
@@ -277,7 +277,7 @@ HTTP 测试使用随机端口，无需先手动启动 8081 服务。`PostgresRet
 | Java 版本不匹配 | 检查项目 SDK、运行配置 JRE 和 Maven 的 JDK 是否使用 17 |
 | IDEA 没有识别依赖 | 确认 `pom.xml` 已作为 Maven 项目导入，查看 Maven 同步错误 |
 | 8081 端口被占用 | 停止之前启动的 Java 实例，或在运行配置设置 `-Dserver.port=18081` 并同步修改演示地址 |
-| 业务接口返回 503，但 `/health` 正常 | 检查认证配置；最小本机演示需显式设置 `OPSPILOT_AUTH_REQUIRED=false` |
+| 业务接口返回 503，但 `/health` 正常 | 检查认证配置；最小本机演示需显式设置 `AFTERSALES_AUTH_REQUIRED=false` |
 | 业务接口返回 401 / 403 | 检查用户令牌与内部服务令牌两个请求头 |
 | 查询其他用户订单返回 404 | 这是订单归属检查的预期行为 |
 | 草稿返回 410 | 已超过一小时有效期，过期草稿不能用于首次确认申请 |

@@ -1,4 +1,4 @@
-"""OpsPilot 工单仓库：把 PostgreSQL SQL 与 Agent 业务层隔离。"""
+"""电商售后智能助手工单仓库：把 PostgreSQL SQL 与 Agent 业务层隔离。"""
 
 from collections.abc import Callable
 from typing import Protocol

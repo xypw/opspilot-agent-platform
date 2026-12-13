@@ -5,9 +5,9 @@
 
 ## PostgreSQL 知识库闭环
 
-- 向真实四服务 Compose 上传 `output/pdf/opspilot-enterprise-policy-demo.pdf`：HTTP 200，2 页、3 个片段；数据库确有 1 条文档、3 条片段。
+- 向真实四服务 Compose 上传 `output/pdf/aftersales-enterprise-policy-demo.pdf`：HTTP 200，2 页、3 个片段；数据库确有 1 条文档、3 条片段。
 - `/knowledge/search` 对“退款多久到账”返回第 1 页，余弦相似度约 0.642；对“我应该怎么退款”返回空列表。
-- `POST /agent-graph/runs` 的 mock 模式分别生成带《OpsPilot企业服务制度样例》第 1 页引用的回答、以及无证据拒答。
+- `POST /agent-graph/runs` 的 mock 模式分别生成带《电商售后智能助手企业服务制度样例》第 1 页引用的回答、以及无证据拒答。
 - 重启 Python API 后再次检索仍能返回同一片段，说明这次证据保存在 PostgreSQL，而非进程内列表。
 - 当前 PostgreSQL 路径只做向量语义检索；内存路径的关键词、RRF 和 Reranker 尚未迁移。
 

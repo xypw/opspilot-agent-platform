@@ -24,11 +24,11 @@ from vision_service import ConfiguredVisionGateway, validate_image, vision_messa
 
 TOKEN_A = "portal-unit-user-token-a-00001"
 TOKEN_B = "portal-unit-user-token-b-00002"
-ENV = {"OPSPILOT_AUTH_REQUIRED": "true", "OPSPILOT_AUTH_TOKENS": json.dumps({
+ENV = {"AFTERSALES_AUTH_REQUIRED": "true", "AFTERSALES_AUTH_TOKENS": json.dumps({
     TOKEN_A: {"user_id": "U-1001", "roles": ["customer"]},
     TOKEN_B: {"user_id": "U-1002", "roles": ["customer"]}}),
-    "OPSPILOT_INTERNAL_SERVICE_TOKEN": "portal-unit-internal-token-000001",
-    "OPSPILOT_DEBUG_ENABLED": "false"}
+    "AFTERSALES_INTERNAL_SERVICE_TOKEN": "portal-unit-internal-token-000001",
+    "AFTERSALES_DEBUG_ENABLED": "false"}
 
 
 def fixture_image():
@@ -147,7 +147,7 @@ class PortalAuthenticationTests(unittest.TestCase):
         return self.client.post("/auth/login", json={"username": "customer1", "password": "unit-customer-password"})
 
     def csrf(self):
-        return {"X-CSRF-Token": self.client.cookies.get("opspilot_csrf")}
+        return {"X-CSRF-Token": self.client.cookies.get("aftersales_csrf")}
 
     def test_create_conversation_retry_reuses_id_and_empty_draft_is_not_history(self):
         self.login()
@@ -220,15 +220,15 @@ class PortalAuthenticationTests(unittest.TestCase):
 
     def test_debug_opt_in_still_requires_developer_not_knowledge_admin(self):
         self.login()
-        tokens = json.loads(ENV["OPSPILOT_AUTH_TOKENS"])
+        tokens = json.loads(ENV["AFTERSALES_AUTH_TOKENS"])
         tokens[TOKEN_A]["roles"].append("knowledge_admin")
-        with patch.dict(os.environ, {"OPSPILOT_DEBUG_ENABLED":"true",
-                "OPSPILOT_AUTH_TOKENS":json.dumps(tokens)}):
+        with patch.dict(os.environ, {"AFTERSALES_DEBUG_ENABLED":"true",
+                "AFTERSALES_AUTH_TOKENS":json.dumps(tokens)}):
             self.assertEqual(self.client.get("/demo/legacy").status_code,403)
             self.assertEqual(self.client.get("/openapi.json").status_code,403)
             self.assertFalse(self.client.get("/auth/me").json()["debug_access"])
             tokens[TOKEN_A]["roles"].append("developer")
-            with patch.dict(os.environ, {"OPSPILOT_AUTH_TOKENS":json.dumps(tokens)}):
+            with patch.dict(os.environ, {"AFTERSALES_AUTH_TOKENS":json.dumps(tokens)}):
                 self.assertEqual(self.client.get("/demo/legacy").status_code,200)
                 self.assertTrue(self.client.get("/auth/me").json()["debug_access"])
 
@@ -287,9 +287,9 @@ class PortalAuthenticationTests(unittest.TestCase):
 
     def test_logout_revokes_session_and_old_cookie_cannot_be_reused(self):
         self.login()
-        old = self.client.cookies.get("opspilot_session")
+        old = self.client.cookies.get("aftersales_session")
         self.assertEqual(self.client.post("/auth/logout", headers=self.csrf()).status_code, 200)
-        self.assertEqual(self.client.get("/auth/me", headers={"Cookie": "opspilot_session="+old}).status_code, 401)
+        self.assertEqual(self.client.get("/auth/me", headers={"Cookie": "aftersales_session="+old}).status_code, 401)
 
     def test_invalid_password_and_unknown_account_have_same_error(self):
         responses = [self.client.post("/auth/login", json={"username": username, "password": "wrong"})
@@ -312,7 +312,7 @@ class PortalAuthenticationTests(unittest.TestCase):
 
     def test_removed_business_identity_invalidates_login_session(self):
         self.login()
-        with patch.dict(os.environ, {"OPSPILOT_AUTH_TOKENS": json.dumps({TOKEN_B: {"user_id": "U-1002", "roles": []}})}):
+        with patch.dict(os.environ, {"AFTERSALES_AUTH_TOKENS": json.dumps({TOKEN_B: {"user_id": "U-1002", "roles": []}})}):
             self.assertEqual(self.client.get("/auth/me").status_code, 403)
 
     def test_other_user_cannot_list_or_read_conversation_or_image(self):

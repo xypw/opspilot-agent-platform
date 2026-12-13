@@ -11,8 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from portal_store import fingerprint, portal_store
 
-SESSION_COOKIE = "opspilot_session"
-CSRF_COOKIE = "opspilot_csrf"
+SESSION_COOKIE = "aftersales_session"
+CSRF_COOKIE = "aftersales_csrf"
 
 
 def hash_password(password: str) -> str:

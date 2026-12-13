@@ -40,7 +40,7 @@ FastAPI与真实LangGraph测试验证暂停、状态恢复、刷新和再次确�
 - LangGraph Checkpoint：电商售后智能助手运行期间某个用户会话的业务流程状态。
 - 数据库：业务事实与幂等记录，不能被聊天记忆代替。
 - Skill：把已经稳定重复的执行流程封装为可调用能力。第一个项目级Skill是
-  [opspilot-regression](.codex/skills/opspilot-regression/SKILL.md)，负责按改动边界选择测试并解释结果。
+  [after-sales-regression](.codex/skills/after-sales-regression/SKILL.md)，负责按改动边界选择测试并解释结果。
 
 后续仍然只有当一个流程已经重复出现并且输入输出稳定时，才把它提取为Skill，
 避免把普通说明文件换个名字。

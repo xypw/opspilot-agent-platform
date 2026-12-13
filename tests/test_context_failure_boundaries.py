@@ -14,7 +14,7 @@ from ollama_gateway import ollama_chat
 from qwen_tokenizer import load_tokenizer
 
 
-LOCAL = {"OPSPILOT_MODEL_PROVIDER": "ollama", "OLLAMA_BASE_URL": "http://127.0.0.1:11434",
+LOCAL = {"AFTERSALES_MODEL_PROVIDER": "ollama", "OLLAMA_BASE_URL": "http://127.0.0.1:11434",
          "OLLAMA_MODEL": "qwen3-vl:4b", "QWEN_TOKENIZER_PATH": ""}
 
 

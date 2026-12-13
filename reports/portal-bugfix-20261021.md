@@ -28,6 +28,6 @@
 - 常规构建未命中依赖缓存，下载约1.8MB的pip后停止；
   比较本地与旧应用镜像 requirements.txt 的 SHA-256 一致后，
   改为从旧镜像复制应用代码的无网络构建，未继续下载项目依赖。
-  回退镜像保留为 opspilot-api:before-portal-bugfix-20261021。
+  回退镜像保留为 aftersales-api:before-portal-bugfix-20261021。
 - 本机模拟验收只清理本轮随机标识的虚构会话、订单和申请；
   不清空数据卷、不修改已有业务记录、不外发图片。

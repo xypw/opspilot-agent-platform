@@ -87,7 +87,7 @@ if (typeof document !== "undefined") {
   }
   async function request(path, method = "GET", body, timeout = 180000, transportSignal) {
     const headers = {};
-    const csrf = cookieValue(document.cookie, "opspilot_csrf");
+    const csrf = cookieValue(document.cookie, "aftersales_csrf");
     if (csrf && method !== "GET") headers["X-CSRF-Token"] = csrf;
     const options = { method, headers, credentials:"same-origin", cache:"no-store" };
     if (body instanceof FormData) options.body = body;
@@ -383,7 +383,7 @@ if (typeof document !== "undefined") {
     if(user.demo_order_id)el("message").placeholder="你的虚构演示订单："+user.demo_order_id+"，例如：查询订单 "+user.demo_order_id;
     el("workspace").hidden = false; el("logout").hidden = false;
     el("service-link").hidden = false;
-    sessionStorage.removeItem("opspilot-access-token");
+    sessionStorage.removeItem("aftersales-access-token");
     await listConversations();
   }
   el("login-form").addEventListener("submit",event=>{event.preventDefault();perform(async()=>{
@@ -421,7 +421,7 @@ if (typeof document !== "undefined") {
   }));
   el("admin-back").addEventListener("click",()=>{el("admin-panel").hidden=true;el("workspace").hidden=false;});
   el("admin-more").addEventListener("click",()=>perform(()=>loadUsers(adminOffset)));
-  el("logout").addEventListener("click",()=>perform(async()=>{await request("/auth/logout","POST");sessionStorage.removeItem("opspilot-access-token");loggedOut();}));
+  el("logout").addEventListener("click",()=>perform(async()=>{await request("/auth/logout","POST");sessionStorage.removeItem("aftersales-access-token");loggedOut();}));
   el("new-conversation").addEventListener("click",()=>perform(async()=>{if(mayLeaveDraft())openDraft();}));
   el("more-conversations").addEventListener("click",()=>perform(()=>listConversations(nextOffset)));
   el("reload").addEventListener("click",()=>perform(async()=>{if(conversationId) await loadConversation(conversationId);else await listConversations();}));

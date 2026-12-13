@@ -9,8 +9,8 @@
 - 应用迁移 004，仅新增派生语义索引及相关查询索引；迁移前后原订单与聊天记录计数一致。
 - API 从缓存无网络构建更新，模型资产只读挂载；四个容器健康。
 - 新 API 镜像 `sha256:b0ec94a0a31dd5e33db79ffefe1ad3358f431085c7637a3197dadeed084323f1`。
-- 原 API 镜像保留为 `opspilot-api:before-context-upgrade-20261024`，未删除。
-- 入口 http://127.0.0.1:8011/demo 。本轮未提交或推送 Git；没有更新简历或 TracePilot。
+- 原 API 镜像保留为 `aftersales-api:before-context-upgrade-20261024`，未删除。
+- 入口 http://127.0.0.1:8011/demo 。本轮未提交或推送 Git；没有更新简历或 Java 故障排查与补丁验证助手。
 
 ## 真实模型计数校准
 

@@ -1,10 +1,10 @@
-name: opspilot
+name: aftersales
 
 services:
   postgres:
     # 固定 PostgreSQL 16 与 pgvector 版本；不使用 latest，避免课程环境无提示升级。
     image: pgvector/pgvector:0.8.6-pg16-bookworm
-    container_name: opspilot-postgres
+    container_name: aftersales-postgres
     ports:
       - "127.0.0.1:5432:5432"
     environment:
@@ -14,7 +14,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       # 数据卷让容器重建后仍保留数据库文件。
-      - opspilot_postgres_data:/var/lib/postgresql/data
+      - aftersales_postgres_data:/var/lib/postgresql/data
       # 仅在首次初始化空数据卷时执行：创建 pgvector、表和演示数据。
       - ./db/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
     healthcheck:
@@ -26,7 +26,7 @@ services:
   redis:
     # Redis Stack 额外包含 RedisJSON 与 RediSearch，供 LangGraph RedisSaver 保存并索引 Checkpoint。
     image: redis/redis-stack-server:latest
-    container_name: opspilot-redis
+    container_name: aftersales-redis
     ports:
       - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
     environment:
@@ -34,7 +34,7 @@ services:
       # AOF 让 Redis 重启后也能从磁盘恢复数据；教学版仍需注意备份与过期策略。
       REDIS_ARGS: "--appendonly yes"
     volumes:
-      - opspilot_redis_data:/data
+      - aftersales_redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -46,14 +46,14 @@ services:
       context: ./business-service
       args:
         IMAGE_REGISTRY: ${IMAGE_REGISTRY:-docker.m.daocloud.io}
-    container_name: opspilot-business-service
+    container_name: aftersales-business-service
     ports:
       - "127.0.0.1:8081:8081"
     environment:
       SERVER_ADDRESS: 0.0.0.0
-      OPSPILOT_AUTH_REQUIRED: "true"
-      OPSPILOT_AUTH_TOKENS: ${OPSPILOT_AUTH_TOKENS:?Configure local auth before deploying}
-      OPSPILOT_INTERNAL_SERVICE_TOKEN: ${OPSPILOT_INTERNAL_SERVICE_TOKEN:?Configure internal auth before deploying}
+      AFTERSALES_AUTH_REQUIRED: "true"
+      AFTERSALES_AUTH_TOKENS: ${AFTERSALES_AUTH_TOKENS:?请先配置本机身份认证}
+      AFTERSALES_INTERNAL_SERVICE_TOKEN: ${AFTERSALES_INTERNAL_SERVICE_TOKEN:?请先配置服务间身份认证}
       RETURN_DRAFT_STORE_BACKEND: postgres
       BUSINESS_DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -73,16 +73,17 @@ services:
       context: .
       args:
         IMAGE_REGISTRY: ${IMAGE_REGISTRY:-docker.m.daocloud.io}
-    container_name: opspilot-api
+    container_name: aftersales-api
     ports:
       - "127.0.0.1:8011:8011"
     environment:
       # 与下方持久卷一致，避免 FastEmbed 默认写入容器临时 /tmp 后反复下载。
-      FASTEMBED_CACHE_PATH: /home/opspilot/.cache/fastembed
+      FASTEMBED_CACHE_PATH: /home/aftersales/.cache/fastembed
       REDIS_URL: redis://redis:6379/0
       CHECKPOINT_TTL_MINUTES: ${CHECKPOINT_TTL_MINUTES:-1440}
       MODEL_RATE_LIMIT_REQUESTS: ${MODEL_RATE_LIMIT_REQUESTS:-20}
       MODEL_RATE_LIMIT_WINDOW_SECONDS: ${MODEL_RATE_LIMIT_WINDOW_SECONDS:-60}
+      AFTERSALES_REDIS_NAMESPACE: ${AFTERSALES_REDIS_NAMESPACE:-aftersales}
       MODEL_RATE_LIMIT_SCOPE: ${MODEL_RATE_LIMIT_SCOPE:-zhipu-demo-account}
       TICKET_REPOSITORY_BACKEND: postgres
       KNOWLEDGE_STORE_BACKEND: postgres
@@ -91,16 +92,16 @@ services:
       ORDER_SERVICE_URL: http://business-service:8081
       VISION_ENABLED: ${VISION_ENABLED:-false}
       VISION_MODEL: glm-4.6v-flash
-      OPSPILOT_MODEL_PROVIDER: ${OPSPILOT_MODEL_PROVIDER:-ollama}
+      AFTERSALES_MODEL_PROVIDER: ${AFTERSALES_MODEL_PROVIDER:-ollama}
       OLLAMA_BASE_URL: http://host.docker.internal:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3-vl:4b}
       QWEN_TOKENIZER_PATH: /app/context-assets/tokenizer
       MEMORY_EMBEDDING_PATH: /app/context-assets/memory-bge
       PORTAL_SECURE_COOKIES: ${PORTAL_SECURE_COOKIES:-false}
-      OPSPILOT_DEBUG_ENABLED: ${OPSPILOT_DEBUG_ENABLED:-false}
-      OPSPILOT_AUTH_REQUIRED: "true"
-      OPSPILOT_AUTH_TOKENS: ${OPSPILOT_AUTH_TOKENS:?Configure local auth before deploying}
-      OPSPILOT_INTERNAL_SERVICE_TOKEN: ${OPSPILOT_INTERNAL_SERVICE_TOKEN:?Configure internal auth before deploying}
+      AFTERSALES_DEBUG_ENABLED: ${AFTERSALES_DEBUG_ENABLED:-false}
+      AFTERSALES_AUTH_REQUIRED: "true"
+      AFTERSALES_AUTH_TOKENS: ${AFTERSALES_AUTH_TOKENS:?请先配置本机身份认证}
+      AFTERSALES_INTERNAL_SERVICE_TOKEN: ${AFTERSALES_INTERNAL_SERVICE_TOKEN:?请先配置服务间身份认证}
     depends_on:
       postgres:
         condition: service_healthy
@@ -115,11 +116,17 @@ services:
       retries: 20
       start_period: 20s
     volumes:
-      - opspilot_model_cache:/home/opspilot/.cache/fastembed
+      - aftersales_model_cache:/home/aftersales/.cache/fastembed
       - ./.models/context-tokenizer:/app/context-assets/tokenizer:ro
       - ./.models/memory-bge:/app/context-assets/memory-bge:ro
 
 volumes:
-  opspilot_postgres_data:
-  opspilot_redis_data:
-  opspilot_model_cache:
+  aftersales_postgres_data:
+    name: ${AFTERSALES_POSTGRES_VOLUME:-${COMPOSE_PROJECT_NAME}_postgres_data}
+    external: ${AFTERSALES_EXISTING_VOLUMES:-false}
+  aftersales_redis_data:
+    name: ${AFTERSALES_REDIS_VOLUME:-${COMPOSE_PROJECT_NAME}_redis_data}
+    external: ${AFTERSALES_EXISTING_VOLUMES:-false}
+  aftersales_model_cache:
+    name: ${AFTERSALES_MODEL_VOLUME:-${COMPOSE_PROJECT_NAME}_model_cache}
+    external: ${AFTERSALES_EXISTING_VOLUMES:-false}

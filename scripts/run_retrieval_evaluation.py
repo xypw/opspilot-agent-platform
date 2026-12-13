@@ -1,4 +1,4 @@
-"""从命令行运行 OpsPilot 的真实检索评测。"""
+"""从命令行运行电商售后智能助手的真实检索评测。"""
 
 import argparse
 import copy
@@ -23,7 +23,7 @@ DOCUMENTS_FILE = PROJECT_ROOT / "evaluation_data" / "retrieval_documents.json"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="运行 OpsPilot 检索评测")
+    parser = argparse.ArgumentParser(description="运行电商售后智能助手检索评测")
     parser.add_argument(
         "--skip-reranker",
         action="store_true",

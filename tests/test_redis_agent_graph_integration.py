@@ -33,7 +33,7 @@ class RedisAgentGraphIntegrationTests(unittest.TestCase):
         if not self.redis_url:
             self.skipTest("未配置 REDIS_URL，无法验证 Redis 恢复。")
         # 每次运行使用独立命名空间，不碰开发环境已有的待确认操作。
-        self.namespace = f"opspilot_test_restart_{uuid4().hex}"
+        self.namespace = f"aftersales_test_restart_{uuid4().hex}"
         self.thread_id = f"redis-restart-{uuid4().hex}"
 
     def tearDown(self):

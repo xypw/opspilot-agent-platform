@@ -33,7 +33,7 @@ Python默认跳过的11项中，新PG4项、Redis5项已单独显式运行；旧
 - 迁移前3条旧订单、1条申请、2份文档、4个知识片段。迁移后旧数据保留，新增5条有归属的虚构演示订单；原申请仍1条、文档仍2份、片段仍4个。4个已发布片段补齐词片，重复回填更新0条。
 - 集成使用UUID独立schema；部署验收使用5条带唯一nonce的临时订单。结束后临时订单与测试schema均已清理，原演示订单未用于试提交。
 - Java V3/V4已应用，V2未改写。旧订单缺失归属/金额不猜测回填；未完成的老草稿缺政策指纹时需刷新，已完成申请保留回执。
-- 旧镜像备份：`opspilot-api:before-persistent-ab-20261021`、`opspilot-business-service:before-persistent-ab-20261021`。
+- 旧镜像备份：`aftersales-api:before-persistent-ab-20261021`、`aftersales-business-service:before-persistent-ab-20261021`。
 - 最终API镜像：`sha256:b9dcb6dac25bbde939d0c17a9488b64725e3082df411ca4980f8a7624a3cb137`。
 - 最终Java镜像：`sha256:436253c70e2ff8102658926a22737a2b08c0ba54ff1438cad6ba3036766d0951`。
 - Docker启动因两个通信目录内残留socket无法重命名而失败；保留目录备份后重新创建通信文件恢复。未重置容器、镜像或数据卷。
@@ -57,8 +57,8 @@ Java测试脚本只接受本机数据库，以独立schema向Spring注入明确�
 ```powershell
 # business-service目录先打包，再回项目根目录执行缓存构建：
 mvn -o -Dmaven.repo.local=../.maven-cache -DskipTests package
-$env:OPSPILOT_API_BASE_IMAGE='opspilot-api:before-persistent-ab-20261021'
-$env:OPSPILOT_JAVA_BASE_IMAGE='opspilot-business-service:before-persistent-ab-20261021'
+$env:AFTERSALES_API_BASE_IMAGE='aftersales-api:before-persistent-ab-20261021'
+$env:AFTERSALES_JAVA_BASE_IMAGE='aftersales-business-service:before-persistent-ab-20261021'
 docker compose -f docker-compose.yml -f docker-compose.cached.yml build api business-service
 docker compose up -d --no-deps --no-build --pull never --wait business-service api
 python scripts/smoke_persistent_stack.py

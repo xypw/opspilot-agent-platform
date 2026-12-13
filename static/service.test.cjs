@@ -28,7 +28,7 @@ test("售后申请需勾选快照，并将显示的金额和有效期提交给�
     "/service/orders/O-2001/return-drafts/D-1/confirm": { status: "SUBMITTED" },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve("./service.js"), "utf8"), {
-    document: { getElementById: element, cookie:"opspilot_csrf=unit-csrf" },
+    document: { getElementById: element, cookie:"aftersales_csrf=unit-csrf" },
     sessionStorage: { removeItem: () => {} },
     window: { addEventListener() {}, location:{replace(){}} },
     FormData: class FormData {},
@@ -87,7 +87,7 @@ test("残留调试令牌不能登录，匿名会跳回登录页并且不发送�
   await tick();
   assert.deepEqual(paths,["/auth/me"]);
   assert.deepEqual(redirects,["/demo"]);
-  assert.deepEqual(removed,["opspilot-access-token"]);
+  assert.deepEqual(removed,["aftersales-access-token"]);
   assert.equal(element("service-main").hidden,true);
 });
 

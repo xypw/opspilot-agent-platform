@@ -85,7 +85,7 @@ class ModelRateLimitTests(unittest.TestCase):
             self.assertEqual(telemetry.http_attempts, expected_attempts)
             self.assertEqual(telemetry.retry_count, 0)
 
-    @patch.dict(os.environ, {"OPSPILOT_AUTH_REQUIRED": "false"})
+    @patch.dict(os.environ, {"AFTERSALES_AUTH_REQUIRED": "false"})
     def test_api_distinguishes_quota_and_store_failure(self):
         from main import app
         for error, status, code in ((ModelRateLimitExceeded(8), 429, "MODEL_RATE_LIMITED"),

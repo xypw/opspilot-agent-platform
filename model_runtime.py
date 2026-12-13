@@ -15,7 +15,7 @@ def setting(name: str, default: str = "") -> str:
 
 
 def model_provider() -> str:
-    provider = setting("OPSPILOT_MODEL_PROVIDER", "zhipu")
+    provider = setting("AFTERSALES_MODEL_PROVIDER", "zhipu")
     if provider not in {"ollama", "zhipu"}:
         raise ValueError("模型服务配置无效；未自动切换供应商")
     return provider

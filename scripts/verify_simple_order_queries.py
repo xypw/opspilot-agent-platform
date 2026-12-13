@@ -33,7 +33,7 @@ def run():
     rows=[];cid=None
     with httpx.Client(base_url="http://127.0.0.1:8011",timeout=10,trust_env=False) as client:
         def request(method,path,**kwargs):
-            headers={"X-CSRF-Token":client.cookies.get("opspilot_csrf") or ""} if method!="GET" else {}
+            headers={"X-CSRF-Token":client.cookies.get("aftersales_csrf") or ""} if method!="GET" else {}
             return client.request(method,path,headers=headers,**kwargs)
         login=request("POST","/auth/login",json={"username":username,"password":credentials[username]})
         if login.status_code!=200:raise RuntimeError("本机演示登录失败")

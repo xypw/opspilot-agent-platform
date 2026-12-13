@@ -23,7 +23,7 @@
 
 ## 复现
 
-在专用测试终端中按 [回归 Skill](../.codex/skills/opspilot-regression/SKILL.md) 设置全部隔离环境变量，再运行：
+在专用测试终端中按 [回归 Skill](../.codex/skills/after-sales-regression/SKILL.md) 设置全部隔离环境变量，再运行：
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests

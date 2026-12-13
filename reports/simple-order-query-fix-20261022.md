@@ -18,4 +18,4 @@
 - 本机5例耗时52至684ms，仅反映这轮明确只读查询，不是模型性能或高并发指标。
 - 原有部署mock冒烟29项仍通过，包含登录、CSRF、私有附件、显式确认和重复确认幂等；不调用模型。
 - 逐例结果见 [JSON报告](simple-order-check-20261022.json)。临时验收会话已清理，原聊天与业务数据保留；旧失败消息不篡改，新发送使用修复后的逻辑。
-- 原API镜像保留为opspilot-api:before-order-query-fix-20261022；本轮未提交/推送Git，也未修改简历或TracePilot。
+- 原API镜像保留为aftersales-api:before-order-query-fix-20261022；本轮未提交/推送Git，也未修改简历或Java 故障排查与补丁验证助手。

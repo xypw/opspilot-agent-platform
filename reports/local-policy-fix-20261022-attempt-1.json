@@ -8,10 +8,11 @@
   "http_status": 200,
   "duration_ms": 64431,
   "status": "COMPLETED",
-  "answer": "审核通过的退款通常会在三个工作日内按原支付路径到账\n\n来源：《OpsPilot企业服务制度样例》第1页",
+  "answer": "审核通过的退款通常会在三个工作日内按原支付路径到账\n\n来源：《电商售后智能助手企业服务制度样例》第1页",
   "error": null,
   "turn_errors": [
     null
   ],
-  "batch_admissions": 3
+  "batch_admissions": 3,
+  "archive_note": "此展示副本已统一项目名称。原始记录见改名前提交 4be7f1b83120fd520dd43f5f43d16721bc8b4b9d 中的同路径文件。"
 }

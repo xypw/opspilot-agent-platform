@@ -2,8 +2,8 @@
 
 当前本机默认使用Ollama；等待提示、异常响应、失败重试及政策单例验证见 [本地修复报告](reports/local-model-bugfix-20261022.md) 与 [运行说明](docs/local-model-runtime.md)。一条真实政策任务已通过但耗时约64秒，不代表通用效果或速度达标。历史账号/云端429记录及 [持久化链路](reports/persistent-stack-20261021.md) 保留，不混写评测口径。
 
-[![CI](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml/badge.svg)](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml)
-[![Release](https://img.shields.io/github/v/release/xypw/opspilot-agent-platform)](https://github.com/xypw/opspilot-agent-platform/releases/tag/v1.0.0)
+[![CI](https://github.com/xypw/ecommerce-after-sales-assistant/actions/workflows/agent-evaluation.yml/badge.svg)](https://github.com/xypw/ecommerce-after-sales-assistant/actions/workflows/agent-evaluation.yml)
+[![Release](https://img.shields.io/github/v/release/xypw/ecommerce-after-sales-assistant)](https://github.com/xypw/ecommerce-after-sales-assistant/releases/tag/v1.0.0)
 
 在同一会话查询订单和售后政策，查看带原文与页码的回答。用户可以生成退货草稿，核对后提交正式申请。页面也提供直接办理入口。系统使用 LangGraph 编排工具调用，通过 RAG 检索政策，由 Spring Boot 校验业务规则。
 
@@ -96,7 +96,7 @@ flowchart LR
 
 ```powershell
 Copy-Item .env.example .env
-# 在 .env 中替换 OPSPILOT_AUTH_TOKENS 与 OPSPILOT_INTERNAL_SERVICE_TOKEN 的占位值
+# 在 .env 中替换 AFTERSALES_AUTH_TOKENS 与 AFTERSALES_INTERNAL_SERVICE_TOKEN 的占位值
 # 首次准备：按本地运行说明安装依赖、获取 qwen3-vl:4b，随后执行
 python scripts/export_context_tokenizer.py
 python scripts/cache_memory_embedding.py
@@ -109,7 +109,7 @@ docker compose ps
 ```powershell
 docker compose exec -T api python scripts/initialize_customer_portal.py --initialize-missing
 New-Item -ItemType Directory -Path output -Force
-docker cp opspilot-api:/app/output/customer-login-access.txt ./output/customer-login-access.txt
+docker cp aftersales-api:/app/output/customer-login-access.txt ./output/customer-login-access.txt
 ```
 
 在本机查看该文件获取随机演示密码，不要上传或提交。也可使用已安装项目依赖的本机Python运行同一初始化脚本。详见 [账号与图片问答说明](docs/customer-portal-and-vision.md)。
@@ -144,7 +144,7 @@ $env:REDIS_URL=' '
 $env:TICKET_REPOSITORY_BACKEND='memory'
 $env:ORDER_QUERY_BACKEND='memory'
 $env:KNOWLEDGE_STORE_BACKEND='memory'
-$env:OPSPILOT_AUTH_REQUIRED='false'
+$env:AFTERSALES_AUTH_REQUIRED='false'
 $env:MODEL_RATE_LIMIT_REQUESTS='0'
 $env:SILICONFLOW_API_KEY=' '
 $env:RUN_REDIS_INTEGRATION='0'
@@ -163,7 +163,7 @@ Set-Location business-service
 mvn -B -ntp test
 ```
 
-本机 Python→Java 冒烟：先在一个终端从 `business-service` 目录以 `OPSPILOT_AUTH_REQUIRED=false`、`RETURN_DRAFT_STORE_BACKEND=memory` 启动 `mvn spring-boot:run`；再从项目根目录运行 `.\.venv\Scripts\python.exe -X utf8 scripts\smoke_service_java.py`。只使用虚构订单，完成后停止 Java 服务。
+本机 Python→Java 冒烟：先在一个终端从 `business-service` 目录以 `AFTERSALES_AUTH_REQUIRED=false`、`RETURN_DRAFT_STORE_BACKEND=memory` 启动 `mvn spring-boot:run`；再从项目根目录运行 `.\.venv\Scripts\python.exe -X utf8 scripts\smoke_service_java.py`。只使用虚构订单，完成后停止 Java 服务。
 
 独立证据集的纯规则基线（离线，不调用模型）：
 
@@ -220,3 +220,11 @@ mvn -B -ntp test
 - 持久化混合检索、事务和审批链路已有本机验收；本轮使用固定向量、重排测试替身及模拟模型验证工程行为，没有新增真实模型或真实重排效果指标。
 - 三态规则只负责便宜且可解释的前置分流；真实模式的语义审查仍受模型质量、限流和测试集规模影响，不能视为通用事实正确性保证。
 - 当前支持普通用户自助注册、自动登录和归属演示订单；管理员可查看用户与启停账号，禁用撤销会话。管理员身份仅由本机维护配置，不能通过注册选择角色；未提供邮箱/手机验证、密码找回或企业OAuth/OIDC。自动清理、集中式可观测性和更大规模真实模型评测仍属后续工作。详见[账号与图片问答说明](docs/customer-portal-and-vision.md)。
+
+## 历史验收记录
+
+历史报告中的项目名、命令和路径已统一为现名，评测数值沿用原记录。[核对原始报告和当时的源码](https://github.com/xypw/ecommerce-after-sales-assistant/tree/4be7f1b83120fd520dd43f5f43d16721bc8b4b9d)。
+
+## 已有部署升级
+
+首次安装使用示例配置。已有部署请先记录 PostgreSQL、Redis、模型缓存的实际卷名。沿用原数据库名、用户名和密码，把三个卷名填入 .env.example 列出的 AFTERSALES_*_VOLUME 设置，并启用 AFTERSALES_EXISTING_VOLUMES=true。Compose 在卷缺失时会报错。保留原 Redis 命名空间以继续访问旧任务与限流记录。认证配置改用 AFTERSALES_ 前缀，值保持原样。前后端需一起更新，更新后请重新登录。评测环境使用独立的 -p 名称和评测覆盖文件。

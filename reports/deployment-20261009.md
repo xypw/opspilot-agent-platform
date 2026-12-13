@@ -5,16 +5,16 @@
 - 应用源码：`8e17216802db69e15a3b5fb79b4064f0834ec267`，包含 `bcd3070` 的权限与证据回答修复。
 - 仅更新 API 应用镜像；保留 PostgreSQL、Redis、Java 服务及原有数据卷，没有清空业务数据。
 - API 镜像：`sha256:8de2bef1011aab8a3b9abf84bb0a13fdd955430389a77f9ee430bc2b7bcf6e04`。
-- 旧 API 镜像保留为本机回退标签 `opspilot-api:before-skill-20261009`。
+- 旧 API 镜像保留为本机回退标签 `aftersales-api:before-skill-20261009`。
 - 入口：`http://127.0.0.1:8011/demo`；业务页面：`http://127.0.0.1:8011/service`。
 - 未调用外部模型，未进行公网部署。本次未更改原有端口绑定策略。
 
 ## 已部署环境结果
 
-四个 OpsPilot 容器均为 healthy。使用以下既有脚本验收：
+四个电商售后智能助手容器均为 healthy。使用以下既有脚本验收：
 
 ```powershell
-docker exec opspilot-api python scripts/smoke_deployed_runtime.py --allow-demo-write
+docker exec aftersales-api python scripts/smoke_deployed_runtime.py --allow-demo-write
 ```
 
 该参数允许操作本机虚构演示订单；不要对真实业务数据运行此命令。

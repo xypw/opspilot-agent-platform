@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _synthetic_pdf() -> bytes:
     writer = PdfWriter()
-    writer.append(PdfReader(ROOT / "sample_documents/opspilot_demo_policy.pdf"))
+    writer.append(PdfReader(ROOT / "sample_documents/aftersales_demo_policy.pdf"))
     writer.add_blank_page(width=612, height=792)
     output = BytesIO()
     writer.write(output)
@@ -25,7 +25,7 @@ def _synthetic_pdf() -> bytes:
 
 
 def main() -> None:
-    configured = json.loads(os.environ["OPSPILOT_AUTH_TOKENS"])
+    configured = json.loads(os.environ["AFTERSALES_AUTH_TOKENS"])
     token = next(key for key, value in configured.items()
                  if "knowledge_admin" in value.get("roles", []))
     database_url = os.getenv("DATABASE_URL") or dotenv_values(ROOT / ".env")["DATABASE_URL"]

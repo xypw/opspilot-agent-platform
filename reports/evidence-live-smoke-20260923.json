@@ -2,7 +2,7 @@
   "metadata": {
     "generated_at": "2026-09-23T06:23:19.362836+00:00",
     "mode": "live-review",
-    "cases_file": "opspilot-live-smoke-cases.json",
+    "cases_file": "aftersales-live-smoke-cases.json",
     "cases_sha256": "c6c77a85515eddbaf155fba476cbad9b174638f105d66501dcbfb31c53c7e34d",
     "model": "glm-4.7-flash",
     "endpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
@@ -55,5 +55,6 @@
         "duration_ms": 1472.791
       }
     ]
-  }
+  },
+  "archive_note": "此展示副本已统一项目名称。原始记录见改名前提交 4be7f1b83120fd520dd43f5f43d16721bc8b4b9d 中的同路径文件。"
 }
