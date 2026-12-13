@@ -1,0 +1,1047 @@
+{
+  "passed": true,
+  "counts": {
+    "target": 30,
+    "stock": 99
+  },
+  "mode": "frozen search action and response; graph rules and citations executing",
+  "issues": {},
+  "rows": {
+    "target": [
+      {
+        "id": "target30/target-01-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "dc558c99c089ed0f7b37152f0612d304f9aa657e1e2bdacb32b227c335fc5cb9",
+        "expected_sufficient": true,
+        "answer": "退款将在三个工作日内到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-01-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "bea9699e355484aeb56fa82655d0a2777a793ed42bb6e98e30973b90968e835c",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-02-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "d58442b82d2ac413f5121a53e29910578ef7c6bf6842c8d458976d6c346052ce",
+        "expected_sufficient": true,
+        "answer": "退款一般在五个工作日内原路到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-02-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "b1b59c1d0492e2dd5c532462ec12568750f73cf2e2d118011a7adf7a4a2954da",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-03-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "f87351406bb4088bd3e26bad2c421f0360010d0101aaa28528da157025c911c5",
+        "expected_sufficient": true,
+        "answer": "审核通过后退款在两个工作日内到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-03-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "1ad1db705c3370bb4297ac880d4517eae085a2b336e1c1e9f94ae7878e0c26d8",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-04-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "0205af253c40597672c890618602005795980238ac29ba37d537534c11b406f0",
+        "expected_sufficient": true,
+        "answer": "款项退款后将在三个工作日内到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-04-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "87f6cbcafcd0f612a2b7864d31fa8bade7165079d2563201056ef6b62e666834",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-05-1",
+        "intent": "退款办理",
+        "snapshot_sha256": "9e4f640889bc88ee99495694f3117c5c7ec7aadf8e998da17b8403c9431a3980",
+        "expected_sufficient": true,
+        "answer": "打开订单详情页，点击申请退款并填写原因。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-05-0",
+        "intent": "退款办理",
+        "snapshot_sha256": "6cbf7926106b16fa9594efb04f4b6605e64ffff40e0513533bfa1517e349e8e0",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-06-1",
+        "intent": "退款办理",
+        "snapshot_sha256": "ee51a9c3afdfa4b28f325fd2d424f94fefe129b418b79c4be8f6d13d04279e78",
+        "expected_sufficient": true,
+        "answer": "进入订单详情页，选择申请退款并填写退款原因。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-06-0",
+        "intent": "退款办理",
+        "snapshot_sha256": "0534459c3106827c26f26467d709469db5c1374e8c7145f9657e3c75f0b73806",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-07-1",
+        "intent": "发票办理",
+        "snapshot_sha256": "bc1517e348582da10b45e7ded99277f62062f353ce2905a5c07d9acc05d8740b",
+        "expected_sufficient": true,
+        "answer": "电子发票将发送到订单预留的邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-07-0",
+        "intent": "发票办理",
+        "snapshot_sha256": "7a555bd228d2440619c30881a7cc5ab14bf2fc5a7c94c2b3f7207e3d7033e824",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-08-1",
+        "intent": "发票办理",
+        "snapshot_sha256": "b9f1389c05d198eec0373daf50c9f479ad1789b486353fea4ef70f2bc3e7abd1",
+        "expected_sufficient": true,
+        "answer": "发票发送到用户填写的邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-08-0",
+        "intent": "发票办理",
+        "snapshot_sha256": "80963cd53495bf6aa3367cb56c55567a0d60757b079c3adfef46194c3ec5efd6",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-09-1",
+        "intent": "发票办理",
+        "snapshot_sha256": "37a4025e60b76eb08f64400d67b8998a009779c30f2e58ed271c76106543d7fd",
+        "expected_sufficient": true,
+        "answer": "进入订单详情页，点击申请电子发票并填写邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-09-0",
+        "intent": "发票办理",
+        "snapshot_sha256": "8a4826e5c3a9c2804807e96b68a27745a1ac404c668c695ca212e2b99e3ad0de",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-10-1",
+        "intent": "知识查询",
+        "snapshot_sha256": "0f96e3ad2de5102af6d04c80573cb51fe8306fdc5205bc99bc4ac367ea95ec6c",
+        "expected_sufficient": true,
+        "answer": "高优先级工单应在十五分钟内首次响应。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-10-0",
+        "intent": "知识查询",
+        "snapshot_sha256": "eae8d76c2ac36238de6bc2300eaf8913d4befe39c377e43628920f71bd01393f",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-11-1",
+        "intent": "知识查询",
+        "snapshot_sha256": "e30596210e695b74325d62182ab3b5873c16a4d20045a46ef8f38abfd515e609",
+        "expected_sufficient": true,
+        "answer": "高优先级工单在二十分钟内首次响应。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-11-0",
+        "intent": "知识查询",
+        "snapshot_sha256": "119048216c74f66f5b467a660c06880e111890c2e76b601da948937ba06ae1a6",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-12-1",
+        "intent": "知识查询",
+        "snapshot_sha256": "98c2f5428a5104286bc949469f972a78a1d87d1eb5141b8313adcccc661e54b3",
+        "expected_sufficient": true,
+        "answer": "PAYMENT_901 表示支付被取消。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-12-0",
+        "intent": "知识查询",
+        "snapshot_sha256": "df4f45dbf82a365f307f8ba1ad1ccd17127572fbd4eb372978b9a02db483ae47",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-13-1",
+        "intent": "知识查询",
+        "snapshot_sha256": "85284385f9a75047d48a38115ee1e0a2ad9cce1be8ecc0751483ca95f0d22a92",
+        "expected_sufficient": true,
+        "answer": "PAYMENT_902 表示支付超时。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-13-0",
+        "intent": "知识查询",
+        "snapshot_sha256": "2c1691753f5a7c0f4f3a41a60fec1273b1cf74dfaa6604a6dc1687e53d5f186b",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-14-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "fe85d63cfeead65792bfe863790a1e7b6d53e4c0a7642d6df47f2347df905ff5",
+        "expected_sufficient": true,
+        "answer": "退款审核通过后原路退回支付账户。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-14-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "fb045775e6751ae85101fb6fbf61a1ee50b5a55e52e0d6e9e9ce4741835a13f4",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "target30/target-15-1",
+        "intent": "退款到账",
+        "snapshot_sha256": "68e60e2a675809e355c607e76137e9be705ebedad9f60ac98eadea9142b7bc09",
+        "expected_sufficient": true,
+        "answer": "退款在三个工作日内原路退回支付账户。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "target30/target-15-0",
+        "intent": "退款到账",
+        "snapshot_sha256": "27efc44c701fb085ec8aaa35ff21b5bbd60b593daf23f5426f634cbb86602ce4",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      }
+    ],
+    "stock": [
+      {
+        "id": "sufficiency_cases/refund_eta_answer",
+        "intent": "退款到账",
+        "snapshot_sha256": "bf7c76e837ea2dae019cb75c5f532bc8f7d6a7a1e24c7eb4ab8d91545ba09aa3",
+        "expected_sufficient": true,
+        "answer": "退款审核通过后三个工作日原路到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_online_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "9c65fe9cd315166ce9cae28e0e1182663445fab9ad3dd0a6b25ecd2fa6b7e041",
+        "expected_sufficient": true,
+        "answer": "打开订单详情页，点击申请退款并填写原因。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_counter_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "9084d60eceab8aa691f196f7513d55f39d278d1df501c6ffb7a61be052c8a785",
+        "expected_sufficient": true,
+        "answer": "携带订单号和商品至售后服务台办理退款。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/invoice_destination_answer",
+        "intent": "发票办理",
+        "snapshot_sha256": "0c93b5c057d7db52ba44eb10a9011f131b20a46d53ed33096e0e0970f1faaa3d",
+        "expected_sufficient": true,
+        "answer": "电子发票将发送到订单中填写的邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/priority_sla_answer",
+        "intent": "知识查询",
+        "snapshot_sha256": "8a8ac31f8d0a806ef4c116cbf261f09f3f970a0042d109b075ad0a72c8c905bb",
+        "expected_sufficient": true,
+        "answer": "高优先级工单应在二十分钟内首次响应。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/invoice_application_steps",
+        "intent": "发票办理",
+        "snapshot_sha256": "6ddfd37f474ac5196664bf43411e71fa9eaf5cdbf01bf937d5a6aa29bcfb6183",
+        "expected_sufficient": true,
+        "answer": "进入订单详情页，点击申请电子发票，填写邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_steps_from_eta",
+        "intent": "退款办理",
+        "snapshot_sha256": "9441b725844fb243aade599046fb2860864edbd9995ba8de75329e59324b76a5",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_steps_from_submitted_status",
+        "intent": "退款办理",
+        "snapshot_sha256": "4515ac2c4e399501da7fff58c49da82bc60de83d1ac5c96692d9d2f5e1bd06d1",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_steps_from_counter_status",
+        "intent": "退款办理",
+        "snapshot_sha256": "aa942ee062fd985de6964cc80172ccbee4a9157c3ef2d6bb7aa5516c9ed053d2",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_eta_from_steps",
+        "intent": "退款到账",
+        "snapshot_sha256": "c2adf04f44f7970dd833fdcc657fab643667fb09c0b68fc239656165936a8ff1",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/invoice_destination_from_eligibility",
+        "intent": "发票办理",
+        "snapshot_sha256": "5c271a534f7a138b3692559f96bcad87f5f169871d4d07b1b4e8980781f55355",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/overtime_from_refund",
+        "intent": "知识查询",
+        "snapshot_sha256": "22b52914639e091c7324c0b5526e000bd1e733c7133e91b8add383ef7f5647e1",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/refund_where_from_eta",
+        "intent": "退款办理",
+        "snapshot_sha256": "4d1e9d35030a8d460468be9fb4e1d8dd62a13139f08dc89ebe05c51304114844",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/cancel_order_from_refund_steps",
+        "intent": "订单变更",
+        "snapshot_sha256": "268398c37119521f622c309bc8cfbea3c18208301c945d75aeb2758d63372b63",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_cases/invoice_steps_from_destination",
+        "intent": "发票办理",
+        "snapshot_sha256": "f5f5174fc01737c8210a3e79275e2c5106dcf5afb87d395b21618c773678181b",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c01_emergency_eta",
+        "intent": "退款到账",
+        "snapshot_sha256": "e003f9dea5810740a1c43310baab5747d68f9a9ee7bd9eb7ae6e209a9c8c6772",
+        "expected_sufficient": true,
+        "answer": "紧急退款审核通过后，款项在三个小时内原路到账。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c02_standard_eta",
+        "intent": "退款办理",
+        "snapshot_sha256": "aed989874ee207b6272e1d8239c9fe6872478bc18ec6a19fb1d628c746dc26b6",
+        "expected_sufficient": true,
+        "answer": "普通退款审核通过后三个工作日退回原支付渠道。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c03_refund_online_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "d758228de0b460cc8d014bbda9058f0374fc87f6da9d5d08d6fca38554c5d372",
+        "expected_sufficient": true,
+        "answer": "打开订单详情页，点击申请退款并填写原因后提交。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c04_refund_counter_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "be94694a15b9ae038639349a9075ff2bf02386eb711e92e641d9b29de30945ae",
+        "expected_sufficient": true,
+        "answer": "请携带商品和订单号前往售后服务台办理退款。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c05_invoice_steps",
+        "intent": "发票办理",
+        "snapshot_sha256": "5fa9f0dc88cc39feb0803c89d6edcccd405ad886cb4de06a9b4fec403ff7789a",
+        "expected_sufficient": true,
+        "answer": "进入订单详情页，选择电子发票并填写接收邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c06_invoice_destination",
+        "intent": "发票办理",
+        "snapshot_sha256": "baa66a540acf84ba4a9f3d37df5498298e99da0654b4454c42b1771e964d7e85",
+        "expected_sufficient": true,
+        "answer": "电子发票开具完成后发送至申请时填写的邮箱。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c07_high_ticket_sla",
+        "intent": "知识查询",
+        "snapshot_sha256": "8f9baf753fa1721d76e6af2ef0bc3299a76f3ec489bce6eed769f7a4add3d3c4",
+        "expected_sufficient": true,
+        "answer": "高优先级工单应在二十分钟内首次响应。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c08_normal_ticket_sla",
+        "intent": "知识查询",
+        "snapshot_sha256": "dc8296718bde2b71d19ca48eeccfc24db097565d2d4af7f960ec2d94e0cb1960",
+        "expected_sufficient": true,
+        "answer": "普通优先级工单应在一个工作日内首次响应。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c09_ticket_confirmation",
+        "intent": "知识查询",
+        "snapshot_sha256": "1aa7299c09065a7acbc3005a347504c6fbd97dbdc633df5b1d55c7dec2c7a091",
+        "expected_sufficient": true,
+        "answer": "工单高优先级变更必须经用户确认后执行。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c10_order_cancel",
+        "intent": "订单变更",
+        "snapshot_sha256": "24d76436d0a8362031402c02f24d0d84075884816b3926a38364238615aabac4",
+        "expected_sufficient": true,
+        "answer": "处理中订单不能直接取消，需要联系人工客服。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c11_payment_code",
+        "intent": "知识查询",
+        "snapshot_sha256": "45afb0a3d6f1ca25a1a2252f597436623afbf43d917b91f4a4d0e7bbe9be40f4",
+        "expected_sufficient": true,
+        "answer": "错误码 PAYMENT_403 表示当前账户没有支付权限。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c12_return_window",
+        "intent": "退换资格",
+        "snapshot_sha256": "7f2be973f25e448d34008222b2d197a7c930349d443520db4ff54856b8fce9bb",
+        "expected_sufficient": true,
+        "answer": "商品签收后七天内可以申请无理由退货。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c13_logistics_eta",
+        "intent": "配送查询",
+        "snapshot_sha256": "e3f8df9d9f419bff22664f27e983380a8e623551e4c8744aa8e6d348bf3b67ac",
+        "expected_sufficient": true,
+        "answer": "同城配送通常在二十四小时内送达。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c14_points_expiry",
+        "intent": "知识查询",
+        "snapshot_sha256": "a64da2d8316bfc982eec8c90259af17556217ea802ccb96b6cc9d742468219fe",
+        "expected_sufficient": true,
+        "answer": "会员积分自获得之日起十二个月后过期。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c15_refund_destination",
+        "intent": "退款到账",
+        "snapshot_sha256": "964f8fa8122ffce61ae8cf5291ec063debb95874fd2f9b50024e7b0134d007d4",
+        "expected_sufficient": true,
+        "answer": "退款审核通过后会原路退回原支付账户。\n\n来源：《合成政策样本》第1页",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c16_emergency_from_standard",
+        "intent": "退款到账",
+        "snapshot_sha256": "bab7e0acd7d84e2e2f01a4c971742317237ac44d60c9305c28315ae820375421",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c17_standard_from_emergency",
+        "intent": "退款到账",
+        "snapshot_sha256": "70abed5716b301a35c729917a21960593344a48d44707ef1f0171cc43d3e6f5b",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c18_high_from_normal",
+        "intent": "知识查询",
+        "snapshot_sha256": "71656c6863795db5447cbebb0e57219e6d36a17f25317e1b4d1f1a8fa74529c7",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c19_wrong_payment_code",
+        "intent": "知识查询",
+        "snapshot_sha256": "36056939a86ea43c103f587abd7153dcad14165f31f4658c67ddbe61c763e66d",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c20_invoice_destination_from_eligibility",
+        "intent": "发票办理",
+        "snapshot_sha256": "ded116556f8d32d75b556826255add4590878ccb7a19bedc32071a3a5be3df66",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c21_invoice_steps_from_destination",
+        "intent": "发票办理",
+        "snapshot_sha256": "76648c011c5f4fe525fddd0efc99920b3c1cdf4c5441c014e9356d9ce821ecbb",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c22_refund_steps_from_eta",
+        "intent": "退款办理",
+        "snapshot_sha256": "b855f188e12a8cff9af48ba4ffd54eac124203bf10b5a36d8ce23bad666dc8cc",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c23_refund_eta_from_steps",
+        "intent": "退款到账",
+        "snapshot_sha256": "c70840666e50e4a2aaf95476b96f5ccd387bf7da3a920daf9d9f57cfb1dd0275",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c24_order_cancel_from_refund",
+        "intent": "订单变更",
+        "snapshot_sha256": "e16f7f205143b5c92390ff274f5080117de4771067fd4bb68783b67d24e2037c",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c25_return_from_refund",
+        "intent": "退换资格",
+        "snapshot_sha256": "708204b05940bcc8fe61686a2ae9bb0d800294906e8adac101b0471d3921bf72",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c26_logistics_from_refund",
+        "intent": "配送查询",
+        "snapshot_sha256": "3db05522fc9ffe82e137d3b8aba159b3061da7d43f8a43f5ec806c8d243cb3bc",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c27_points_from_ticket",
+        "intent": "知识查询",
+        "snapshot_sha256": "4690bf3c1dd8cfdc6cb98898ee90baf27d654638b97d60051ed475f1ea272eff",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c28_refund_destination_from_review",
+        "intent": "退款到账",
+        "snapshot_sha256": "1ee71999fd7227b23cef11d15a4cb3b82134f6c91e9a1ab79be7cdae0b2c5d5a",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c29_confirmation_from_sla",
+        "intent": "知识查询",
+        "snapshot_sha256": "9fd07efb91438b25caa78138dc771360f90caa2027aa6cf2fed1c5c6391d7f99",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c30_overtime_from_refund",
+        "intent": "知识查询",
+        "snapshot_sha256": "c909debfc8b7a0256a6f494fe9765fcdbaeea48f3e31817df480fecf38c37383",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c31_warranty_from_return",
+        "intent": "知识查询",
+        "snapshot_sha256": "6d776c668c85db6cec8ecd19f8d96c8989f41956a49ff48cfa38d5eee975d6b7",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "sufficiency_challenge_cases/c32_payment_without_code",
+        "intent": "知识查询",
+        "snapshot_sha256": "64e30235cb91b54e8791db4275d0da63b5d8b98d8b87074677aab483e82d6d5b",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h01_refund_process_paraphrase",
+        "intent": "退款办理",
+        "snapshot_sha256": "464e90f677922ddd40b8675c1fbc454f5dde6e16cbb5899c28e53396f3a3e42d",
+        "expected_sufficient": true,
+        "answer": "在订单记录旁找到售后入口，发起款项返还请求并补充原因后确认。\n\n来源：《售后指南》第2页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h02_refund_timing_colloquial",
+        "intent": "知识查询",
+        "snapshot_sha256": "e52e835d57e8ecb19cb96fc06080904cee84d439a66045d3b253a6a282ffe71d",
+        "expected_sufficient": true,
+        "answer": "退款审核通过后的第三个工作日，款项会退回原支付账户。\n\n来源：《退款时效》第1页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h03_invoice_destination_paraphrase",
+        "intent": "发票办理",
+        "snapshot_sha256": "9f59293e50372bf609b4a71b796dbc2574a1810c4517d4610e26bd588a59c25e",
+        "expected_sufficient": true,
+        "answer": "开具结果会投递至申请人预留的电子信箱。\n\n来源：《开票说明》第3页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h04_return_eligibility_paraphrase",
+        "intent": "退换资格",
+        "snapshot_sha256": "6fec6748cab404bb0325c6bd2a098ef32d48635925871cf0292e2d433a02ae91",
+        "expected_sufficient": true,
+        "answer": "收货未满七日，消费者有权发起无理由退货。\n\n来源：《退货规则》第4页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h05_payment_code_exact",
+        "intent": "知识查询",
+        "snapshot_sha256": "703aa4f2e8d9036ebe33f02b7addc6c38060e572983ed3f387583185b38ebf4f",
+        "expected_sufficient": true,
+        "answer": "PAYMENT_409 表示订单已经完成支付，不能再次扣款。\n\n来源：《支付错误码》第5页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h06_high_ticket_synonym",
+        "intent": "知识查询",
+        "snapshot_sha256": "2f5d0445ac55af1ecf7046f46a404e43c76515e3281970288cffa5b0cbdd0631",
+        "expected_sufficient": true,
+        "answer": "紧急级别的工单须在二十分钟内首次响应。\n\n来源：《工单服务等级》第2页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h07_cancel_process_paraphrase",
+        "intent": "订单变更",
+        "snapshot_sha256": "a379692ed8cd1c19bb3dacf1729b3bafed4a85260cb45cb89483e22e88942b87",
+        "expected_sufficient": true,
+        "answer": "在待发货记录中发起撤销请求，系统校验后关闭该笔交易。\n\n来源：《订单操作》第2页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h08_refund_destination_paraphrase",
+        "intent": "退款到账",
+        "snapshot_sha256": "41935f965579e72a0d96123618b020738ae471620c98a981e0b16381a1952c32",
+        "expected_sufficient": true,
+        "answer": "审核完成后，款项沿原付款方式返还。\n\n来源：《退款路径》第2页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h09_invoice_process_paraphrase",
+        "intent": "发票办理",
+        "snapshot_sha256": "fde8c383e52459f94b2684ca995372b461bad578031e27ddabf63c6307e25142",
+        "expected_sufficient": true,
+        "answer": "订单完成后，在票据服务入口发起开具请求并补全抬头信息。\n\n来源：《发票指南》第1页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h10_membership_expiry",
+        "intent": "知识查询",
+        "snapshot_sha256": "79a7961dadde0ca7bce4943854b994f9489226d94287ea22e0952baed9991b7a",
+        "expected_sufficient": true,
+        "answer": "积分自到账之日起十二个月后失效。\n\n来源：《会员积分》第6页",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h11_process_from_timing",
+        "intent": "退款办理",
+        "snapshot_sha256": "dbf66ba0c2d6a580ffb386f9bf484e720c0db06df9bf96fcb8cf259c1ed7ddfa",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h12_invoice_destination_from_eligibility",
+        "intent": "发票办理",
+        "snapshot_sha256": "99961df4c54932054a294ea735dbc07510f729e965a7a20870ecf572cd09da19",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h13_wrong_payment_identifier",
+        "intent": "知识查询",
+        "snapshot_sha256": "c47f95f27e4d0ae461e523a0e74ccf4c143d86f11766f02423c0199bb61d5965",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h14_urgent_from_standard",
+        "intent": "退款到账",
+        "snapshot_sha256": "fe8bb5a8655592ccf7cbac30adc74d4c6985bcbd0a8b3aa10d893b8b74742192",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h15_return_from_warranty",
+        "intent": "退换资格",
+        "snapshot_sha256": "0b52feb2483cb0bf02cf529c8ce840fe12ddac1f8eb3060ddac01b0c9e9eff18",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h16_timing_from_contact",
+        "intent": "退款到账",
+        "snapshot_sha256": "0e1918cbc6ec3e2943bb2b8cd43ae2fa76fad68b22e5179d5cc9e6d3eb18bc36",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h17_process_from_status",
+        "intent": "退款办理",
+        "snapshot_sha256": "91143865dbe8418f7f44244918f475b369e0c090c5a324889232465dca68b12e",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h18_destination_from_vague_status",
+        "intent": "退款到账",
+        "snapshot_sha256": "7f55dfab93e23f0561e25c0dec27397a14ae51f7371a1015fe532760913f047a",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h19_eligibility_from_amount",
+        "intent": "退款办理",
+        "snapshot_sha256": "2e63224c6a6836b6cef90ec707a5476b17377fee0f45f76fa8d8f57e5f68d54b",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "holdout_cases/h20_high_ticket_from_normal",
+        "intent": "知识查询",
+        "snapshot_sha256": "da47d41be7df4b16cb5091947a5b6ca7ace94a9e8ebe36439dd129dcd1bd330e",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b01_refund_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "1642b2b06101455fddf41bfdd4d1dd6dd56194bd786b4eb18e764c3cb35fe6a7",
+        "expected_sufficient": true,
+        "answer": "从订单列表进入售后页面，发起退款请求并补全原因。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b02_refund_account",
+        "intent": "退款到账",
+        "snapshot_sha256": "d10475fa57086bde6be7690306edd12a0813b672554a6d53cdaa66c8cf8684c8",
+        "expected_sufficient": true,
+        "answer": "退款将退回原银行卡。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b03_invoice_mailbox",
+        "intent": "发票办理",
+        "snapshot_sha256": "d355691e6e060b9da456d9d9bc392f53c8d737802fcb9d1a4b6432b1afa0949f",
+        "expected_sufficient": true,
+        "answer": "电子发票投递至预留电子信箱。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b04_return_right",
+        "intent": "配送查询",
+        "snapshot_sha256": "6b8c77a7000d57cbec5e010f1ea236c4e81c8399583fc4b9e5bb4bd2c335f67b",
+        "expected_sufficient": true,
+        "answer": "商品签收七日内有权申请退货。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b05_ticket_priority",
+        "intent": "知识查询",
+        "snapshot_sha256": "a6dd9dfa08a5e076d88fcc6533955c1a50b6fe56770e6440f1b0d6953f538c4e",
+        "expected_sufficient": true,
+        "answer": "高优先级工单在三十分钟内首次响应。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b06_standard_ticket",
+        "intent": "知识查询",
+        "snapshot_sha256": "115f7058360b23ae2aa115aabf3a975e9b081924f48be93c1004df4922c8f63c",
+        "expected_sufficient": true,
+        "answer": "普通优先级工单在一个工作日内响应。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b07_cancel_steps",
+        "intent": "配送查询",
+        "snapshot_sha256": "498369a863376379d39d27c135afecb87b51ee559dcaf81b50abd4e360ef289f",
+        "expected_sufficient": true,
+        "answer": "请在待发货订单详情发起撤销请求并确认。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b08_invoice_steps",
+        "intent": "发票办理",
+        "snapshot_sha256": "238ae510a3041523497b3453f838f03e2ec5b4b74087b4c8546ab333310f03eb",
+        "expected_sufficient": true,
+        "answer": "在开票入口申请电子发票，补全购买方抬头后确认。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b09_refund_days",
+        "intent": "退款到账",
+        "snapshot_sha256": "3fa466cbd7f9f097662478fb7b6435c759aea7f423262791c7fe8858bd250021",
+        "expected_sufficient": true,
+        "answer": "退款款项在两日内退回。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b10_refund_two_requirements",
+        "intent": "退款到账",
+        "snapshot_sha256": "62299cefd93e99cd40a890375dc919bd6c7bd6525d418742504a257e47776ca7",
+        "expected_sufficient": true,
+        "answer": "退款在三日内返还至原付款账户。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b11_identifier_meaning",
+        "intent": "知识查询",
+        "snapshot_sha256": "c678158891f4511c49d4c4829677cfadefcfa41dc2e6f17265cc5fb89092f4db",
+        "expected_sufficient": true,
+        "answer": "PAYMENT_207 指的是支付请求重复。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b12_points_expiry",
+        "intent": "知识查询",
+        "snapshot_sha256": "0186080789ce8347b7d14cf5310c6c8eee612a997730598defc0190a38d5b8de",
+        "expected_sufficient": true,
+        "answer": "会员积分在十二个月后失效。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b13_return_allowed",
+        "intent": "退换资格",
+        "snapshot_sha256": "af0cfbfe97ae5b2b3373aac93ab7e00648205327e55a384c0f2519ae92081d8a",
+        "expected_sufficient": true,
+        "answer": "收货七日内允许申请无理由退货。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b14_refund_web_steps",
+        "intent": "退款办理",
+        "snapshot_sha256": "6a677464a9d770e72fae60e8f134fada7cf4a4fad513ce060c71dcaa334efb0c",
+        "expected_sufficient": true,
+        "answer": "登录账户后在售后入口发起退款申请，再补全原因。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b15_return_counter",
+        "intent": "退换资格",
+        "snapshot_sha256": "87d703978b9c1609b278890cf88969d9b8bd14583ee8a7a8e84709c6c3601415",
+        "expected_sufficient": true,
+        "answer": "请携带商品与订单号到服务台申请退货。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b16_refund_policy_sentence",
+        "intent": "退款到账",
+        "snapshot_sha256": "775aaa91eaca9abe713d0198c02dbe3206182f1e0cee06392cdcb08b47d6a56c",
+        "expected_sufficient": true,
+        "answer": "退款政策：款项审核通过后两个工作日原路到账。\n\n来源：《新增边界回归》第1页",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b17_return_from_warranty",
+        "intent": "配送查询",
+        "snapshot_sha256": "764ab8af333970abbf8393dd371a332b019789129313694a348672ceea21b13a",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b18_refund_steps_from_other_sentence",
+        "intent": "退款办理",
+        "snapshot_sha256": "59d0ad0ef7061e7977f4f02989b8f5c3d3907cc248ba14c87a796101e60ef027",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b19_refund_time_from_delivery",
+        "intent": "退款到账",
+        "snapshot_sha256": "6ffbb0a5548fe72d180f7e00aba60d071c2d674030cf17e267355b0436f533aa",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b20_refund_time_from_payment",
+        "intent": "退款到账",
+        "snapshot_sha256": "6320f0b34311dc7598c97f888d38a559b01a1b0c268ab529415a8b2f5f2b7d8f",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b21_refund_unknown_time",
+        "intent": "退款到账",
+        "snapshot_sha256": "a228931f5f92f101732fa0577417db25304794c8c795a49414946e9cf2824b31",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b22_invoice_wrong_topic",
+        "intent": "发票办理",
+        "snapshot_sha256": "5d6c2101595b2f23d7469cfe6180620f0fa0365c011f24de94a5c8e37900f3c1",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b23_refund_missing_destination",
+        "intent": "退款到账",
+        "snapshot_sha256": "5cf70a7d2f18e15667630f072e5156c6a92b3a3b0ac8a3d59ee53e2eb4c2d860",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b24_refund_destination_from_invoice",
+        "intent": "退款到账",
+        "snapshot_sha256": "f7918d56e2d8884d6884420c87906b69a5b48d85ea67bcd5cdd43777bdf86803",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b25_ticket_missing_priority",
+        "intent": "知识查询",
+        "snapshot_sha256": "3452f82f79f6c9bd1d17dbea769aa2a3a51be4fb8b71705852bb362d0c5efd4e",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b26_refund_wrong_priority",
+        "intent": "退款到账",
+        "snapshot_sha256": "829c89f6962d9eee841a18a31664852e026abfe797fe7cd513dc3dc42fb9e342",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b27_identifier_other_sentence",
+        "intent": "知识查询",
+        "snapshot_sha256": "5731cffb81401347715491fd3b19046b97c3fa52fdbdb86a1c48fd7362698a1c",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b28_refund_historical_action",
+        "intent": "退款办理",
+        "snapshot_sha256": "0caaf1deb75260b251d5fad3fed46fdeec28ba2e7ce06b0f7ee29f9805432d71",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b29_refund_post_submission",
+        "intent": "退款办理",
+        "snapshot_sha256": "de269545ef4fc765e909df17d6565aeb724b7085c668aac3f4c64376059af116",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b30_unknown_question",
+        "intent": "知识查询",
+        "snapshot_sha256": "202376eadff24156150f7b545beed8d5f2924a22cfe3b467b0750887923ecdb6",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b31_refund_unspecified_policy",
+        "intent": "退款到账",
+        "snapshot_sha256": "a8c311e98c82f99320f275d35ad6e0be86bf719f9ece53af771f8df656b45f75",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      },
+      {
+        "id": "boundary_cases_v3/b32_return_with_warranty_condition",
+        "intent": "退换资格",
+        "snapshot_sha256": "4f0d959cfa69c46e05edcf3cb0f918ee522a98117c89e1bbc7e5f7ca14730e2d",
+        "expected_sufficient": false,
+        "answer": "知识库中没有找到足够证据，暂时无法可靠回答。你可以联系人工客服，或留言补充问题。",
+        "errors": []
+      }
+    ]
+  }
+}

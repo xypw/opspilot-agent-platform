@@ -1,5 +1,6 @@
 """不涉及业务事实的欢迎/界面帮助；不把问候送进政策检索，不批准申请。"""
 import re
+from knowledge_routing import route_question
 
 
 def simple_order_query(question: str) -> str | None:
@@ -13,6 +14,9 @@ def simple_order_query(question: str) -> str | None:
 
 def service_guidance(question: str) -> str | None:
     text = question.strip().lower()
+    clarification = route_question(text).clarification
+    if clarification:
+        return clarification
     order_id=simple_order_query(question)
     if order_id is not None and re.fullmatch(r"O-[0-9]{4}",order_id) is None:
         return (f"你提供的订单号“{order_id}”不符合当前系统的完整编号格式。"

@@ -15,6 +15,7 @@ from evidence_review import ConfiguredEvidenceReviewer, EvidenceReviewReply, ver
 from evidence_support import partition_evidence_for_question
 from knowledge_base import KnowledgeStoreUnavailableError, search_knowledge_candidates
 from knowledge_models import KnowledgeSearchRequest
+from knowledge_routing import route_question
 from order_service_client import OrderServiceError
 from return_draft_client import (
     JavaReturnDraftGateway, ReturnDraftExpired, ReturnDraftRejected,
@@ -54,6 +55,10 @@ def build_service_router(
 
     @router.post("/knowledge/answer", response_model=KnowledgeAnswerResponse)
     def answer_knowledge(request: KnowledgeAnswerRequest) -> KnowledgeAnswerResponse:
+        clarification = route_question(request.query).clarification
+        if clarification:
+            return KnowledgeAnswerResponse(status="INSUFFICIENT_EVIDENCE", answer=clarification,
+                                           evidence=[], missing_information=clarification)
         try:
             candidates = search_knowledge_candidates(request.query, request.limit)
         except KnowledgeStoreUnavailableError:

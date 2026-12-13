@@ -63,10 +63,11 @@ def query_offline_return_eligibility(order_id: str) -> dict | None:
     }
 
 
-def build_isolated_evaluation_graph():
+def build_isolated_evaluation_graph(*, tool_wrapper=None, ticket_repository=None, model_gateway=None):
     """构建使用本地固定数据的 Agent 图，不连接 Redis、数据库或 Java。"""
     # 查询和写操作共享同一个内存工单仓库，避免同一进程读写两个不同数据源。
-    ticket_repository = InMemoryTicketRepository()
+    if ticket_repository is None:
+        ticket_repository = InMemoryTicketRepository()
     action_store = PendingActionStore(ticket_repository=ticket_repository)
     # 每张图持有自己的工具依赖，不修改模块级全局变量，也不会污染其他测试。
     tool_runner = ConfiguredToolExecutor(
@@ -81,7 +82,7 @@ def build_isolated_evaluation_graph():
     # 默认 Checkpointer 是内存版；模型网关的 mock 模式不会读取 API Key。
     return build_agent_graph(
         action_store,
-        ConfiguredAgentModelGateway(),
+        model_gateway if model_gateway is not None else ConfiguredAgentModelGateway(),
         draft_gateway=OfflineEvaluationDraftGateway(),
-        tool_runner=tool_runner.execute,
+        tool_runner=tool_wrapper(tool_runner.execute) if tool_wrapper else tool_runner.execute,
     )

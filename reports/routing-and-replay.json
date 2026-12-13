@@ -1,0 +1,4598 @@
+{
+  "mode": "synthetic lexical routing and isolated mock agent, no external inference",
+  "dataset_sha256": {
+    "agent_task_cases_v2.json": "0a6e561518dc325de737c6c15001e7232ab5accc996036f877fda3d1c71139a8",
+    "trace_libraries.json": "4ccc788c5f27e509ac354a043cb927af4b3a0eb9294102512b2a630a1e19fee5",
+    "routing_fixtures.tsv": "ae47c3afdb56dfc5bba935a406dbab1e36d9571f4e604c3cdd1f434e08a0ba45",
+    "evidence_target30.json": "e9f173ac678b6f53a1cabe199d1a63bafa1909426016781d01adaefbb1a4b19d",
+    "evidence_sufficiency_cases.json": "44056cbaac06b1209ee1e715984b2fb25fe4da225cc7e2289617b744cd1a17a0",
+    "evidence_sufficiency_challenge_cases.json": "579acfee3c4c4e56b5f3a24138dbe1479a1a58512f9a2198164747201a892019",
+    "evidence_holdout_cases.json": "3bf676e24e73b01f76e5d7ec0b8bd72a1bba61b8b7133af4461a9344ca939bae",
+    "evidence_boundary_cases_v3.json": "b658c05f306582de967402ac17a10ca1ad257de67ba62e6e61c7ba71d90035a8"
+  },
+  "capture": {
+    "decision_source": "mock",
+    "repair_items": {},
+    "passed": true,
+    "total": 8,
+    "target_count": 1,
+    "target_passed": 1,
+    "stock_count": 7,
+    "stock_failures": [],
+    "clusters": {}
+  },
+  "replay": {
+    "decision_source": "mock",
+    "repair_items": {},
+    "passed": true,
+    "total": 8,
+    "target_count": 1,
+    "target_passed": 1,
+    "stock_count": 7,
+    "stock_failures": [],
+    "clusters": {}
+  },
+  "routing": {
+    "cases": 120,
+    "source": "synthetic paired, same lexical scorer",
+    "flat": {
+      "wrong_or_missing_library": 24,
+      "wrong_library": 20,
+      "empty": 4,
+      "miss_at_3": 25,
+      "details": [
+        {
+          "question": "订单怎么取消",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "未发货订单能取消吗",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-08",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "想撤销订单",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "取消订单进度在哪看",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-29",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么修改订单地址",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单收货地址填错了",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "修改地址入口在哪",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-14",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单地址还能改吗",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款时间怎么看",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查支付方式",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单详情",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-27",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款记录在哪里",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么查订单号",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单记录在哪",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "订单列表找不到",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我下单后去哪里查询",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-03",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款失败怎么办",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-16",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付异常扣款了",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04",
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付失败如何重试",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-16",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款失败怎么处理",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02",
+            "doc-16"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单完成了怎么看状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-25",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单状态查询",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-03",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "如何查看交易状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04",
+            "doc-17"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我的订单显示什么状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-05",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单快递单号在哪",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "查看运单编号",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-05",
+            "doc-17"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流单号怎么查",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-03",
+            "doc-06"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "订单物流详情",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-02",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单配送时效",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "多久送达",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "发货后几天到货",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-00",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送要多久",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "包裹在哪里",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流怎么查",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单签收异常",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递显示已签收",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-06",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收了没收到",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-23"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收状态错了怎么办",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-05",
+            "doc-09"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "包裹破损了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递损坏怎么处理",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "物流凭证有哪些",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送中包裹坏了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递一直没动",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流停滞怎么办",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "运输进度怎么查",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-00",
+            "doc-17"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单物流不更新",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单退款多久到账",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款时间怎么算",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "钱什么时候退",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "款项返还到哪里",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款退到哪个账户",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-12",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款会退到哪里",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款渠道",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-16",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "能退回款项到银行卡吗",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单怎么退款",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发起退款申请",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "请问如何退钱",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "退款入口在哪",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "可以取消退款吗",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-00",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款申请怎么撤销",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-14",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单如何取消退款",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-14",
+            "doc-01"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "不想退款怎么办",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-04",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "返款失败",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-04",
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-04",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款失败可以重试吗",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-15",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查退款进度",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-00",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款进展怎么看",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单退款状态",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-05",
+            "doc-14"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "退钱进度在哪",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-11",
+            "doc-17"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "订单退货条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品能退吗",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "无理由需要什么条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-09",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货有什么要求",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货寄回地址",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货地址在哪",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-19",
+            "doc-00"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "货物寄回哪里",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退回商品地址怎么查",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "谁承担退货运费",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递寄回费用",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "退回运费谁出",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货邮费怎么算",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退货怎么填写运单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-03",
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "寄回后填快递单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-03",
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货物流怎么填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货单号在哪填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-19",
+            "doc-21"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "商品质量问题怎么退换",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品坏了能退吗",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "申请换货",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-14",
+            "doc-15"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货申请材料",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-14",
+            "doc-15"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收后多久可以退货",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-09",
+            "doc-15"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货期限怎么算",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品收到几天能退",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "无理由期限多少天",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-23"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票抬头怎么写",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票税号",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "抬头能改吗",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "税号填错怎么办",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票条件",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "如何开票",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "电子发票申请入口",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据怎么申请",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-22"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "发票发送到哪",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票邮箱怎么填",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "收票邮箱错了",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票后邮件在哪里",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单发票下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-08",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据下载入口",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-27"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "发票在哪下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么保存电子发票",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票失败怎么办",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-04",
+            "doc-16"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票信息有误",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票异常如何处理",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-22",
+            "doc-28"
+          ],
+          "wrong": true,
+          "miss": false
+        },
+        {
+          "question": "订单开票失败",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查开票进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-11",
+            "doc-17"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "订单发票状态",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-05",
+            "doc-08"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "开票多久完成",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-25",
+            "doc-28"
+          ],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "发票申请怎么查进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-29",
+            "doc-25",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        }
+      ],
+      "wrong_or_missing_library_percent": 20.0,
+      "wrong_library_percent": 16.67,
+      "empty_percent": 3.33,
+      "miss_at_3_percent": 20.83
+    },
+    "routed": {
+      "wrong_or_missing_library": 4,
+      "wrong_library": 0,
+      "empty": 4,
+      "miss_at_3": 18,
+      "details": [
+        {
+          "question": "订单怎么取消",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "未发货订单能取消吗",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "想撤销订单",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "取消订单进度在哪看",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么修改订单地址",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单收货地址填错了",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "修改地址入口在哪",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单地址还能改吗",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款时间怎么看",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查支付方式",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单详情",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款记录在哪里",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么查订单号",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单记录在哪",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "订单列表找不到",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我下单后去哪里查询",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-03"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款失败怎么办",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付异常扣款了",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付失败如何重试",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款失败怎么处理",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单完成了怎么看状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单状态查询",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-03",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "如何查看交易状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我的订单显示什么状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-05",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单快递单号在哪",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-08",
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查看运单编号",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流单号怎么查",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单物流详情",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-08",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单配送时效",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "多久送达",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "发货后几天到货",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送要多久",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "包裹在哪里",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流怎么查",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单签收异常",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递显示已签收",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-06",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收了没收到",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收状态错了怎么办",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "包裹破损了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递损坏怎么处理",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "物流凭证有哪些",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送中包裹坏了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递一直没动",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流停滞怎么办",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "运输进度怎么查",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单物流不更新",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单退款多久到账",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款时间怎么算",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "钱什么时候退",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "款项返还到哪里",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款退到哪个账户",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-12",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款会退到哪里",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款渠道",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-16",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "能退回款项到银行卡吗",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单怎么退款",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发起退款申请",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "请问如何退钱",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": null,
+          "hits": [],
+          "wrong": true,
+          "miss": true
+        },
+        {
+          "question": "退款入口在哪",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "可以取消退款吗",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款申请怎么撤销",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-14",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单如何取消退款",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "不想退款怎么办",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "返款失败",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-13",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款失败可以重试吗",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查退款进度",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款进展怎么看",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单退款状态",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退钱进度在哪",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品能退吗",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "无理由需要什么条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货有什么要求",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货寄回地址",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货地址在哪",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-18",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "货物寄回哪里",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退回商品地址怎么查",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "谁承担退货运费",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递寄回费用",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退回运费谁出",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货邮费怎么算",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "退货怎么填写运单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "寄回后填快递单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货物流怎么填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货单号在哪填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品质量问题怎么退换",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品坏了能退吗",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "申请换货",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货申请材料",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收后多久可以退货",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货期限怎么算",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品收到几天能退",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "无理由期限多少天",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-23"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票抬头怎么写",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票税号",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "抬头能改吗",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "税号填错怎么办",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票条件",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "如何开票",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "电子发票申请入口",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据怎么申请",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票发送到哪",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票邮箱怎么填",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "收票邮箱错了",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票后邮件在哪里",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "订单发票下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据下载入口",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票在哪下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么保存电子发票",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票失败怎么办",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票信息有误",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票异常如何处理",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票失败",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-25",
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查开票进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单发票状态",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票多久完成",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": true
+        },
+        {
+          "question": "发票申请怎么查进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-29",
+            "doc-25",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        }
+      ],
+      "wrong_or_missing_library_percent": 3.33,
+      "wrong_library_percent": 0.0,
+      "empty_percent": 3.33,
+      "miss_at_3_percent": 15.0
+    },
+    "routed_expanded": {
+      "wrong_or_missing_library": 0,
+      "wrong_library": 0,
+      "empty": 0,
+      "miss_at_3": 0,
+      "details": [
+        {
+          "question": "订单怎么取消",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "未发货订单能取消吗",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "想撤销订单",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "取消订单进度在哪看",
+          "expected": "doc-00",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-01",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么修改订单地址",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单收货地址填错了",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "修改地址入口在哪",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单地址还能改吗",
+          "expected": "doc-01",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-01",
+            "doc-00",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款时间怎么看",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查支付方式",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单详情",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款记录在哪里",
+          "expected": "doc-02",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-03",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么查订单号",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单记录在哪",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单列表找不到",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-03",
+            "doc-00",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我下单后去哪里查询",
+          "expected": "doc-03",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-00",
+            "doc-03",
+            "doc-01"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "付款失败怎么办",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付异常扣款了",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-02",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付失败如何重试",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单付款失败怎么处理",
+          "expected": "doc-04",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-04",
+            "doc-02",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单完成了怎么看状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "下单状态查询",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-00",
+            "doc-03"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "如何查看交易状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "我的订单显示什么状态",
+          "expected": "doc-05",
+          "expected_library": "订单",
+          "top_library": "订单",
+          "hits": [
+            "doc-05",
+            "doc-04",
+            "doc-00"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单快递单号在哪",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-06",
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查看运单编号",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流单号怎么查",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单物流详情",
+          "expected": "doc-06",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-08",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单配送时效",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "多久送达",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发货后几天到货",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送要多久",
+          "expected": "doc-07",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "包裹在哪里",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流怎么查",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-07",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递到哪了",
+          "expected": "doc-08",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-06",
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单签收异常",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递显示已签收",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09",
+            "doc-06",
+            "doc-11"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收了没收到",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收状态错了怎么办",
+          "expected": "doc-09",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "包裹破损了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-08"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递损坏怎么处理",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-06",
+            "doc-09",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流凭证有哪些",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-10",
+            "doc-08",
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "配送中包裹坏了",
+          "expected": "doc-10",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-07",
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递一直没动",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-06",
+            "doc-09"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "物流停滞怎么办",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-06",
+            "doc-07"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "运输进度怎么查",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-11",
+            "doc-08",
+            "doc-10"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单物流不更新",
+          "expected": "doc-11",
+          "expected_library": "物流",
+          "top_library": "物流",
+          "hits": [
+            "doc-08",
+            "doc-11",
+            "doc-06"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退款多久到账",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款时间怎么算",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "钱什么时候退",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "款项返还到哪里",
+          "expected": "doc-12",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款退到哪个账户",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-12",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款会退到哪里",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-12",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款渠道",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-13",
+            "doc-16",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "能退回款项到银行卡吗",
+          "expected": "doc-13",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-12",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单怎么退款",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发起退款申请",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "请问如何退钱",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款入口在哪",
+          "expected": "doc-14",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "可以取消退款吗",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款申请怎么撤销",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-14",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单如何取消退款",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "不想退款怎么办",
+          "expected": "doc-15",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-15",
+            "doc-14",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-14",
+            "doc-15"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "返款失败",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "支付后退款失败怎么办",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-13",
+            "doc-14"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款失败可以重试吗",
+          "expected": "doc-16",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-16",
+            "doc-15",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查退款进度",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退款进展怎么看",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-14",
+            "doc-15"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查订单退款状态",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-14",
+            "doc-17",
+            "doc-12"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退钱进度在哪",
+          "expected": "doc-17",
+          "expected_library": "退款",
+          "top_library": "退款",
+          "hits": [
+            "doc-17",
+            "doc-12",
+            "doc-13"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品能退吗",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "无理由需要什么条件",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货有什么要求",
+          "expected": "doc-18",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货寄回地址",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货地址在哪",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-18",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "货物寄回哪里",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退回商品地址怎么查",
+          "expected": "doc-19",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-19",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "谁承担退货运费",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "快递寄回费用",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-20",
+            "doc-21"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退回运费谁出",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货邮费怎么算",
+          "expected": "doc-20",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-20"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货怎么填写运单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "寄回后填快递单号",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货物流怎么填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-21",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单退货单号在哪填",
+          "expected": "doc-21",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-19",
+            "doc-21",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品质量问题怎么退换",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22",
+            "doc-18"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品坏了能退吗",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "申请换货",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退换货申请材料",
+          "expected": "doc-22",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-22"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "签收后多久可以退货",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "退货期限怎么算",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-23",
+            "doc-18",
+            "doc-19"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "商品收到几天能退",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-22",
+            "doc-23"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "无理由期限多少天",
+          "expected": "doc-23",
+          "expected_library": "退货",
+          "top_library": "退货",
+          "hits": [
+            "doc-18",
+            "doc-23"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票抬头怎么写",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票税号",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "抬头能改吗",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "税号填错怎么办",
+          "expected": "doc-24",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-24",
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票条件",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-28"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "如何开票",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-28",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "电子发票申请入口",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据怎么申请",
+          "expected": "doc-25",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-29",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票发送到哪",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票邮箱怎么填",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-26",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "收票邮箱错了",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票后邮件在哪里",
+          "expected": "doc-26",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-26",
+            "doc-28",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单发票下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "票据下载入口",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票在哪下载",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-27",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "怎么保存电子发票",
+          "expected": "doc-27",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-27",
+            "doc-26"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票失败怎么办",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-25",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票信息有误",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-24",
+            "doc-25"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票异常如何处理",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-28",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单开票失败",
+          "expected": "doc-28",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-25",
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "查开票进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-28",
+            "doc-29",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "订单发票状态",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-29",
+            "doc-25",
+            "doc-27"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "开票多久完成",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-25",
+            "doc-28",
+            "doc-29"
+          ],
+          "wrong": false,
+          "miss": false
+        },
+        {
+          "question": "发票申请怎么查进度",
+          "expected": "doc-29",
+          "expected_library": "发票",
+          "top_library": "发票",
+          "hits": [
+            "doc-29",
+            "doc-25",
+            "doc-24"
+          ],
+          "wrong": false,
+          "miss": false
+        }
+      ],
+      "wrong_or_missing_library_percent": 0.0,
+      "wrong_library_percent": 0.0,
+      "empty_percent": 0.0,
+      "miss_at_3_percent": 0.0
+    }
+  },
+  "evidence": {
+    "passed": true,
+    "groups": {
+      "target": {
+        "passed": 30,
+        "total": 30
+      },
+      "stock": {
+        "passed": 99,
+        "total": 99
+      }
+    },
+    "clusters": {},
+    "stock_subset": {
+      "total": 47,
+      "v1_false_accept": 21,
+      "current_false_accept": 0
+    }
+  },
+  "passed": true
+}

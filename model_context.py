@@ -36,6 +36,7 @@ class PreparedContext:
     reserved_output_tokens: int
     removed_history_messages: int
     estimator: str = "utf8_bytes_with_protocol_and_image_reserves"
+    keep_recent_tokens: int = 0
 
 
 def history_references(history: list[dict]) -> list[dict]:
@@ -79,21 +80,29 @@ def prepare_context(messages: list[dict], *, tools=None, response_format=None,
     if any(index == len(original)-1 or original[index].get("role") != "user"
            or not str(original[index].get("content", "")).startswith(HISTORY_NOTICE) for index in optional):
         raise ValueError("只有服务端包装的历史参考可以裁剪")
-    removed = 0
-    while True:
-        envelope = {"messages": _text_envelope(original), "tools": tools or [],
+    def measure(rows):
+        if token_counter is not None:
+            return token_counter(rows, tools or []) + image_count * IMAGE_RESERVE
+        envelope = {"messages": _text_envelope(rows), "tools": tools or [],
                     "response_format": response_format or {}}
-        if token_counter is None:
-            estimate=len(json.dumps(envelope,ensure_ascii=False,separators=(",", ":")).encode("utf-8"))+PROTOCOL_RESERVE
-        else:
-            estimate=token_counter(original,tools or [])
-        estimate += image_count * IMAGE_RESERVE
+        return (len(json.dumps(envelope, ensure_ascii=False, separators=(",", ":")).encode())
+                + PROTOCOL_RESERVE + image_count * IMAGE_RESERVE)
+
+    available = window - output_tokens
+    required = [m for m in original if not m.get("_context_optional")]
+    free = max(0, available - measure(required)) if optional else 0
+    has_retrieval = any(original[i].get("_context_priority") == 2 for i in optional)
+    keep_recent_tokens = free * 3 // 5 if has_retrieval else free
+    removed = 0
+    # Reserve room for targeted older evidence, then spend spare capacity on recent text.
+    while True:
+        estimate = measure(original)
         if estimate + output_tokens <= window:
             cleaned = [{key: value for key, value in item.items() if not key.startswith("_context_")}
                        for item in original]
             return PreparedContext(cleaned, estimate, output_tokens, removed,
                 "qwen2_bpe_ollama0405_text"+("_plus_visual_reserve" if image_count else "") if token_counter else
-                "utf8_bytes_with_protocol_and_image_reserves")
+                "utf8_bytes_with_protocol_and_image_reserves", keep_recent_tokens=keep_recent_tokens)
         candidates = [i for i, item in enumerate(original) if item.get("_context_optional") is True]
         optional_index = min(candidates, key=lambda i:(original[i].get("_context_priority",1),i)) if candidates else None
         if optional_index is None:
@@ -101,5 +110,12 @@ def prepare_context(messages: list[dict], *, tools=None, response_format=None,
                 "当前问题、工具结果或政策证据超过上下文预算；请缩小问题范围或明确订单编号。"
                 "未截断当前内容，未自动重试或执行新业务操作。"
             )
+        if original[optional_index].get("_context_priority", 1) == 1 and has_retrieval:
+            # Preserve recent references while they fit their dynamic share.
+            with_recent = [m for m in original
+                           if not m.get("_context_optional") or m.get("_context_priority", 1) == 1]
+            if measure(with_recent) <= available - free + keep_recent_tokens:
+                optional_index = next(i for i in candidates if original[i].get("_context_priority") == 2)
+                has_retrieval = any(i != optional_index and original[i].get("_context_priority") == 2 for i in candidates)
         original.pop(optional_index)
         removed += 1

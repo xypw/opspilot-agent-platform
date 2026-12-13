@@ -105,14 +105,19 @@ class SiliconFlowReranker:
 
 
 def build_configured_reranker() -> RerankerService | None:
-    """从环境读取 Key；未配置时返回 None，让系统继续使用 RRF。
+    """本机优先使用已缓存的模型，云模式读取配置的服务密钥。
 
     ``os.environ`` 适合 Docker/部署环境，``.env`` 方便本地学习；环境变量优先，
     从而无需为了部署去修改代码。
     """
-    from model_runtime import model_provider
+    from model_runtime import model_provider, setting
+    from local_reranker import LocalReranker, DEFAULT_DIR, WEIGHTS
+    from pathlib import Path
     if model_provider() == "ollama":
-        return None  # 本地模式不能因为本机恰好有旧Key就把问题外发到云端重排。
+        root = Path(setting("LOCAL_RERANKER_PATH") or DEFAULT_DIR)
+        if (root / WEIGHTS).is_file() and (root / "tokenizer.json").is_file():
+            return LocalReranker(root)
+        return None  # 缺少本地权重时保留 RRF，不使用云端密钥。
     env_file = dotenv_values(".env")
     api_key = (os.getenv("SILICONFLOW_API_KEY") or env_file.get("SILICONFLOW_API_KEY") or "").strip()
     if not api_key:

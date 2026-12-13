@@ -36,7 +36,7 @@ GitHub Actions 将在推送后执行；最终状态与原始日志以该提交�
 
 ## 用户批准后的部署补充
 
-- 代码提交 `71dfba070fbb11c1a14bbaa612d032030e20ac44` 已推送；[GitHub Actions 40682062295](https://github.com/xypw/ecommerce-after-sales-assistant/actions/runs/40682062295) 的 Python/Node、真实PG账号事务、Java 和固定模拟任务回归均成功。
+- 代码提交 `71dfba070fbb11c1a14bbaa612d032030e20ac44` 已推送；[GitHub Actions 40682062295](https://github.com/xypw/opspilot-agent-platform/actions/runs/40682062295) 的 Python/Node、真实PG账号事务、Java 和固定模拟任务回归均成功。
 - 用户随后批准本机部署。启动 Docker Desktop 一次后引擎正常；复用原 PG/Redis 数据卷，增量构建 API 与 Java 镜像；Java 打包复用已通过测试的类文件和本机 Maven 缓存，不下载依赖。
 - 应用005及身份回填成功，API、Java、PostgreSQL、Redis 四容器均健康，端口仅绑定127.0.0.1。原应用镜像保留为 `aftersales-api:before-review-20261028-1956` 和 `aftersales-business-service:before-review-20261028-1956`。
 - 本机门户/注册测试显式启用PG后27项通过（含4项离线API边界、23项真实PG测试）。新的真实HTTP跨服务验收24项通过，见[本轮逐项报告](accounts-deployment-20261028-review.json)，临时测试账号和订单已清理。

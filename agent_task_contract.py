@@ -38,9 +38,28 @@ def wants_return_application(question: str) -> bool:
     ))
 
 
+def read_only_plan(question: str) -> list[tuple[str, dict]]:
+    """Only plan a single explicit order plus policy. No draft or mutation tools."""
+    required = required_tools(question)
+    identifiers = set(_ORDER_ID.findall(question))
+    if not required or len(identifiers) != 1:
+        return []
+    order_id = identifiers.pop()
+    policy = _ORDER_ID.sub(" ", question)
+    policy = re.sub(r"^(?:请|帮我|麻烦|请问)*(?:查询|查一下|查|查看)?订单(?:号|编号)?[：:\s，,。]*", "", policy)
+    policy = re.sub(r"^(?:并且|同时|并|再)?(?:告诉我|帮我查|查询|请问)?(?:的)?", "", policy).strip()
+    if not policy or len(policy) > 200:
+        return []
+    actions = [("query_order", {"order_id":order_id})]
+    if "check_return_eligibility" in required:
+        actions.append(("check_return_eligibility", {"order_id":order_id}))
+    actions.append(("search_knowledge_base", {"query":policy, "limit":3}))
+    return actions
+
+
 def grounded_order_policy_answer(question: str, trace: list[dict],
                                  evidence: list[dict]) -> str:
-    """模型负责选择工具；最终业务事实只来自已校验的订单与政策片段。"""
+    """最终业务事实只来自已校验的订单与政策片段。"""
     order = next((step["result"] for step in trace
                   if step["tool_name"] == "query_order" and step["result"] is not None), None)
     if order is None or not evidence:

@@ -11,6 +11,8 @@ htmlcov/
 !.env.example
 *.log
 output/evaluation/current-agent-evaluation.json
+reports/*.tmp.ndjson
+reports/*.snapshot.tmp.json
 # Java 构建产物与本机依赖缓存，不进入项目源码。
 business-service/target/
 .maven-cache/

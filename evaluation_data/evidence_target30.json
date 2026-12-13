@@ -1,0 +1,182 @@
+[
+  {
+    "case_id": "target-01-1",
+    "question": "想知道退款多长时间到账？",
+    "candidate_content": "退款将在三个工作日内到账。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-01-0",
+    "question": "想知道退款多长时间到账？",
+    "candidate_content": "进入售后页面并点击申请退款。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-02-1",
+    "question": "退款几天能到账？",
+    "candidate_content": "退款一般在五个工作日内原路到账。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-02-0",
+    "question": "退款几天能到账？",
+    "candidate_content": "快递在五个工作日内发货。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-03-1",
+    "question": "审核通过后退款多久到账？",
+    "candidate_content": "审核通过后退款在两个工作日内到账。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-03-0",
+    "question": "审核通过后退款多久到账？",
+    "candidate_content": "退款申请已提交，请耐心等待。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-04-1",
+    "question": "退款到账需要多久？",
+    "candidate_content": "款项退款后将在三个工作日内到账。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-04-0",
+    "question": "退款到账需要多久？",
+    "candidate_content": "发货通常需要三个工作日。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-05-1",
+    "question": "我想申请退款，怎么操作？",
+    "candidate_content": "打开订单详情页，点击申请退款并填写原因。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-05-0",
+    "question": "我想申请退款，怎么操作？",
+    "candidate_content": "退款完成后款项原路到账。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-06-1",
+    "question": "我如何申请退款？",
+    "candidate_content": "进入订单详情页，选择申请退款并填写退款原因。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-06-0",
+    "question": "我如何申请退款？",
+    "candidate_content": "申请退款后请等候审核。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-07-1",
+    "question": "电子发票会发到哪里？",
+    "candidate_content": "电子发票将发送到订单预留的邮箱。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-07-0",
+    "question": "电子发票会发到哪里？",
+    "candidate_content": "电子发票可以在完成订单后申请。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-08-1",
+    "question": "发票会发到哪个邮箱？",
+    "candidate_content": "发票发送到用户填写的邮箱。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-08-0",
+    "question": "发票会发到哪个邮箱？",
+    "candidate_content": "联系客服请通过服务邮箱。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-09-1",
+    "question": "电子发票如何申请？",
+    "candidate_content": "进入订单详情页，点击申请电子发票并填写邮箱。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-09-0",
+    "question": "电子发票如何申请？",
+    "candidate_content": "电子发票已发送至邮箱。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-10-1",
+    "question": "高优先级工单多久首次响应？",
+    "candidate_content": "高优先级工单应在十五分钟内首次响应。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-10-0",
+    "question": "高优先级工单多久首次响应？",
+    "candidate_content": "普通工单应在十五分钟内首次响应。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-11-1",
+    "question": "高优先级工单的响应时效是多少？",
+    "candidate_content": "高优先级工单在二十分钟内首次响应。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-11-0",
+    "question": "高优先级工单的响应时效是多少？",
+    "candidate_content": "高优先级工单已提交，普通工单一天内响应。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-12-1",
+    "question": "PAYMENT_901 表示什么？",
+    "candidate_content": "PAYMENT_901 表示支付被取消。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-12-0",
+    "question": "PAYMENT_901 表示什么？",
+    "candidate_content": "PAYMENT_902 表示支付被取消。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-13-1",
+    "question": "PAYMENT_902 是什么意思？",
+    "candidate_content": "PAYMENT_902 表示支付超时。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-13-0",
+    "question": "PAYMENT_902 是什么意思？",
+    "candidate_content": "PAYMENT_902 处理中，PAYMENT_903 表示支付超时。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-14-1",
+    "question": "退款退到哪里？",
+    "candidate_content": "退款审核通过后原路退回支付账户。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-14-0",
+    "question": "退款退到哪里？",
+    "candidate_content": "退款在三个工作日内到账。",
+    "sufficient": false
+  },
+  {
+    "case_id": "target-15-1",
+    "question": "退款多久，退到哪里？",
+    "candidate_content": "退款在三个工作日内原路退回支付账户。",
+    "sufficient": true
+  },
+  {
+    "case_id": "target-15-0",
+    "question": "退款多久，退到哪里？",
+    "candidate_content": "退款在三个工作日内到账。",
+    "sufficient": false
+  }
+]

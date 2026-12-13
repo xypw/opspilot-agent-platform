@@ -1,0 +1,3215 @@
+{
+  "cases": 120,
+  "scored_queries": 114,
+  "promotion_margin": 0.5,
+  "threshold": 0.6,
+  "metrics": {
+    "rrf": {
+      "hit_at_1": 95,
+      "miss_at_3": 12,
+      "recall_at_3": 0.9,
+      "mrr_at_3": 0.8430555555555556
+    },
+    "reranked": {
+      "hit_at_1": 90,
+      "miss_at_3": 14,
+      "recall_at_3": 0.8833333333333333,
+      "mrr_at_3": 0.8125
+    },
+    "guarded": {
+      "hit_at_1": 97,
+      "miss_at_3": 12,
+      "recall_at_3": 0.9,
+      "mrr_at_3": 0.851388888888889
+    }
+  },
+  "rows": [
+    {
+      "question": "订单怎么取消",
+      "library": "订单",
+      "expected": "doc-00",
+      "candidates": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "scores": [
+        0.9835175150355231,
+        0.0038964527847169606,
+        0.0008783298377521864
+      ]
+    },
+    {
+      "question": "未发货订单能取消吗",
+      "library": "订单",
+      "expected": "doc-00",
+      "candidates": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "scores": [
+        0.9987588033005036,
+        0.007766729261204481,
+        0.0004724160717162445
+      ]
+    },
+    {
+      "question": "想撤销订单",
+      "library": "订单",
+      "expected": "doc-00",
+      "candidates": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "scores": [
+        0.005725054453591318,
+        0.0048010643728542265,
+        0.00028877158745699825
+      ]
+    },
+    {
+      "question": "取消订单进度在哪看",
+      "library": "订单",
+      "expected": "doc-00",
+      "candidates": [
+        "doc-00",
+        "doc-03",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-00",
+        "doc-03",
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-00",
+        "doc-05",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-00",
+        "doc-03",
+        "doc-05"
+      ],
+      "scores": [
+        0.9847678095166811,
+        0.008421195851257663,
+        0.00024285328659813722
+      ]
+    },
+    {
+      "question": "怎么修改订单地址",
+      "library": "订单",
+      "expected": "doc-01",
+      "candidates": [
+        "doc-01",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-01",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-01",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-01",
+        "doc-03"
+      ],
+      "scores": [
+        0.9977114270577736,
+        0.00021007328650831593
+      ]
+    },
+    {
+      "question": "订单收货地址填错了",
+      "library": "订单",
+      "expected": "doc-01",
+      "candidates": [
+        "doc-01",
+        "doc-00",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-01",
+        "doc-00",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-01",
+        "doc-00",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-01",
+        "doc-00",
+        "doc-03"
+      ],
+      "scores": [
+        0.8223853164172017,
+        0.08049260570800186,
+        0.010450035586398749
+      ]
+    },
+    {
+      "question": "修改地址入口在哪",
+      "library": "订单",
+      "expected": "doc-01",
+      "candidates": [
+        "doc-01"
+      ],
+      "rrf": [
+        "doc-01"
+      ],
+      "reranked": [
+        "doc-01"
+      ],
+      "guarded": [
+        "doc-01"
+      ],
+      "scores": [
+        0.7832928196683311
+      ]
+    },
+    {
+      "question": "订单地址还能改吗",
+      "library": "订单",
+      "expected": "doc-01",
+      "candidates": [
+        "doc-01",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-01",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-01",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-01",
+        "doc-03"
+      ],
+      "scores": [
+        0.8419767979994925,
+        0.007559791547573469
+      ]
+    },
+    {
+      "question": "订单付款时间怎么看",
+      "library": "订单",
+      "expected": "doc-02",
+      "candidates": [
+        "doc-02",
+        "doc-03",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-02",
+        "doc-03",
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-02",
+        "doc-05",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-02",
+        "doc-03",
+        "doc-05"
+      ],
+      "scores": [
+        0.9647684312020864,
+        0.02700891267274793,
+        0.0006006377088624028
+      ]
+    },
+    {
+      "question": "查支付方式",
+      "library": "订单",
+      "expected": "doc-02",
+      "candidates": [
+        "doc-02",
+        "doc-04"
+      ],
+      "rrf": [
+        "doc-02",
+        "doc-04"
+      ],
+      "reranked": [
+        "doc-04",
+        "doc-02"
+      ],
+      "guarded": [
+        "doc-02",
+        "doc-04"
+      ],
+      "scores": [
+        0.01171731907911917,
+        0.0035464207392094495
+      ]
+    },
+    {
+      "question": "查订单详情",
+      "library": "订单",
+      "expected": "doc-02",
+      "candidates": [
+        "doc-02",
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-02",
+        "doc-03",
+        "doc-00"
+      ],
+      "reranked": [
+        "doc-02",
+        "doc-05",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-02",
+        "doc-03",
+        "doc-00"
+      ],
+      "scores": [
+        0.9980056367032721,
+        0.931003525866515,
+        0.14811971520941336
+      ]
+    },
+    {
+      "question": "付款记录在哪里",
+      "library": "订单",
+      "expected": "doc-02",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "怎么查订单号",
+      "library": "订单",
+      "expected": "doc-03",
+      "candidates": [
+        "doc-03",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-03",
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-03",
+        "doc-05"
+      ],
+      "guarded": [
+        "doc-03",
+        "doc-05"
+      ],
+      "scores": [
+        0.987871389049561,
+        0.4920652828338284
+      ]
+    },
+    {
+      "question": "下单记录在哪",
+      "library": "订单",
+      "expected": "doc-03",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "订单列表找不到",
+      "library": "订单",
+      "expected": "doc-03",
+      "candidates": [
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-05",
+        "doc-00",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "scores": [
+        0.006302551629648822,
+        0.003311884208026736,
+        0.0028336019232367443
+      ]
+    },
+    {
+      "question": "我下单后去哪里查询",
+      "library": "订单",
+      "expected": "doc-03",
+      "candidates": [
+        "doc-03",
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-03",
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-03",
+        "doc-05"
+      ],
+      "guarded": [
+        "doc-03",
+        "doc-05"
+      ],
+      "scores": [
+        0.020554995964268973,
+        0.013599531279744132
+      ]
+    },
+    {
+      "question": "付款失败怎么办",
+      "library": "订单",
+      "expected": "doc-04",
+      "candidates": [
+        "doc-04"
+      ],
+      "rrf": [
+        "doc-04"
+      ],
+      "reranked": [
+        "doc-04"
+      ],
+      "guarded": [
+        "doc-04"
+      ],
+      "scores": [
+        0.9858547763457391
+      ]
+    },
+    {
+      "question": "支付异常扣款了",
+      "library": "订单",
+      "expected": "doc-04",
+      "candidates": [
+        "doc-04"
+      ],
+      "rrf": [
+        "doc-04"
+      ],
+      "reranked": [
+        "doc-04"
+      ],
+      "guarded": [
+        "doc-04"
+      ],
+      "scores": [
+        0.00123688198077089
+      ]
+    },
+    {
+      "question": "支付失败如何重试",
+      "library": "订单",
+      "expected": "doc-04",
+      "candidates": [
+        "doc-04"
+      ],
+      "rrf": [
+        "doc-04"
+      ],
+      "reranked": [
+        "doc-04"
+      ],
+      "guarded": [
+        "doc-04"
+      ],
+      "scores": [
+        0.304778006457461
+      ]
+    },
+    {
+      "question": "订单付款失败怎么处理",
+      "library": "订单",
+      "expected": "doc-04",
+      "candidates": [
+        "doc-04",
+        "doc-02"
+      ],
+      "rrf": [
+        "doc-04",
+        "doc-02"
+      ],
+      "reranked": [
+        "doc-04",
+        "doc-02"
+      ],
+      "guarded": [
+        "doc-04",
+        "doc-02"
+      ],
+      "scores": [
+        0.9937016368355891,
+        6.838536066835406e-05
+      ]
+    },
+    {
+      "question": "订单完成了怎么看状态",
+      "library": "订单",
+      "expected": "doc-05",
+      "candidates": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-05",
+        "doc-03",
+        "doc-02"
+      ],
+      "guarded": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "scores": [
+        0.9991144044216999,
+        0.0005626814821395241,
+        0.00023255885400736619
+      ]
+    },
+    {
+      "question": "下单状态查询",
+      "library": "订单",
+      "expected": "doc-05",
+      "candidates": [
+        "doc-05",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-05",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-05",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-05",
+        "doc-03"
+      ],
+      "scores": [
+        0.01275577651650478,
+        0.0065585425868196585
+      ]
+    },
+    {
+      "question": "如何查看交易状态",
+      "library": "订单",
+      "expected": "doc-05",
+      "candidates": [
+        "doc-05"
+      ],
+      "rrf": [
+        "doc-05"
+      ],
+      "reranked": [
+        "doc-05"
+      ],
+      "guarded": [
+        "doc-05"
+      ],
+      "scores": [
+        0.998580162288384
+      ]
+    },
+    {
+      "question": "我的订单显示什么状态",
+      "library": "订单",
+      "expected": "doc-05",
+      "candidates": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "rrf": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "reranked": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "guarded": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "scores": [
+        0.6351726503550145,
+        0.029324287842920474,
+        0.007444312834274455
+      ]
+    },
+    {
+      "question": "订单快递单号在哪",
+      "library": "物流",
+      "expected": "doc-06",
+      "candidates": [
+        "doc-08",
+        "doc-06"
+      ],
+      "rrf": [
+        "doc-08",
+        "doc-06"
+      ],
+      "reranked": [
+        "doc-06",
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-08",
+        "doc-06"
+      ],
+      "scores": [
+        0.0037291435935129266,
+        0.00025725232844948595
+      ]
+    },
+    {
+      "question": "查看运单编号",
+      "library": "物流",
+      "expected": "doc-06",
+      "candidates": [
+        "doc-06",
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-06",
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-06",
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-06",
+        "doc-08"
+      ],
+      "scores": [
+        0.9987400886174144,
+        0.00010253385354290332
+      ]
+    },
+    {
+      "question": "物流单号怎么查",
+      "library": "物流",
+      "expected": "doc-06",
+      "candidates": [
+        "doc-06",
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-06",
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-06",
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-06",
+        "doc-08"
+      ],
+      "scores": [
+        0.9974747712086833,
+        0.9507270938803776
+      ]
+    },
+    {
+      "question": "订单物流详情",
+      "library": "物流",
+      "expected": "doc-06",
+      "candidates": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "rrf": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "reranked": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "guarded": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "scores": [
+        0.9990665977098743,
+        0.9972047595750627,
+        0.0018734916049966165
+      ]
+    },
+    {
+      "question": "订单配送时效",
+      "library": "物流",
+      "expected": "doc-07",
+      "candidates": [
+        "doc-07"
+      ],
+      "rrf": [
+        "doc-07"
+      ],
+      "reranked": [
+        "doc-07"
+      ],
+      "guarded": [
+        "doc-07"
+      ],
+      "scores": [
+        0.7152559924495276
+      ]
+    },
+    {
+      "question": "多久送达",
+      "library": "物流",
+      "expected": "doc-07",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "发货后几天到货",
+      "library": "物流",
+      "expected": "doc-07",
+      "candidates": [
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-08"
+      ],
+      "scores": [
+        0.8366238204175944
+      ]
+    },
+    {
+      "question": "配送要多久",
+      "library": "物流",
+      "expected": "doc-07",
+      "candidates": [
+        "doc-07"
+      ],
+      "rrf": [
+        "doc-07"
+      ],
+      "reranked": [
+        "doc-07"
+      ],
+      "guarded": [
+        "doc-07"
+      ],
+      "scores": [
+        0.007608112121132084
+      ]
+    },
+    {
+      "question": "订单到哪了",
+      "library": "物流",
+      "expected": "doc-08",
+      "candidates": [
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-08"
+      ],
+      "scores": [
+        0.0006226125567208506
+      ]
+    },
+    {
+      "question": "包裹在哪里",
+      "library": "物流",
+      "expected": "doc-08",
+      "candidates": [
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-08"
+      ],
+      "scores": [
+        0.004099746208055135
+      ]
+    },
+    {
+      "question": "物流怎么查",
+      "library": "物流",
+      "expected": "doc-08",
+      "candidates": [
+        "doc-06",
+        "doc-08",
+        "doc-10",
+        "doc-11"
+      ],
+      "rrf": [
+        "doc-06",
+        "doc-08",
+        "doc-10"
+      ],
+      "reranked": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "guarded": [
+        "doc-06",
+        "doc-08",
+        "doc-10"
+      ],
+      "scores": [
+        0.9977290711076784,
+        0.03689566110460498,
+        0.003381471556758217
+      ]
+    },
+    {
+      "question": "快递到哪了",
+      "library": "物流",
+      "expected": "doc-08",
+      "candidates": [
+        "doc-06"
+      ],
+      "rrf": [
+        "doc-06"
+      ],
+      "reranked": [
+        "doc-06"
+      ],
+      "guarded": [
+        "doc-06"
+      ],
+      "scores": [
+        0.001174417785769934
+      ]
+    },
+    {
+      "question": "订单签收异常",
+      "library": "物流",
+      "expected": "doc-09",
+      "candidates": [
+        "doc-09"
+      ],
+      "rrf": [
+        "doc-09"
+      ],
+      "reranked": [
+        "doc-09"
+      ],
+      "guarded": [
+        "doc-09"
+      ],
+      "scores": [
+        0.988748110200386
+      ]
+    },
+    {
+      "question": "快递显示已签收",
+      "library": "物流",
+      "expected": "doc-09",
+      "candidates": [
+        "doc-09",
+        "doc-06",
+        "doc-11",
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-09",
+        "doc-06",
+        "doc-11"
+      ],
+      "reranked": [
+        "doc-09",
+        "doc-06",
+        "doc-11"
+      ],
+      "guarded": [
+        "doc-09",
+        "doc-06",
+        "doc-11"
+      ],
+      "scores": [
+        0.9830195063252077,
+        0.00049016492416873,
+        0.0002546762209632862
+      ]
+    },
+    {
+      "question": "签收了没收到",
+      "library": "物流",
+      "expected": "doc-09",
+      "candidates": [
+        "doc-09"
+      ],
+      "rrf": [
+        "doc-09"
+      ],
+      "reranked": [
+        "doc-09"
+      ],
+      "guarded": [
+        "doc-09"
+      ],
+      "scores": [
+        0.004331012607107262
+      ]
+    },
+    {
+      "question": "签收状态错了怎么办",
+      "library": "物流",
+      "expected": "doc-09",
+      "candidates": [
+        "doc-09"
+      ],
+      "rrf": [
+        "doc-09"
+      ],
+      "reranked": [
+        "doc-09"
+      ],
+      "guarded": [
+        "doc-09"
+      ],
+      "scores": [
+        0.6567832901295846
+      ]
+    },
+    {
+      "question": "包裹破损了",
+      "library": "物流",
+      "expected": "doc-10",
+      "candidates": [
+        "doc-10"
+      ],
+      "rrf": [
+        "doc-10"
+      ],
+      "reranked": [
+        "doc-10"
+      ],
+      "guarded": [
+        "doc-10"
+      ],
+      "scores": [
+        0.9988998649568519
+      ]
+    },
+    {
+      "question": "快递损坏怎么处理",
+      "library": "物流",
+      "expected": "doc-10",
+      "candidates": [
+        "doc-10"
+      ],
+      "rrf": [
+        "doc-10"
+      ],
+      "reranked": [
+        "doc-10"
+      ],
+      "guarded": [
+        "doc-10"
+      ],
+      "scores": [
+        4.828353512868443e-05
+      ]
+    },
+    {
+      "question": "物流凭证有哪些",
+      "library": "物流",
+      "expected": "doc-10",
+      "candidates": [
+        "doc-10",
+        "doc-06",
+        "doc-08"
+      ],
+      "rrf": [
+        "doc-10",
+        "doc-06",
+        "doc-08"
+      ],
+      "reranked": [
+        "doc-10",
+        "doc-06",
+        "doc-08"
+      ],
+      "guarded": [
+        "doc-10",
+        "doc-06",
+        "doc-08"
+      ],
+      "scores": [
+        0.9896620169055995,
+        0.0033455514676504726,
+        0.001462132926753406
+      ]
+    },
+    {
+      "question": "配送中包裹坏了",
+      "library": "物流",
+      "expected": "doc-10",
+      "candidates": [
+        "doc-08",
+        "doc-10",
+        "doc-09"
+      ],
+      "rrf": [
+        "doc-08",
+        "doc-10",
+        "doc-09"
+      ],
+      "reranked": [
+        "doc-10",
+        "doc-08",
+        "doc-09"
+      ],
+      "guarded": [
+        "doc-08",
+        "doc-10",
+        "doc-09"
+      ],
+      "scores": [
+        0.00459679945978537,
+        0.00013412042014799276,
+        3.0444456526588446e-05
+      ]
+    },
+    {
+      "question": "快递一直没动",
+      "library": "物流",
+      "expected": "doc-11",
+      "candidates": [
+        "doc-11"
+      ],
+      "rrf": [
+        "doc-11"
+      ],
+      "reranked": [
+        "doc-11"
+      ],
+      "guarded": [
+        "doc-11"
+      ],
+      "scores": [
+        0.002171942368935147
+      ]
+    },
+    {
+      "question": "物流停滞怎么办",
+      "library": "物流",
+      "expected": "doc-11",
+      "candidates": [
+        "doc-11",
+        "doc-06",
+        "doc-10"
+      ],
+      "rrf": [
+        "doc-11",
+        "doc-06",
+        "doc-10"
+      ],
+      "reranked": [
+        "doc-11",
+        "doc-10",
+        "doc-06"
+      ],
+      "guarded": [
+        "doc-11",
+        "doc-06",
+        "doc-10"
+      ],
+      "scores": [
+        0.9926370396690186,
+        0.0019021490855792196,
+        0.001333339490162161
+      ]
+    },
+    {
+      "question": "运输进度怎么查",
+      "library": "物流",
+      "expected": "doc-11",
+      "candidates": [
+        "doc-11",
+        "doc-06"
+      ],
+      "rrf": [
+        "doc-11",
+        "doc-06"
+      ],
+      "reranked": [
+        "doc-11",
+        "doc-06"
+      ],
+      "guarded": [
+        "doc-11",
+        "doc-06"
+      ],
+      "scores": [
+        0.005056650623631161,
+        0.0003797491292078784
+      ]
+    },
+    {
+      "question": "订单物流不更新",
+      "library": "物流",
+      "expected": "doc-11",
+      "candidates": [
+        "doc-08",
+        "doc-06",
+        "doc-11",
+        "doc-09",
+        "doc-10"
+      ],
+      "rrf": [
+        "doc-08",
+        "doc-06",
+        "doc-11"
+      ],
+      "reranked": [
+        "doc-08",
+        "doc-09",
+        "doc-06"
+      ],
+      "guarded": [
+        "doc-08",
+        "doc-06",
+        "doc-11"
+      ],
+      "scores": [
+        0.0034373997048199913,
+        0.003088468793656174,
+        0.0019376193908294535
+      ]
+    },
+    {
+      "question": "订单退款多久到账",
+      "library": "退款",
+      "expected": "doc-12",
+      "candidates": [
+        "doc-12",
+        "doc-14",
+        "doc-13",
+        "doc-17",
+        "doc-15"
+      ],
+      "rrf": [
+        "doc-12",
+        "doc-14",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-12",
+        "doc-13",
+        "doc-15"
+      ],
+      "guarded": [
+        "doc-12",
+        "doc-14",
+        "doc-13"
+      ],
+      "scores": [
+        0.684802373777692,
+        0.5878264959714706,
+        0.01932219461765597
+      ]
+    },
+    {
+      "question": "退款时间怎么算",
+      "library": "退款",
+      "expected": "doc-12",
+      "candidates": [
+        "doc-12",
+        "doc-17",
+        "doc-13"
+      ],
+      "rrf": [
+        "doc-12",
+        "doc-17",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "guarded": [
+        "doc-12",
+        "doc-17",
+        "doc-13"
+      ],
+      "scores": [
+        0.0861398586221053,
+        0.008902283287943845,
+        0.0056589851901658736
+      ]
+    },
+    {
+      "question": "钱什么时候退",
+      "library": "退款",
+      "expected": "doc-12",
+      "candidates": [
+        "doc-13",
+        "doc-17",
+        "doc-15"
+      ],
+      "rrf": [
+        "doc-13",
+        "doc-17",
+        "doc-15"
+      ],
+      "reranked": [
+        "doc-17",
+        "doc-15",
+        "doc-13"
+      ],
+      "guarded": [
+        "doc-13",
+        "doc-17",
+        "doc-15"
+      ],
+      "scores": [
+        0.008999034922490276,
+        0.007070818673809927,
+        0.004212326484644226
+      ]
+    },
+    {
+      "question": "款项返还到哪里",
+      "library": "退款",
+      "expected": "doc-12",
+      "candidates": [
+        "doc-12"
+      ],
+      "rrf": [
+        "doc-12"
+      ],
+      "reranked": [
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-12"
+      ],
+      "scores": [
+        0.9500040293744383
+      ]
+    },
+    {
+      "question": "退款退到哪个账户",
+      "library": "退款",
+      "expected": "doc-13",
+      "candidates": [
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-14",
+        "doc-15"
+      ],
+      "rrf": [
+        "doc-13",
+        "doc-12",
+        "doc-17"
+      ],
+      "reranked": [
+        "doc-13",
+        "doc-12",
+        "doc-15"
+      ],
+      "guarded": [
+        "doc-13",
+        "doc-12",
+        "doc-17"
+      ],
+      "scores": [
+        0.9763220727145794,
+        0.5273058079831758,
+        0.06850129192512822
+      ]
+    },
+    {
+      "question": "退款会退到哪里",
+      "library": "退款",
+      "expected": "doc-13",
+      "candidates": [
+        "doc-13",
+        "doc-12",
+        "doc-14",
+        "doc-17",
+        "doc-15",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-13",
+        "doc-12",
+        "doc-14"
+      ],
+      "reranked": [
+        "doc-13",
+        "doc-15",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-13",
+        "doc-12",
+        "doc-14"
+      ],
+      "scores": [
+        0.3445299318272956,
+        0.24301946122627047,
+        0.23564342343686398
+      ]
+    },
+    {
+      "question": "支付后退款渠道",
+      "library": "退款",
+      "expected": "doc-13",
+      "candidates": [
+        "doc-13",
+        "doc-12",
+        "doc-16",
+        "doc-17",
+        "doc-14",
+        "doc-15"
+      ],
+      "rrf": [
+        "doc-13",
+        "doc-12",
+        "doc-16"
+      ],
+      "reranked": [
+        "doc-13",
+        "doc-16",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-13",
+        "doc-12",
+        "doc-16"
+      ],
+      "scores": [
+        0.96932066051711,
+        0.8380874688049471,
+        0.029362023591838926
+      ]
+    },
+    {
+      "question": "能退回款项到银行卡吗",
+      "library": "退款",
+      "expected": "doc-13",
+      "candidates": [
+        "doc-12",
+        "doc-13",
+        "doc-15",
+        "doc-14",
+        "doc-16",
+        "doc-17"
+      ],
+      "rrf": [
+        "doc-12",
+        "doc-13",
+        "doc-15"
+      ],
+      "reranked": [
+        "doc-12",
+        "doc-16",
+        "doc-17"
+      ],
+      "guarded": [
+        "doc-12",
+        "doc-13",
+        "doc-15"
+      ],
+      "scores": [
+        0.02599574746289807,
+        0.00911836205827052,
+        0.008839865116989552
+      ]
+    },
+    {
+      "question": "订单怎么退款",
+      "library": "退款",
+      "expected": "doc-14",
+      "candidates": [
+        "doc-14",
+        "doc-15",
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-14",
+        "doc-15",
+        "doc-17"
+      ],
+      "reranked": [
+        "doc-14",
+        "doc-16",
+        "doc-17"
+      ],
+      "guarded": [
+        "doc-14",
+        "doc-15",
+        "doc-17"
+      ],
+      "scores": [
+        0.8853438826195824,
+        0.036075775243356506,
+        0.034396552275623604
+      ]
+    },
+    {
+      "question": "发起退款申请",
+      "library": "退款",
+      "expected": "doc-14",
+      "candidates": [
+        "doc-14",
+        "doc-15",
+        "doc-12",
+        "doc-17",
+        "doc-13",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-14",
+        "doc-15",
+        "doc-12"
+      ],
+      "reranked": [
+        "doc-14",
+        "doc-15",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-14",
+        "doc-15",
+        "doc-12"
+      ],
+      "scores": [
+        0.24661415720854468,
+        0.03621634409942163,
+        0.020854541710493727
+      ]
+    },
+    {
+      "question": "请问如何退钱",
+      "library": "退款",
+      "expected": "doc-14",
+      "candidates": [
+        "doc-15",
+        "doc-14",
+        "doc-17",
+        "doc-13",
+        "doc-12"
+      ],
+      "rrf": [
+        "doc-15",
+        "doc-14",
+        "doc-17"
+      ],
+      "reranked": [
+        "doc-12",
+        "doc-15",
+        "doc-14"
+      ],
+      "guarded": [
+        "doc-15",
+        "doc-14",
+        "doc-17"
+      ],
+      "scores": [
+        0.010772472104576153,
+        0.009889151514898005,
+        0.009809205743262998
+      ]
+    },
+    {
+      "question": "退款入口在哪",
+      "library": "退款",
+      "expected": "doc-14",
+      "candidates": [
+        "doc-14",
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-15"
+      ],
+      "rrf": [
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "reranked": [
+        "doc-14",
+        "doc-13",
+        "doc-17"
+      ],
+      "guarded": [
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "scores": [
+        0.7011135117540274,
+        0.3930866036210691,
+        0.19151517747964217
+      ]
+    },
+    {
+      "question": "可以取消退款吗",
+      "library": "退款",
+      "expected": "doc-15",
+      "candidates": [
+        "doc-15",
+        "doc-13",
+        "doc-16",
+        "doc-14",
+        "doc-17"
+      ],
+      "rrf": [
+        "doc-15",
+        "doc-13",
+        "doc-16"
+      ],
+      "reranked": [
+        "doc-15",
+        "doc-16",
+        "doc-14"
+      ],
+      "guarded": [
+        "doc-15",
+        "doc-13",
+        "doc-16"
+      ],
+      "scores": [
+        0.594209964326582,
+        0.2180834064262191,
+        0.020117956323727045
+      ]
+    },
+    {
+      "question": "退款申请怎么撤销",
+      "library": "退款",
+      "expected": "doc-15",
+      "candidates": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-15",
+        "doc-14",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-15",
+        "doc-16",
+        "doc-17"
+      ],
+      "guarded": [
+        "doc-15",
+        "doc-14",
+        "doc-13"
+      ],
+      "scores": [
+        0.9779855958772536,
+        0.0534238225827318,
+        0.009337995049752558
+      ]
+    },
+    {
+      "question": "订单如何取消退款",
+      "library": "退款",
+      "expected": "doc-15",
+      "candidates": [
+        "doc-14",
+        "doc-15",
+        "doc-13",
+        "doc-16",
+        "doc-17"
+      ],
+      "rrf": [
+        "doc-14",
+        "doc-15",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-14",
+        "doc-15",
+        "doc-16"
+      ],
+      "guarded": [
+        "doc-14",
+        "doc-15",
+        "doc-13"
+      ],
+      "scores": [
+        0.047581086494130814,
+        0.04234641778313208,
+        0.013660150110240597
+      ]
+    },
+    {
+      "question": "不想退款怎么办",
+      "library": "退款",
+      "expected": "doc-15",
+      "candidates": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-17",
+        "doc-12",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-15",
+        "doc-14",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-15",
+        "doc-16",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-15",
+        "doc-14",
+        "doc-13"
+      ],
+      "scores": [
+        0.017819113128952454,
+        0.016482709133593062,
+        0.011465948249716347
+      ]
+    },
+    {
+      "question": "退款失败怎么办",
+      "library": "退款",
+      "expected": "doc-16",
+      "candidates": [
+        "doc-16",
+        "doc-15",
+        "doc-14",
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "rrf": [
+        "doc-16",
+        "doc-15",
+        "doc-14"
+      ],
+      "reranked": [
+        "doc-16",
+        "doc-15",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-16",
+        "doc-15",
+        "doc-14"
+      ],
+      "scores": [
+        0.6434695223346205,
+        0.030035297235103054,
+        0.026317618862030216
+      ]
+    },
+    {
+      "question": "返款失败",
+      "library": "退款",
+      "expected": "doc-16",
+      "candidates": [
+        "doc-16",
+        "doc-12",
+        "doc-15",
+        "doc-17"
+      ],
+      "rrf": [
+        "doc-16",
+        "doc-12",
+        "doc-15"
+      ],
+      "reranked": [
+        "doc-16",
+        "doc-15",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-16",
+        "doc-12",
+        "doc-15"
+      ],
+      "scores": [
+        0.9859477670587723,
+        0.30683876630266566,
+        0.2811146903458973
+      ]
+    },
+    {
+      "question": "支付后退款失败怎么办",
+      "library": "退款",
+      "expected": "doc-16",
+      "candidates": [
+        "doc-16",
+        "doc-13",
+        "doc-15",
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "rrf": [
+        "doc-16",
+        "doc-13",
+        "doc-15"
+      ],
+      "reranked": [
+        "doc-16",
+        "doc-13",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-16",
+        "doc-13",
+        "doc-15"
+      ],
+      "scores": [
+        0.8507254016469423,
+        0.04255748240951376,
+        0.018389446444691624
+      ]
+    },
+    {
+      "question": "退款失败可以重试吗",
+      "library": "退款",
+      "expected": "doc-16",
+      "candidates": [
+        "doc-16",
+        "doc-15",
+        "doc-12",
+        "doc-17",
+        "doc-14",
+        "doc-13"
+      ],
+      "rrf": [
+        "doc-16",
+        "doc-15",
+        "doc-12"
+      ],
+      "reranked": [
+        "doc-16",
+        "doc-15",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-16",
+        "doc-15",
+        "doc-12"
+      ],
+      "scores": [
+        0.9272680001457622,
+        0.5673581746567343,
+        0.015079014772070855
+      ]
+    },
+    {
+      "question": "查退款进度",
+      "library": "退款",
+      "expected": "doc-17",
+      "candidates": [
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-14",
+        "doc-15",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-17",
+        "doc-12",
+        "doc-15"
+      ],
+      "guarded": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "scores": [
+        0.9537661253085872,
+        0.04104947113983165,
+        0.014790694522521939
+      ]
+    },
+    {
+      "question": "退款进展怎么看",
+      "library": "退款",
+      "expected": "doc-17",
+      "candidates": [
+        "doc-17",
+        "doc-12",
+        "doc-14",
+        "doc-13"
+      ],
+      "rrf": [
+        "doc-17",
+        "doc-12",
+        "doc-14"
+      ],
+      "reranked": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "guarded": [
+        "doc-17",
+        "doc-12",
+        "doc-14"
+      ],
+      "scores": [
+        0.7628055296902142,
+        0.006750527985611498,
+        0.006464699497906493
+      ]
+    },
+    {
+      "question": "查订单退款状态",
+      "library": "退款",
+      "expected": "doc-17",
+      "candidates": [
+        "doc-14",
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-15",
+        "doc-16"
+      ],
+      "rrf": [
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "reranked": [
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "scores": [
+        0.25555696803832145,
+        0.16577137798074842,
+        0.032151547780921566
+      ]
+    },
+    {
+      "question": "退钱进度在哪",
+      "library": "退款",
+      "expected": "doc-17",
+      "candidates": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "rrf": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "reranked": [
+        "doc-17",
+        "doc-13",
+        "doc-12"
+      ],
+      "guarded": [
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "scores": [
+        0.6696985927975052,
+        0.00759967782558792,
+        0.006922196384260048
+      ]
+    },
+    {
+      "question": "订单退货条件",
+      "library": "退货",
+      "expected": "doc-18",
+      "candidates": [
+        "doc-18",
+        "doc-21",
+        "doc-19",
+        "doc-22",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-18",
+        "doc-21",
+        "doc-19"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-18",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-18",
+        "doc-21",
+        "doc-19"
+      ],
+      "scores": [
+        0.5478095851963186,
+        0.1030411080141035,
+        0.035820552551739875
+      ]
+    },
+    {
+      "question": "商品能退吗",
+      "library": "退货",
+      "expected": "doc-18",
+      "candidates": [
+        "doc-18",
+        "doc-22",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-18",
+        "doc-22",
+        "doc-23"
+      ],
+      "reranked": [
+        "doc-18",
+        "doc-22",
+        "doc-23"
+      ],
+      "guarded": [
+        "doc-18",
+        "doc-22",
+        "doc-23"
+      ],
+      "scores": [
+        0.5967627580387498,
+        0.22345880136626406,
+        0.005039823124101359
+      ]
+    },
+    {
+      "question": "无理由需要什么条件",
+      "library": "退货",
+      "expected": "doc-18",
+      "candidates": [
+        "doc-18"
+      ],
+      "rrf": [
+        "doc-18"
+      ],
+      "reranked": [
+        "doc-18"
+      ],
+      "guarded": [
+        "doc-18"
+      ],
+      "scores": [
+        0.9971201187791363
+      ]
+    },
+    {
+      "question": "退货有什么要求",
+      "library": "退货",
+      "expected": "doc-18",
+      "candidates": [
+        "doc-18",
+        "doc-21",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-18",
+        "doc-21",
+        "doc-23"
+      ],
+      "reranked": [
+        "doc-18",
+        "doc-23",
+        "doc-21"
+      ],
+      "guarded": [
+        "doc-18",
+        "doc-21",
+        "doc-23"
+      ],
+      "scores": [
+        0.9959870699224144,
+        0.9285204868833313,
+        0.005236220578817471
+      ]
+    },
+    {
+      "question": "退货寄回地址",
+      "library": "退货",
+      "expected": "doc-19",
+      "candidates": [
+        "doc-19",
+        "doc-21",
+        "doc-22",
+        "doc-18",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-21",
+        "doc-22"
+      ],
+      "reranked": [
+        "doc-19",
+        "doc-21",
+        "doc-22"
+      ],
+      "guarded": [
+        "doc-19",
+        "doc-21",
+        "doc-22"
+      ],
+      "scores": [
+        0.9977824088657239,
+        0.9843784226493599,
+        0.005473317052303234
+      ]
+    },
+    {
+      "question": "订单退货地址在哪",
+      "library": "退货",
+      "expected": "doc-19",
+      "candidates": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "reranked": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "guarded": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "scores": [
+        0.9991724395228798,
+        0.5457384067887231,
+        0.003273260983465128
+      ]
+    },
+    {
+      "question": "货物寄回哪里",
+      "library": "退货",
+      "expected": "doc-19",
+      "candidates": [
+        "doc-19",
+        "doc-21"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-21"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-19",
+        "doc-21"
+      ],
+      "scores": [
+        0.9982265164750981,
+        0.9977217233287402
+      ]
+    },
+    {
+      "question": "退回商品地址怎么查",
+      "library": "退货",
+      "expected": "doc-19",
+      "candidates": [
+        "doc-19",
+        "doc-22"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-22"
+      ],
+      "reranked": [
+        "doc-19",
+        "doc-22"
+      ],
+      "guarded": [
+        "doc-19",
+        "doc-22"
+      ],
+      "scores": [
+        0.9926690054707704,
+        0.0016518844606036756
+      ]
+    },
+    {
+      "question": "谁承担退货运费",
+      "library": "退货",
+      "expected": "doc-20",
+      "candidates": [
+        "doc-20",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-20",
+        "doc-23"
+      ],
+      "reranked": [
+        "doc-20",
+        "doc-23"
+      ],
+      "guarded": [
+        "doc-20",
+        "doc-23"
+      ],
+      "scores": [
+        0.9393025190228308,
+        0.0005724925588555274
+      ]
+    },
+    {
+      "question": "快递寄回费用",
+      "library": "退货",
+      "expected": "doc-20",
+      "candidates": [
+        "doc-19",
+        "doc-21"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-21"
+      ],
+      "reranked": [
+        "doc-19",
+        "doc-21"
+      ],
+      "guarded": [
+        "doc-19",
+        "doc-21"
+      ],
+      "scores": [
+        0.00032499308494204297,
+        0.00019933113293713273
+      ]
+    },
+    {
+      "question": "退回运费谁出",
+      "library": "退货",
+      "expected": "doc-20",
+      "candidates": [
+        "doc-20"
+      ],
+      "rrf": [
+        "doc-20"
+      ],
+      "reranked": [
+        "doc-20"
+      ],
+      "guarded": [
+        "doc-20"
+      ],
+      "scores": [
+        0.0060392643929206785
+      ]
+    },
+    {
+      "question": "退换货邮费怎么算",
+      "library": "退货",
+      "expected": "doc-20",
+      "candidates": [
+        "doc-20",
+        "doc-23",
+        "doc-21",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-20",
+        "doc-23",
+        "doc-21"
+      ],
+      "reranked": [
+        "doc-23",
+        "doc-20",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-20",
+        "doc-23",
+        "doc-21"
+      ],
+      "scores": [
+        0.9162806114384021,
+        0.5003157471818227,
+        0.0011640099028796984
+      ]
+    },
+    {
+      "question": "退货怎么填写运单号",
+      "library": "退货",
+      "expected": "doc-21",
+      "candidates": [
+        "doc-21",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-21",
+        "doc-19"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scores": [
+        0.9993566504900654,
+        0.09866079884472727
+      ]
+    },
+    {
+      "question": "寄回后填快递单号",
+      "library": "退货",
+      "expected": "doc-21",
+      "candidates": [
+        "doc-21",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-21",
+        "doc-19"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scores": [
+        0.9991556859438273,
+        0.003205329586019068
+      ]
+    },
+    {
+      "question": "退货物流怎么填",
+      "library": "退货",
+      "expected": "doc-21",
+      "candidates": [
+        "doc-21",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-21",
+        "doc-19"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scores": [
+        0.9990133414639419,
+        0.0016509552219669673
+      ]
+    },
+    {
+      "question": "订单退货单号在哪填",
+      "library": "退货",
+      "expected": "doc-21",
+      "candidates": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "rrf": [
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "reranked": [
+        "doc-21",
+        "doc-19",
+        "doc-23"
+      ],
+      "guarded": [
+        "doc-21",
+        "doc-19",
+        "doc-23"
+      ],
+      "scores": [
+        0.9978090053976166,
+        0.230591372625707,
+        0.0029986951895095877
+      ]
+    },
+    {
+      "question": "商品质量问题怎么退换",
+      "library": "退货",
+      "expected": "doc-22",
+      "candidates": [
+        "doc-22",
+        "doc-18"
+      ],
+      "rrf": [
+        "doc-22",
+        "doc-18"
+      ],
+      "reranked": [
+        "doc-22",
+        "doc-18"
+      ],
+      "guarded": [
+        "doc-22",
+        "doc-18"
+      ],
+      "scores": [
+        0.9954528264894127,
+        0.0025743502904898574
+      ]
+    },
+    {
+      "question": "商品坏了能退吗",
+      "library": "退货",
+      "expected": "doc-22",
+      "candidates": [
+        "doc-18",
+        "doc-22"
+      ],
+      "rrf": [
+        "doc-18",
+        "doc-22"
+      ],
+      "reranked": [
+        "doc-18",
+        "doc-22"
+      ],
+      "guarded": [
+        "doc-18",
+        "doc-22"
+      ],
+      "scores": [
+        0.9744120402202094,
+        0.015339852908091593
+      ]
+    },
+    {
+      "question": "申请换货",
+      "library": "退货",
+      "expected": "doc-22",
+      "candidates": [
+        "doc-22"
+      ],
+      "rrf": [
+        "doc-22"
+      ],
+      "reranked": [
+        "doc-22"
+      ],
+      "guarded": [
+        "doc-22"
+      ],
+      "scores": [
+        0.9994401498108741
+      ]
+    },
+    {
+      "question": "退换货申请材料",
+      "library": "退货",
+      "expected": "doc-22",
+      "candidates": [
+        "doc-22",
+        "doc-21",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-22",
+        "doc-21",
+        "doc-19"
+      ],
+      "reranked": [
+        "doc-22",
+        "doc-21",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-22",
+        "doc-21",
+        "doc-19"
+      ],
+      "scores": [
+        0.9972041587354217,
+        0.004042582918815551,
+        0.0032888643031236363
+      ]
+    },
+    {
+      "question": "签收后多久可以退货",
+      "library": "退货",
+      "expected": "doc-23",
+      "candidates": [
+        "doc-23",
+        "doc-19",
+        "doc-18",
+        "doc-22",
+        "doc-21"
+      ],
+      "rrf": [
+        "doc-23",
+        "doc-19",
+        "doc-18"
+      ],
+      "reranked": [
+        "doc-23",
+        "doc-21",
+        "doc-22"
+      ],
+      "guarded": [
+        "doc-23",
+        "doc-19",
+        "doc-18"
+      ],
+      "scores": [
+        0.9706737779610743,
+        0.3664614046869924,
+        0.015979278351672392
+      ]
+    },
+    {
+      "question": "退货期限怎么算",
+      "library": "退货",
+      "expected": "doc-23",
+      "candidates": [
+        "doc-23",
+        "doc-19",
+        "doc-20",
+        "doc-21"
+      ],
+      "rrf": [
+        "doc-23",
+        "doc-19",
+        "doc-20"
+      ],
+      "reranked": [
+        "doc-23",
+        "doc-20",
+        "doc-19"
+      ],
+      "guarded": [
+        "doc-23",
+        "doc-19",
+        "doc-20"
+      ],
+      "scores": [
+        0.9986254102367625,
+        0.0037807419872868697,
+        0.0010640251368114648
+      ]
+    },
+    {
+      "question": "商品收到几天能退",
+      "library": "退货",
+      "expected": "doc-23",
+      "candidates": [
+        "doc-18",
+        "doc-23",
+        "doc-22",
+        "doc-19"
+      ],
+      "rrf": [
+        "doc-18",
+        "doc-23",
+        "doc-22"
+      ],
+      "reranked": [
+        "doc-18",
+        "doc-22",
+        "doc-23"
+      ],
+      "guarded": [
+        "doc-18",
+        "doc-23",
+        "doc-22"
+      ],
+      "scores": [
+        0.005092806896881674,
+        0.002656781671922876,
+        0.0011808487972381303
+      ]
+    },
+    {
+      "question": "无理由期限多少天",
+      "library": "退货",
+      "expected": "doc-23",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "发票抬头怎么写",
+      "library": "发票",
+      "expected": "doc-24",
+      "candidates": [
+        "doc-24"
+      ],
+      "rrf": [
+        "doc-24"
+      ],
+      "reranked": [
+        "doc-24"
+      ],
+      "guarded": [
+        "doc-24"
+      ],
+      "scores": [
+        0.02516912343506339
+      ]
+    },
+    {
+      "question": "订单开票税号",
+      "library": "发票",
+      "expected": "doc-24",
+      "candidates": [
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "reranked": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "scores": [
+        0.008193914198001749,
+        0.007325645628875579,
+        0.006599908801982931
+      ]
+    },
+    {
+      "question": "抬头能改吗",
+      "library": "发票",
+      "expected": "doc-24",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "税号填错怎么办",
+      "library": "发票",
+      "expected": "doc-24",
+      "candidates": [],
+      "rrf": [],
+      "reranked": [],
+      "guarded": [],
+      "scores": []
+    },
+    {
+      "question": "订单开票条件",
+      "library": "发票",
+      "expected": "doc-25",
+      "candidates": [
+        "doc-25",
+        "doc-29",
+        "doc-27",
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "scores": [
+        0.7585081428268051,
+        0.003993347715257191,
+        0.0018979116142167302
+      ]
+    },
+    {
+      "question": "如何开票",
+      "library": "发票",
+      "expected": "doc-25",
+      "candidates": [
+        "doc-25",
+        "doc-28",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-28",
+        "doc-29"
+      ],
+      "reranked": [
+        "doc-28",
+        "doc-25",
+        "doc-29"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-28",
+        "doc-29"
+      ],
+      "scores": [
+        0.005007323293033275,
+        0.003870876339934654,
+        0.003166797833838466
+      ]
+    },
+    {
+      "question": "电子发票申请入口",
+      "library": "发票",
+      "expected": "doc-25",
+      "candidates": [
+        "doc-25",
+        "doc-29",
+        "doc-27",
+        "doc-26",
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-25",
+        "doc-26",
+        "doc-29"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "scores": [
+        0.9882694820350703,
+        0.9164850951403527,
+        0.007659224988085261
+      ]
+    },
+    {
+      "question": "票据怎么申请",
+      "library": "发票",
+      "expected": "doc-25",
+      "candidates": [
+        "doc-25",
+        "doc-29",
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-29",
+        "doc-28"
+      ],
+      "reranked": [
+        "doc-29",
+        "doc-25",
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-29",
+        "doc-28"
+      ],
+      "scores": [
+        0.0029150208459227675,
+        0.0025712226570761593,
+        0.00010886545078532179
+      ]
+    },
+    {
+      "question": "发票发送到哪",
+      "library": "发票",
+      "expected": "doc-26",
+      "candidates": [
+        "doc-26",
+        "doc-27",
+        "doc-25",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-26",
+        "doc-27",
+        "doc-25"
+      ],
+      "reranked": [
+        "doc-26",
+        "doc-27",
+        "doc-25"
+      ],
+      "guarded": [
+        "doc-26",
+        "doc-27",
+        "doc-25"
+      ],
+      "scores": [
+        0.9993425465716156,
+        0.15197566427377765,
+        0.02039127272734613
+      ]
+    },
+    {
+      "question": "发票邮箱怎么填",
+      "library": "发票",
+      "expected": "doc-26",
+      "candidates": [
+        "doc-26"
+      ],
+      "rrf": [
+        "doc-26"
+      ],
+      "reranked": [
+        "doc-26"
+      ],
+      "guarded": [
+        "doc-26"
+      ],
+      "scores": [
+        0.8577589421689861
+      ]
+    },
+    {
+      "question": "收票邮箱错了",
+      "library": "发票",
+      "expected": "doc-26",
+      "candidates": [
+        "doc-26",
+        "doc-28",
+        "doc-01"
+      ],
+      "rrf": [
+        "doc-26",
+        "doc-28",
+        "doc-01"
+      ],
+      "reranked": [
+        "doc-26",
+        "doc-28",
+        "doc-01"
+      ],
+      "guarded": [
+        "doc-26",
+        "doc-28",
+        "doc-01"
+      ],
+      "scores": [
+        0.0022748130144174712,
+        0.0022503950010949944,
+        0.0002212479793408162
+      ]
+    },
+    {
+      "question": "开票后邮件在哪里",
+      "library": "发票",
+      "expected": "doc-26",
+      "candidates": [
+        "doc-26",
+        "doc-28",
+        "doc-25",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-26",
+        "doc-28",
+        "doc-25"
+      ],
+      "reranked": [
+        "doc-28",
+        "doc-26",
+        "doc-25"
+      ],
+      "guarded": [
+        "doc-26",
+        "doc-28",
+        "doc-25"
+      ],
+      "scores": [
+        0.008100612217111832,
+        0.004443850223583358,
+        0.0035128917954730305
+      ]
+    },
+    {
+      "question": "订单发票下载",
+      "library": "发票",
+      "expected": "doc-27",
+      "candidates": [
+        "doc-27",
+        "doc-25",
+        "doc-29",
+        "doc-26"
+      ],
+      "rrf": [
+        "doc-27",
+        "doc-25",
+        "doc-29"
+      ],
+      "reranked": [
+        "doc-27",
+        "doc-25",
+        "doc-26"
+      ],
+      "guarded": [
+        "doc-27",
+        "doc-25",
+        "doc-29"
+      ],
+      "scores": [
+        0.9994288623442118,
+        0.9755748761710318,
+        0.9245466747766315
+      ]
+    },
+    {
+      "question": "票据下载入口",
+      "library": "发票",
+      "expected": "doc-27",
+      "candidates": [
+        "doc-27"
+      ],
+      "rrf": [
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-27"
+      ],
+      "guarded": [
+        "doc-27"
+      ],
+      "scores": [
+        0.010472282518943854
+      ]
+    },
+    {
+      "question": "发票在哪下载",
+      "library": "发票",
+      "expected": "doc-27",
+      "candidates": [
+        "doc-27",
+        "doc-26",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-27",
+        "doc-26",
+        "doc-29"
+      ],
+      "reranked": [
+        "doc-27",
+        "doc-26",
+        "doc-29"
+      ],
+      "guarded": [
+        "doc-27",
+        "doc-26",
+        "doc-29"
+      ],
+      "scores": [
+        0.998837024143073,
+        0.9294108778768272,
+        0.007760124935816826
+      ]
+    },
+    {
+      "question": "怎么保存电子发票",
+      "library": "发票",
+      "expected": "doc-27",
+      "candidates": [
+        "doc-25",
+        "doc-26",
+        "doc-27"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-26",
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-27",
+        "doc-26",
+        "doc-25"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-26",
+        "doc-27"
+      ],
+      "scores": [
+        0.006849292756791459,
+        0.005873418190112967,
+        0.003200531031199538
+      ]
+    },
+    {
+      "question": "开票失败怎么办",
+      "library": "发票",
+      "expected": "doc-28",
+      "candidates": [
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-28"
+      ],
+      "reranked": [
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-28"
+      ],
+      "scores": [
+        0.024059452702326106
+      ]
+    },
+    {
+      "question": "发票信息有误",
+      "library": "发票",
+      "expected": "doc-28",
+      "candidates": [
+        "doc-28",
+        "doc-26",
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "rrf": [
+        "doc-28",
+        "doc-26",
+        "doc-25"
+      ],
+      "reranked": [
+        "doc-28",
+        "doc-26",
+        "doc-29"
+      ],
+      "guarded": [
+        "doc-28",
+        "doc-26",
+        "doc-25"
+      ],
+      "scores": [
+        0.9937133605534093,
+        0.010123968067392172,
+        0.0030851701536172907
+      ]
+    },
+    {
+      "question": "开票异常如何处理",
+      "library": "发票",
+      "expected": "doc-28",
+      "candidates": [
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-28"
+      ],
+      "reranked": [
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-28"
+      ],
+      "scores": [
+        0.0017971548362304514
+      ]
+    },
+    {
+      "question": "订单开票失败",
+      "library": "发票",
+      "expected": "doc-28",
+      "candidates": [
+        "doc-28",
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-28",
+        "doc-25",
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-28",
+        "doc-27",
+        "doc-25"
+      ],
+      "guarded": [
+        "doc-28",
+        "doc-25",
+        "doc-27"
+      ],
+      "scores": [
+        0.9904405464763273,
+        0.0015628485875601233,
+        0.001518036798564446
+      ]
+    },
+    {
+      "question": "查开票进度",
+      "library": "发票",
+      "expected": "doc-29",
+      "candidates": [
+        "doc-28",
+        "doc-29"
+      ],
+      "rrf": [
+        "doc-28",
+        "doc-29"
+      ],
+      "reranked": [
+        "doc-29",
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-29",
+        "doc-28"
+      ],
+      "scores": [
+        0.9898015117439569,
+        0.006632404732505832
+      ]
+    },
+    {
+      "question": "订单发票状态",
+      "library": "发票",
+      "expected": "doc-29",
+      "candidates": [
+        "doc-29",
+        "doc-25",
+        "doc-27"
+      ],
+      "rrf": [
+        "doc-29",
+        "doc-25",
+        "doc-27"
+      ],
+      "reranked": [
+        "doc-25",
+        "doc-29",
+        "doc-27"
+      ],
+      "guarded": [
+        "doc-29",
+        "doc-25",
+        "doc-27"
+      ],
+      "scores": [
+        0.8022590301244203,
+        0.7824630422672194,
+        0.6562145338050868
+      ]
+    },
+    {
+      "question": "开票多久完成",
+      "library": "发票",
+      "expected": "doc-29",
+      "candidates": [
+        "doc-25",
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-25",
+        "doc-28"
+      ],
+      "reranked": [
+        "doc-25",
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-25",
+        "doc-28"
+      ],
+      "scores": [
+        0.5759536324230013,
+        0.01164706452862669
+      ]
+    },
+    {
+      "question": "发票申请怎么查进度",
+      "library": "发票",
+      "expected": "doc-29",
+      "candidates": [
+        "doc-29",
+        "doc-28"
+      ],
+      "rrf": [
+        "doc-29",
+        "doc-28"
+      ],
+      "reranked": [
+        "doc-29",
+        "doc-28"
+      ],
+      "guarded": [
+        "doc-29",
+        "doc-28"
+      ],
+      "scores": [
+        0.9991947297677605,
+        0.004923080565642522
+      ]
+    }
+  ],
+  "sha256": {
+    "routing_fixtures.tsv": "09ffe4383625fdcf9e91a5b6c465a7df324a5e5102ff6ecd990c9cdfbe26fac7",
+    "flashrank-MultiBERT-L12_Q.onnx": "ff24c4abf96a982ce24b021bab80d9d8a1c3c2ba6926fb41e372a9be1d8cba9b",
+    "vocab.txt": "87b44292b452f6c05afa49b2e488e7eedf79ea4f4c39db6f2f4b37764228ef3f",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "config.json": "b32201ee1c654b59f4c97b2139286edcae9cce525217c6d2131425fa50161946",
+    "model_optimized.onnx": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38"
+  },
+  "scope": "synthetic development set, local ONNX, in-memory hybrid retrieval"
+}

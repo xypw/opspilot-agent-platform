@@ -1,6 +1,7 @@
 """真实 PG 双路召回/审核发布/增量迁移；每题使用独立 UUID schema。"""
 
 import os
+import re
 from pathlib import Path
 import unittest
 from unittest.mock import Mock
@@ -45,7 +46,8 @@ class PostgresHybridIntegrationTests(unittest.TestCase):
 
     def cleanup(self):
         # 只删除当前测试随机创建的 schema；名字由本类生成，不接受外部参数。
-        assert self.schema.startswith("aftersales_hybrid_it_") and len(self.schema) == 51
+        if not re.fullmatch(r"aftersales_hybrid_it_[0-9a-f]{32}", self.schema):
+            raise ValueError("unexpected test schema")
         with psycopg.connect(self.url) as connection:
             connection.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(self.schema)))
 
@@ -56,6 +58,16 @@ class PostgresHybridIntegrationTests(unittest.TestCase):
             {"chunk_id": "refund-p2-c0", "page": 2, "content": "E_REFUND_TIMEOUT 请联系售后查询。",
              "source_start": 0, "source_end": 29, "heading_path": ["异常"]},
         ])
+
+    def test_library_selection_is_applied_before_both_limits(self):
+        self.save()
+        for key, title in (("express", "【物流】说明"), ("money", "【退款】说明")):
+            self.store.save_document(key, title, "fixture.pdf", 1, [
+                {"chunk_id": key+"-p1-c0", "page": 1, "content": "退款审核通过后三个工作日到账。",
+                 "source_start": 0, "source_end": 18, "heading_path": ["时效"]}])
+        result = self.store.search_hybrid("退款多久到账", 9)
+        titles = {row["title"] for row in result}
+        self.assertEqual(titles, {"退款规则", "【退款】说明"})
 
     def test_persistent_candidates_and_fake_reranker_survive_store_recreation(self):
         self.save()

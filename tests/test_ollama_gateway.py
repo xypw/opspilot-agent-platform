@@ -150,7 +150,11 @@ class OllamaTests(unittest.TestCase):
         from siliconflow_reranker import build_configured_reranker
         with patch.dict(os.environ,{"SILICONFLOW_API_KEY":"old-key-never-send"}),patch(
                 "siliconflow_reranker.SiliconFlowReranker") as cloud:
-            self.assertIsNone(build_configured_reranker())
+            with patch.dict(os.environ, {"LOCAL_RERANKER_PATH":"no-such-directory-in-test"}):
+                self.assertIsNone(build_configured_reranker())
+            from local_reranker import LocalReranker
+            with patch("pathlib.Path.is_file", return_value=True):
+                self.assertIsInstance(build_configured_reranker(), LocalReranker)
         cloud.assert_not_called()
 
 

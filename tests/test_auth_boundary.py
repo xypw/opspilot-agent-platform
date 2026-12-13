@@ -4,6 +4,7 @@ import json
 import os
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 import httpx
 from fastapi.testclient import TestClient
@@ -82,7 +83,8 @@ class AuthenticationBoundaryTests(unittest.TestCase):
 
     @patch.dict(os.environ, AUTH_ENV, clear=False)
     def test_same_public_thread_id_is_isolated_by_authenticated_user(self):
-        thread_id = "auth-isolation-thread"
+        # Reuse the same ID for both users, but never collide with an older Redis run.
+        thread_id = "auth-isolation-" + uuid4().hex
         with TestClient(app) as client:
             started = client.post(
                 "/agent-graph/runs",

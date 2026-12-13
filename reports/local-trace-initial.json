@@ -1,0 +1,129 @@
+{
+  "suite": "97c6f44222f07fd8280a5ab42343dab213dc10c2e7d9ef37d9ec0e9b89d0793f",
+  "calls": {
+    "refund-policy-rag": [
+      {
+        "request": {
+          "tool": "search_knowledge_base",
+          "args": {
+            "query": "退款多久到账",
+            "limit": 3
+          }
+        },
+        "result": [
+          {
+            "chunk_id": "refund-policy-p2-c1",
+            "title": "售后与退款制度",
+            "page": 2,
+            "content": "退款申请审核通过后，款项通常会在三个工作日内原路到账。",
+            "score": 2
+          }
+        ]
+      }
+    ],
+    "refund-how-to-unsupported": [
+      {
+        "request": {
+          "tool": "search_knowledge_base",
+          "args": {
+            "query": "如何退款",
+            "limit": 3
+          }
+        },
+        "result": []
+      }
+    ],
+    "order-and-refund-policy": []
+  },
+  "checksum": "13682b44af8b2eaaffaa9ee531db889fbdb5f59a30125d9e2360050388987311",
+  "failures": [
+    "order-and-refund-policy"
+  ],
+  "judged": true,
+  "reviews": {
+    "refund-policy-rag": {
+      "input_sha256": "f6675fe621f1b30d1133348131a4f1c0eb93b8213ec29661c27f124f637f5c2b",
+      "verdict": {
+        "correct": true,
+        "sufficient": true,
+        "citations": true,
+        "reason": "答案内容与知识库第2页直接匹配，引用准确且证据充分"
+      }
+    },
+    "refund-how-to-unsupported": {
+      "input_sha256": "29c39cb307385d9de0f47de45bb52ad6fff8e13fbc9f6984c77cbdea14ca9c13",
+      "verdict": {
+        "correct": true,
+        "sufficient": true,
+        "citations": true,
+        "reason": "知识库搜索结果为空，无证据支持退款步骤，答案符合事实且未伪造引用"
+      }
+    },
+    "order-and-refund-policy": {
+      "error": "missing_verdict"
+    }
+  },
+  "review_checksum": "6c6720b9afbb2c78817d55346dd35ca9fc299b6260c8451139930ab3274e338b",
+  "mode": "live",
+  "decisions": {
+    "refund-policy-rag": [
+      {
+        "request": {
+          "input_sha256": "356e3db6301b46fc916a27697b873119de59ae54676e6cb91a7656d057b1a158",
+          "offer_tools": true,
+          "after_tools": 0
+        },
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "local_2a1c11803c2947b2be7cd846cc8522a5",
+              "type": "function",
+              "function": {
+                "name": "search_knowledge_base",
+                "arguments": "{\"query\": \"退款多久到账\", \"limit\": 3}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "request": {
+          "input_sha256": "53da85c409dd977cf755e1efea977b88ce2e96b4a9b9a89658d0a2f8f6f65c42",
+          "offer_tools": true,
+          "after_tools": 1
+        },
+        "message": {
+          "role": "assistant",
+          "content": "根据企业售后与退款制度（页码2），退款申请审核通过后，款项通常会在三个工作日内原路到账。"
+        }
+      }
+    ],
+    "refund-how-to-unsupported": [
+      {
+        "request": {
+          "input_sha256": "05ec10a398c7ea8e60389f2aa88a938ac90919f52f9f8a711bde1469aa8b90d5",
+          "offer_tools": true,
+          "after_tools": 0
+        },
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "local_11b138f22f00401897690ec8282b9819",
+              "type": "function",
+              "function": {
+                "name": "search_knowledge_base",
+                "arguments": "{\"query\": \"如何退款\", \"limit\": 3}"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "order-and-refund-policy": []
+  },
+  "decision_checksum": "4bdfb19e731de9190a016c2c8af457f8354711cc26838cc287b53d5e0b740fdb"
+}

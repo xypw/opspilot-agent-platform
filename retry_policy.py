@@ -33,7 +33,7 @@ class ModelRequestTelemetry:
 
 def is_retryable_error(error: Exception) -> bool:
     """只识别可恢复的传输错误和有限集合的上游状态码。"""
-    if isinstance(error, httpx.RequestError):
+    if isinstance(error, (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)):
         return True
     if isinstance(error, ModelAPIError):
         return error.status_code in RETRYABLE_STATUS_CODES

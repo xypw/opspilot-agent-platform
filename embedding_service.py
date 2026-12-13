@@ -15,7 +15,16 @@ class LocalEmbeddingService:
 
     def _get_model(self):
         if self._model is None:
-            self._model = TextEmbedding(model_name=MODEL_NAME)
+            from model_runtime import setting, model_provider
+            from pathlib import Path
+            root = Path(setting("MEMORY_EMBEDDING_PATH") or Path(__file__).parent / ".models/memory-bge")
+            if (root / "model_optimized.onnx").is_file():
+                from conversation_memory import cached_embedder
+                self._model = cached_embedder(str(root))
+            elif model_provider() == "ollama":
+                self._model = TextEmbedding(model_name=MODEL_NAME, local_files_only=True)
+            else:
+                self._model = TextEmbedding(model_name=MODEL_NAME)
         return self._model
 
     @staticmethod

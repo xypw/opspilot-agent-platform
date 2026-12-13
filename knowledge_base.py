@@ -18,6 +18,7 @@ from embedding_service import LocalEmbeddingService
 from evidence_support import filter_evidence_for_question
 from hybrid_search import hybrid_search
 from keyword_search import keyword_search
+from knowledge_routing import route_question, allowed_title, lexical_query
 from pgvector_store import DocumentIdConflictError, PostgresVectorStore
 from reranker import RerankerUnavailableError
 from siliconflow_reranker import build_configured_reranker
@@ -48,7 +49,7 @@ KNOWLEDGE_CHUNKS = [
 # 当前单进程教学版共享这个对象；后续替换为 PostgreSQL/pgvector。
 VECTOR_STORE = InMemoryVectorStore(LocalEmbeddingService())
 POSTGRES_VECTOR_STORE = PostgresVectorStore(VECTOR_STORE.embedding_service)
-# 没有配置免费 Reranker Key 时值为 None，混合检索会安全地停留在 RRF 排名。
+# 本地模式只加载已缓存权重。重排不可用时保留 RRF 排名。
 RERANKER = build_configured_reranker()
 LOGGER = logging.getLogger(__name__)
 _REVIEW_LOCK = RLock()
@@ -237,6 +238,9 @@ def search_knowledge_candidates(
     selected_backend = KNOWLEDGE_STORE_BACKEND if backend is None else backend
     if selected_backend not in {"memory", "postgres"}:
         raise ValueError("知识库检索后端只能是 memory 或 postgres")
+    route = route_question(query)
+    if route.clarification:
+        return []
     candidate_limit = limit * 3
     if selected_backend == "postgres":
         try:
@@ -251,6 +255,10 @@ def search_knowledge_candidates(
     published_records = [record for record in VECTOR_STORE.records
                          if record.get("publication_status", "published") == "published"]
     if published_records:
+        published_records = [record for record in published_records
+                             if allowed_title(record.get("title", ""), route)]
+        if not published_records:
+            return []
         try:
             hybrid_results = hybrid_search(
                 query,
@@ -282,7 +290,8 @@ def search_knowledge_candidates(
             }
             for result in hybrid_results
         ]
-    keyword_results = keyword_search(query, KNOWLEDGE_CHUNKS, candidate_limit)
+    keyword_results = keyword_search(lexical_query(query), [item for item in KNOWLEDGE_CHUNKS
+                                              if allowed_title(item["title"], route)], candidate_limit)
     return [
         {
             **{key: value for key, value in result.items() if key != "keyword_score"},

@@ -1,13 +1,29 @@
 # 电商售后智能助手
 
-当前本机默认使用Ollama；等待提示、异常响应、失败重试及政策单例验证见 [本地修复报告](reports/local-model-bugfix-20261022.md) 与 [运行说明](docs/local-model-runtime.md)。一条真实政策任务已通过但耗时约64秒，不代表通用效果或速度达标。历史账号/云端429记录及 [持久化链路](reports/persistent-stack-20261021.md) 保留，不混写评测口径。
+[检索与回放实验](docs/route-replay.md) · [逐题检索结果](reports/postgres-rerank-comparison.json) · [联合查询轨迹](reports/local-trace-plan.ndjson) · [引用回归](reports/evidence-graph-replay.json)
 
-[![CI](https://github.com/xypw/ecommerce-after-sales-assistant/actions/workflows/agent-evaluation.yml/badge.svg)](https://github.com/xypw/ecommerce-after-sales-assistant/actions/workflows/agent-evaluation.yml)
-[![Release](https://img.shields.io/github/v/release/xypw/ecommerce-after-sales-assistant)](https://github.com/xypw/ecommerce-after-sales-assistant/releases/tag/v1.0.0)
+Docker Compose 默认使用本地模型；等待提示、异常响应、失败重试及政策单例验证见 [本地修复报告](reports/local-model-bugfix-20261022.md) 与 [运行说明](docs/local-model-runtime.md)。一条真实政策任务已通过但耗时约64秒，不代表通用效果或速度达标。历史账号/云端429记录及 [持久化链路](reports/persistent-stack-20261021.md) 保留，不混写评测口径。
+
+[![CI](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml/badge.svg)](https://github.com/xypw/opspilot-agent-platform/actions/workflows/agent-evaluation.yml)
+[![Release](https://img.shields.io/github/v/release/xypw/opspilot-agent-platform)](https://github.com/xypw/opspilot-agent-platform/releases/tag/v1.0.0)
 
 在同一会话查询订单和售后政策，查看带原文与页码的回答。用户可以生成退货草稿，核对后提交正式申请。页面也提供直接办理入口。系统使用 LangGraph 编排工具调用，通过 RAG 检索政策，由 Spring Boot 校验业务规则。
 
 Python 服务负责 PDF 入库、检索、证据复核、引用及受控业务 API；Java Spring Boot 服务负责权威订单规则、事务和数据库写入。模型不能决定退货资格，也不能绕过用户确认。
+
+## 快速核对结果
+
+用下列命令从已提交的合成问题标签和逐题排名重算命中数、Recall@3、MRR@3。第一条命令只需 Python 标准库。
+
+```sh
+python -m scripts.check_retrieval_report
+# 安装 requirements.txt 后可在没有模型密钥、数据库和 Docker 的情况下重放
+python -X utf8 -m scripts.replay_local_cases
+python -X utf8 -m scripts.replay_evidence
+python -X utf8 -m scripts.verify_routing
+```
+
+120 条合成开发问法中，PostgreSQL 双路召回经 RRF 融合后首条命中 95 条。直接采用重排模型顺序只命中 90 条。只在第一名与第二名分差至少为 0.50 时提升首条候选，命中 97 条，Recall@3 仍为 90%。分差在这批开发样本上选择，尚未在独立数据集上验证。
 
 ## 业务问题
 
@@ -48,7 +64,7 @@ flowchart LR
 
 - 售后资格按商品类别、完好状态、下单时确认及商家承诺判断；质量问题单独核实，缺少事实转人工。分类规则及官方依据见 [分类售后规则](docs/category-return-policy.md)。
 
-- 当问题同时包含订单编号和政策、流程或时效，Agent 逐步选择订单查询与知识检索；每轮至多执行一个受控工具，工具步数最多 3 次。普通门户展示业务结果，原始工具轨迹只在受权限保护的开发入口查看。
+- 单个明确订单与政策的联合查询按只读计划执行，其他问题可由模型选择工具；每轮至多执行一个受控工具，工具步数最多 3 次。普通门户展示业务结果，原始工具轨迹只在受权限保护的开发入口查看。
 - 联合问题只有同时取得有效订单结果和经门禁筛选的政策片段才算完成。模型提前给结论时提醒其补足缺失的只读工具一次；仍未补足则拒答。
 - 最终联合回答由程序使用已校验的订单字段、政策原文与页码组装。通用退款时效不会被说成该订单已有确定到账日期。
 - 普通知识问答也从核验后的摘录确定性组装，不沿用模型自由生成的事实再追加引用。证据审查通过的完整集合若超过返回上限，则报告证据不足，不能截去必要片段后仍宣称充分。
@@ -223,7 +239,7 @@ mvn -B -ntp test
 
 ## 历史验收记录
 
-历史报告中的项目名、命令和路径已统一为现名，评测数值沿用原记录。[核对原始报告和当时的源码](https://github.com/xypw/ecommerce-after-sales-assistant/tree/4be7f1b83120fd520dd43f5f43d16721bc8b4b9d)。
+历史报告中的项目名、命令和路径已统一为现名，评测数值沿用原记录。[核对原始报告和当时的源码](https://github.com/xypw/opspilot-agent-platform/tree/4be7f1b83120fd520dd43f5f43d16721bc8b4b9d)。
 
 ## 已有部署升级
 

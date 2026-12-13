@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from action_models import PendingAction
 from agent_task_contract import (
-    grounded_order_policy_answer, required_tools, wants_return_application,
+    grounded_order_policy_answer, read_only_plan, required_tools, wants_return_application,
 )
 from evidence_review import EvidenceReviewer, EvidenceReviewReply, verify_evidence_review
 from evidence_support import partition_evidence_for_question
@@ -397,6 +397,31 @@ def build_agent_graph(
                     "id":call_id,"type":"function","function":{"name":"query_order","arguments":arguments}}]}
                 return {"tool_name":"query_order","arguments_json":arguments,"tool_call_id":call_id,
                         "tool_steps":1,"messages":state["messages"]+[message],"retry_model":False,"status":"RUNNING"}
+        # Explicit compound reads use the existing evidence contract. Do not ask a
+        # small model to choose a sequence that the application already requires.
+        question = state.get("task_question", "")
+        plan = read_only_plan(question) if state["mode"] == "live" else []
+        if plan and not state.get("apply_requested"):
+            trace = state.get("tool_trace", [])
+            if any(row.get("result") is None for row in trace):
+                return {"answer":"未找到可核验的订单或退货资格，请检查订单号。","status":"COMPLETED"}
+            if [row["tool_name"] for row in trace] != [name for name,_ in plan[:len(trace)]]:
+                raise AgentGraphInputError("已执行的工具和查询计划不匹配")
+            if len(trace) == len(plan):
+                evidence = state.get("rag_evidence", [])
+                answer = (grounded_order_policy_answer(question, trace, evidence) if evidence
+                          else "没有找到足够证据，无法核实这笔订单的政策。")
+                return {"answer":answer,"status":"COMPLETED","retry_model":False}
+            if len(trace) >= MAX_TOOL_STEPS:
+                raise AgentGraphInputError("已达到工具调用上限")
+            name, args = plan[len(trace)]
+            call_id = f"compound_{len(trace)+1}_{state['thread_id']}"
+            raw = json.dumps(args, ensure_ascii=False)
+            message = {"role":"assistant","content":None,"tool_calls":[
+                {"type":"function","id":call_id,"function":{"name":name,"arguments":raw}}]}
+            return {"tool_name":name, "arguments_json":raw, "tool_call_id":call_id,
+                    "tool_steps":len(trace)+1, "messages":state["messages"]+[message],
+                    "retry_model":False, "status":"RUNNING"}
         # 达到上限后不再向模型提供工具，强制进入最终回答，防止无限循环。
         offer_tools = state.get("tool_steps", 0) < MAX_TOOL_STEPS
         gateway_reply = model_gateway.request(

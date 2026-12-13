@@ -12,6 +12,7 @@ from database import create_database_connection
 from embedding_service import LocalEmbeddingService
 from hybrid_search import _has_exact_identifier_match, reciprocal_rank_fusion
 from keyword_search import search_terms
+from knowledge_routing import route_question, PREFIXES, lexical_query
 from reranker import RerankerService, RerankerUnavailableError, rerank_candidates
 
 
@@ -302,8 +303,11 @@ class PostgresVectorStore:
             raise ValueError("limit 必须在 1 到 100 之间")
         if not math.isfinite(min_semantic_similarity) or not -1 <= min_semantic_similarity <= 1:
             raise ValueError("min_semantic_similarity 必须在 -1 到 1 之间")
+        route = route_question(query)
+        if route.clarification:
+            return []
         vector = self._build_vector_literal(self.embedding_service.embed_query(query.strip()))
-        terms = sorted(search_terms(query))
+        terms = sorted(search_terms(lexical_query(query)))
         candidate_limit = min(limit * 3, 100)
         fields = """
             chunk.id AS chunk_id, document.title, chunk.page, chunk.content,
@@ -316,6 +320,10 @@ class PostgresVectorStore:
             WHERE chunk.publication_status = 'published'
               AND document.publication_status IN ('published', 'partial_published')
         """
+        scope = ()
+        if route.library:
+            source += " AND (NOT (document.title LIKE ANY(%s::text[])) OR document.title LIKE %s)"
+            scope = ([prefix + "%" for prefix in PREFIXES], f"【{route.library}】%")
         with self._connection_factory() as connection:
             with connection.cursor(row_factory=dict_row) as cursor:
                 # 两路候选来自同一只读快照，避免发布状态或文档内容在两次查询间变化。
@@ -323,7 +331,7 @@ class PostgresVectorStore:
                 cursor.execute(
                     f"""SELECT {fields} {source}
                         ORDER BY chunk.embedding <=> %s::vector, chunk.id LIMIT %s""",
-                    (vector, vector, candidate_limit),
+                    (vector, *scope, vector, candidate_limit),
                 )
                 semantic = cursor.fetchall()
                 lexical = []
@@ -334,7 +342,7 @@ class PostgresVectorStore:
                              WHERE term = ANY(%s::text[])) AS keyword_score
                             {source} AND chunk.lexical_terms && %s::text[]
                             ORDER BY keyword_score DESC, chunk.id LIMIT %s""",
-                        (vector, terms, terms, candidate_limit),
+                        (vector, terms, *scope, terms, candidate_limit),
                     )
                     lexical = cursor.fetchall()
 

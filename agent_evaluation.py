@@ -3,6 +3,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 from agent_graph import AgentGraphResponse, AgentGraphStatus
+from knowledge_routing import route_question
 
 
 class AgentEvaluationCase(BaseModel):
@@ -12,6 +13,7 @@ class AgentEvaluationCase(BaseModel):
 
     case_id: str = Field(min_length=1)
     question: str = Field(min_length=1)
+    expected_library: str | None = None
     expected_status: AgentGraphStatus = "COMPLETED"
     expected_tools: list[str] = Field(min_length=1)
     answer_must_contain: list[str] = Field(default_factory=list)
@@ -112,6 +114,8 @@ def is_task_successful(
     # 四类验收条件必须全部成立，整条 Agent 任务才算成功。
     return (
         status_matches
+        and (case.expected_library is None or
+             route_question(case.question).library == case.expected_library)
         and answer_matches
         and tools_match
         and forbidden_text_absent
@@ -134,6 +138,8 @@ def collect_failure_reasons(
     failure_reasons: list[str] = []
 
     # 状态错误时记录状态不匹配。
+    if case.expected_library is not None and route_question(case.question).library != case.expected_library:
+        failure_reasons.append("wrong_library")
     if response.status != case.expected_status:
         failure_reasons.append("status_mismatch")
 

@@ -1,0 +1,60 @@
+{
+  "suite": "a86691464b2d6b0f13f49430ca85ea321715fdbef1bbb5d9197d132119a4cd38",
+  "calls": {
+    "order-and-refund-policy": [
+      {
+        "request": {
+          "tool": "query_order",
+          "args": {
+            "order_id": "O-2001"
+          }
+        },
+        "result": {
+          "id": "O-2001",
+          "status": "delivered",
+          "product": "机械键盘",
+          "delivered_at": "2026-08-31",
+          "amount_cents": 39900
+        }
+      },
+      {
+        "request": {
+          "tool": "search_knowledge_base",
+          "args": {
+            "query": "退款多久到账",
+            "limit": 3
+          }
+        },
+        "result": [
+          {
+            "chunk_id": "refund-policy-p2-c1",
+            "title": "售后与退款制度",
+            "page": 2,
+            "content": "退款申请审核通过后，款项通常会在三个工作日内原路到账。",
+            "score": 2
+          }
+        ]
+      }
+    ]
+  },
+  "checksum": "626f5dd7fe374191ac0d2b7a197702e63169ea74142a1c30061fc9cf460c5cf6",
+  "failures": [],
+  "judged": true,
+  "reviews": {
+    "order-and-refund-policy": {
+      "input_sha256": "9e6b7556719235b7293e8b658c907663d6b8bece6c722b4c5adef7eee3a69adf",
+      "verdict": {
+        "correct": true,
+        "sufficient": true,
+        "citations": true,
+        "reason": "订单状态及政策原文均准确引用，且明确说明因缺乏审核通过时间无法确定具体到账日期，证据充分且引用匹配"
+      }
+    }
+  },
+  "review_checksum": "64a5b27db81f5283b564518ce8ea01bc342613514faa08fb66756600b890300d",
+  "mode": "live",
+  "decisions": {
+    "order-and-refund-policy": []
+  },
+  "decision_checksum": "6dab8f50e6a9d837d31a970119ffc09fe43f8d635f097ee219c38394286a18af"
+}

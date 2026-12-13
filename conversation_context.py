@@ -198,6 +198,23 @@ def build_conversation_history(turns: list[dict], question: str, max_history_byt
         candidate = _reference("确定性抽取摘要（非模型摘要，用户原文线索）", proposed)
         if _encoded_size([candidate] + references + recent) <= max_history_bytes:
             summary_records = proposed
-    if summary_records:
+    if summary_records and valid_summary(summary_records, allowed):
         references.insert(0, _reference("确定性抽取摘要（非模型摘要，用户原文线索）", summary_records))
     return references + recent
+
+
+def valid_summary(records: list[dict], sources: list[_Turn]) -> bool:
+    """Only include unique, attributable, complete extracts of user text."""
+    originals = {turn.source: turn.user for turn in sources}
+    if len(originals) != len(sources):
+        return False
+    seen = set()
+    for item in records:
+        key = item["source_turn_id"]
+        if key in seen or key not in originals:
+            return False
+        seen.add(key)
+        expected = "\n".join(_sentences(originals[key])[:2])
+        if not expected or item["user_original_excerpt"] != expected:
+            return False
+    return True

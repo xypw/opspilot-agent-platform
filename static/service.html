@@ -15,7 +15,8 @@
       <p>本页使用已登录账号，退出或登录失效后须重新登录。<span id="service-identity"></span></p>
       <form id="upload-form" class="card" hidden>
         <h2>上传政策 PDF</h2>
-        <label for="document-title">资料标题</label><input id="document-title" required maxlength="200">
+        <label for="document-title">资料标题</label><input id="document-title" required maxlength="200" placeholder="例如： 【退款】到账说明">
+        <p class="note">按业务分库时，标题以【订单】【物流】【退款】【退货】或【发票】开头。其他标题归入通用库。</p>
         <label for="document-file">PDF 文件</label><input id="document-file" type="file" accept=".pdf,application/pdf" required>
         <button type="submit">上传资料</button>
       </form>

@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: pgvector/pgvector:0.8.6-pg16-bookworm
         env:
           POSTGRES_USER: aftersales_test
           POSTGRES_PASSWORD: ci-local-test-only
@@ -52,6 +52,18 @@ jobs:
       - name: Run offline tests
         run: python -X utf8 -m unittest discover -s tests
 
+      - name: Route comparison, evidence gate and isolated graph replay
+        run: |
+          python -X utf8 -m scripts.verify_routing > "$RUNNER_TEMP/routes.json"
+          python -X utf8 -m scripts.replay_local_cases
+          python -X utf8 -m scripts.check_retrieval_report
+          python -X utf8 -m scripts.replay_evidence > "$RUNNER_TEMP/evidence.json"
+
+      - name: Verify pgvector retrieval and publication in disposable schemas
+        env:
+          RUN_POSTGRES_INTEGRATION: "true"
+        run: python -X utf8 -m unittest tests.test_postgres_hybrid_integration
+
       - name: Run demo page tests
         run: node --test static/demo.test.cjs static/service.test.cjs static/portal.test.cjs
 
@@ -77,6 +89,23 @@ jobs:
 
   java-tests:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: aftersales_test
+          POSTGRES_PASSWORD: ci-local-test-only
+          POSTGRES_DB: business_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aftersales_test -d business_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      BUSINESS_DATABASE_URL: jdbc:postgresql://127.0.0.1:5432/business_test
+      POSTGRES_USER: aftersales_test
+      POSTGRES_PASSWORD: ci-local-test-only
+      RUN_POSTGRES_INTEGRATION: "true"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

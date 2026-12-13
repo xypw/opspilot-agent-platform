@@ -1,5 +1,6 @@
 """Reranker 契约与候选精排流程；具体模型可以独立替换。"""
 
+import math
 from typing import Protocol
 
 
@@ -16,6 +17,17 @@ class RerankerService(Protocol):
 
     def score(self, query: str, documents: list[str]) -> list[float]:
         """返回每个 query-document 对的相关性分数。"""
+
+
+LOCAL_PROMOTION_MARGIN = 0.50
+
+
+def promote_confident_head(candidates, ranked):
+    """Promote at most one candidate. A close vote keeps the RRF order."""
+    if len(ranked) < 2 or ranked[0]["rerank_score"] - ranked[1]["rerank_score"] < LOCAL_PROMOTION_MARGIN:
+        return list(candidates)
+    winner = ranked[0]
+    return [winner, *(row for row in candidates if row["chunk_id"] != winner["chunk_id"])]
 
 
 def rerank_candidates(
@@ -50,7 +62,11 @@ def rerank_candidates(
     for candidate, score in zip(candidates, scores):
         if not isinstance(score, (int, float)) or isinstance(score, bool):
             raise ValueError("Reranker 分数必须是数字")
+        if not math.isfinite(score):
+            raise RerankerUnavailableError("重排结果包含无效分数")
         results.append({**candidate, "rerank_score": float(score)})
 
     results.sort(key=lambda item: (-item["rerank_score"], item["chunk_id"]))
+    if getattr(service, "guard_promotion", False) is True:
+        return promote_confident_head(candidates, results)[:limit]
     return results[:limit]

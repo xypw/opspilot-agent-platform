@@ -4,6 +4,7 @@ import re
 
 from embedding_service import LocalEmbeddingService
 from keyword_search import keyword_search
+from knowledge_routing import lexical_query
 from reranker import RerankerService, rerank_candidates
 from vector_search import semantic_search
 
@@ -73,7 +74,7 @@ def hybrid_search(
         min_similarity=min_semantic_similarity,
     )
     semantic_results = admitted_semantic[:candidate_limit]
-    keyword_results = keyword_search(query, records, candidate_limit)
+    keyword_results = keyword_search(lexical_query(query), records, candidate_limit)
     if min_semantic_similarity is not None:
         admitted_ids = {result["chunk_id"] for result in admitted_semantic}
         keyword_results = [
