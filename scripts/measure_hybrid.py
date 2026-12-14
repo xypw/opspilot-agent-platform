@@ -109,4 +109,4 @@ if __name__ == "__main__":
     with args.output.open("x", encoding="utf8", newline="\n") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(json.dumps(report["metrics"]) if args.split=="dev" else "transfer measurement saved")
+    print(json.dumps(report["metrics"]))

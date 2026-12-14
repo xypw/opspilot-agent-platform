@@ -1,7 +1,6 @@
 """PostgreSQL/pgvector 持久化检索；两路召回均在数据库内限制候选数量。"""
 
 from collections.abc import Callable
-import logging
 import math
 
 import psycopg
@@ -10,14 +9,14 @@ from psycopg.types.json import Jsonb
 
 from database import create_database_connection
 from embedding_service import LocalEmbeddingService
-from hybrid_search import _has_exact_identifier_match, reciprocal_rank_fusion
+from hybrid_search import _has_exact_identifier_match, rank_fused, reciprocal_rank_fusion
 from keyword_search import search_terms
 from knowledge_routing import route_question, PREFIXES, lexical_query
-from reranker import RerankerService, RerankerUnavailableError, rerank_candidates
+from retrieval_focus import query_focus, semantic_query
+from reranker import RerankerService
 
 
 ConnectionFactory = Callable[[], psycopg.Connection]
-LOGGER = logging.getLogger(__name__)
 
 
 class DocumentIdConflictError(ValueError):
@@ -291,6 +290,7 @@ class PostgresVectorStore:
         self, query: str, limit: int = 3, *,
         min_semantic_similarity: float = 0.60,
         reranker: RerankerService | None = None,
+        use_focus: bool = True,
     ) -> list[dict]:
         """双路 SQL 召回 -> 语义准入 -> RRF -> 可选重排；不装载全库向量。
 
@@ -306,7 +306,8 @@ class PostgresVectorStore:
         route = route_question(query)
         if route.clarification:
             return []
-        vector = self._build_vector_literal(self.embedding_service.embed_query(query.strip()))
+        focus = query_focus(query) if use_focus else None
+        vector = self._build_vector_literal(self.embedding_service.embed_query(semantic_query(query, focus)))
         terms = sorted(search_terms(lexical_query(query)))
         candidate_limit = min(limit * 3, 100)
         fields = """
@@ -357,12 +358,7 @@ class PostgresVectorStore:
              [row for row in lexical if admitted(row, identifier_exception=True)]],
             limit=candidate_limit,
         )
-        ranked = fused[:limit]
-        if reranker is not None and fused:
-            try:
-                ranked = rerank_candidates(query, fused, reranker, limit)
-            except RerankerUnavailableError:
-                LOGGER.warning("持久化检索重排不可用，本次使用 RRF 排序")
+        ranked = rank_fused(query, fused, focus, reranker, limit)
         return [
             {**{key: value for key, value in row.items()
                 if key not in {"semantic_score", "keyword_score", "rrf_score", "rerank_score"}},

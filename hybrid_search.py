@@ -1,11 +1,13 @@
 """用 RRF 融合关键词检索与语义检索的排名。"""
 
+import logging
 import re
 
 from embedding_service import LocalEmbeddingService
 from keyword_search import keyword_search
 from knowledge_routing import lexical_query
-from reranker import RerankerService, rerank_candidates
+from retrieval_focus import Focus, prioritize, query_focus, semantic_query
+from reranker import RerankerService, RerankerUnavailableError, rerank_candidates
 from vector_search import semantic_search
 
 
@@ -58,6 +60,18 @@ def reciprocal_rank_fusion(
     return fused_results[:limit]
 
 
+def rank_fused(query: str, fused: list[dict], focus: Focus | None,
+               reranker: RerankerService | None, limit: int) -> list[dict]:
+    """Rank within the admitted pool; a scoring outage must not re-run either lane."""
+    ranked = fused
+    if reranker is not None and fused:
+        try:
+            ranked = rerank_candidates(query, fused, reranker, len(fused))
+        except RerankerUnavailableError:
+            logging.getLogger(__name__).warning("重排不可用，复用已召回的 RRF 候选")
+    return prioritize(ranked, focus, limit)
+
+
 def hybrid_search(
     query: str,
     records: list[dict],
@@ -66,11 +80,13 @@ def hybrid_search(
     reranker: RerankerService | None = None,
     *,
     min_semantic_similarity: float | None = None,
+    use_focus: bool = True,
 ) -> list[dict]:
     """低相似度候选拒答；完整业务标识符精确命中可例外。"""
     candidate_limit = limit * 3
+    focus = query_focus(query) if use_focus else None
     admitted_semantic = semantic_search(
-        query, records, service, max(candidate_limit, len(records)),
+        semantic_query(query, focus), records, service, max(candidate_limit, len(records)),
         min_similarity=min_semantic_similarity,
     )
     semantic_results = admitted_semantic[:candidate_limit]
@@ -86,6 +102,4 @@ def hybrid_search(
         [semantic_results, keyword_results],
         limit=candidate_limit,
     )
-    if reranker is None:
-        return fused_candidates[:limit]
-    return rerank_candidates(query, fused_candidates, reranker, limit)
+    return rank_fused(query, fused_candidates, focus, reranker, limit)

@@ -4,7 +4,6 @@
 PostgreSQL 全文检索和 pgvector 时，仍保持相同的返回结构。
 """
 
-import logging
 import math
 import os
 from pathlib import Path
@@ -20,7 +19,6 @@ from hybrid_search import hybrid_search
 from keyword_search import keyword_search
 from knowledge_routing import route_question, allowed_title, lexical_query
 from pgvector_store import DocumentIdConflictError, PostgresVectorStore
-from reranker import RerankerUnavailableError
 from siliconflow_reranker import build_configured_reranker
 from vector_store import InMemoryVectorStore
 
@@ -51,7 +49,6 @@ VECTOR_STORE = InMemoryVectorStore(LocalEmbeddingService())
 POSTGRES_VECTOR_STORE = PostgresVectorStore(VECTOR_STORE.embedding_service)
 # 本地模式只加载已缓存权重。重排不可用时保留 RRF 排名。
 RERANKER = build_configured_reranker()
-LOGGER = logging.getLogger(__name__)
 _REVIEW_LOCK = RLock()
 _PENDING_DOCUMENTS: dict[str, dict] = {}
 
@@ -259,25 +256,14 @@ def search_knowledge_candidates(
                              if allowed_title(record.get("title", ""), route)]
         if not published_records:
             return []
-        try:
-            hybrid_results = hybrid_search(
-                query,
-                published_records,
-                VECTOR_STORE.embedding_service,
-                candidate_limit,
-                reranker=RERANKER,
-                min_semantic_similarity=MIN_SEMANTIC_SIMILARITY,
-            )
-        except RerankerUnavailableError:
-            # 重排是“提升质量”的可选阶段，短暂故障不应该让整个知识问答接口失败。
-            LOGGER.warning("Reranker 暂不可用，本次检索降级为 RRF", exc_info=True)
-            hybrid_results = hybrid_search(
-                query,
-                published_records,
-                VECTOR_STORE.embedding_service,
-                candidate_limit,
-                min_semantic_similarity=MIN_SEMANTIC_SIMILARITY,
-            )
+        hybrid_results = hybrid_search(
+            query,
+            published_records,
+            VECTOR_STORE.embedding_service,
+            candidate_limit,
+            reranker=RERANKER,
+            min_semantic_similarity=MIN_SEMANTIC_SIMILARITY,
+        )
         return [
             {
                 **{

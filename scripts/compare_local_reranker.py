@@ -30,11 +30,11 @@ def evaluate_local(embedding, ranker, threshold, pg_store=None):
     for question, library, expected in labels:
         route = route_question(question)
         if pg_store is not None:
-            candidates = pg_store.search_hybrid(question, 9, min_semantic_similarity=threshold)
+            candidates = pg_store.search_hybrid(question, 9, min_semantic_similarity=threshold, use_focus=False)
         else:
             scope = [r for r in indexed if allowed_title(r["title"], route)]
             candidates = [] if route.clarification else hybrid_search(
-                question, scope, embedding, limit=9, min_semantic_similarity=threshold)
+                question, scope, embedding, limit=9, min_semantic_similarity=threshold, use_focus=False)
         reranked = rerank_candidates(question, candidates, RawScores(ranker), limit=3)
         guarded = promote_confident_head(candidates, reranked)[:3]
         rows.append(dict(question=question, library=library, expected=expected,

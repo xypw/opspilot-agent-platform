@@ -51,8 +51,8 @@ def allowed_title(title: str, route: Route) -> bool:
     return not route.library or not title.startswith(PREFIXES) or title.startswith(f"【{route.library}】")
 
 
-# Query expansion is lexical only. Never add guessed facts to the user question,
-# vector request, reranker input, evidence checks or model messages.
+# These hints are lexical only. Attribute-based embedding hints live in
+# retrieval_focus. Keep both out of policy checks and model messages.
 _LEXICAL_HINTS = {
     "物流": ((r"多久|何时|几天", "配送 时效"), (r"哪|进度", "包裹 位置"),
            (r"损坏|损毁", "破损"), (r"不更新|没动", "停滞")),
