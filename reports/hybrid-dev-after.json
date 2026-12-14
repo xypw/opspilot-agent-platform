@@ -1,0 +1,1241 @@
+{
+  "metrics": {
+    "cases": 120,
+    "empty": 0,
+    "missing_from_candidates": 0,
+    "hit_at_1": 120,
+    "hit_at_3": 120,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 1.0
+  },
+  "rows": [
+    {
+      "question": "订单怎么取消",
+      "expected": "doc-00",
+      "hits": [
+        "doc-00"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "未发货订单能取消吗",
+      "expected": "doc-00",
+      "hits": [
+        "doc-00",
+        "doc-01"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "想撤销订单",
+      "expected": "doc-00",
+      "hits": [
+        "doc-00",
+        "doc-01",
+        "doc-03"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "取消订单进度在哪看",
+      "expected": "doc-00",
+      "hits": [
+        "doc-00",
+        "doc-03",
+        "doc-05"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "怎么修改订单地址",
+      "expected": "doc-01",
+      "hits": [
+        "doc-01"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单收货地址填错了",
+      "expected": "doc-01",
+      "hits": [
+        "doc-01",
+        "doc-00",
+        "doc-03"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "修改地址入口在哪",
+      "expected": "doc-01",
+      "hits": [
+        "doc-01"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单地址还能改吗",
+      "expected": "doc-01",
+      "hits": [
+        "doc-01",
+        "doc-00"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单付款时间怎么看",
+      "expected": "doc-02",
+      "hits": [
+        "doc-02",
+        "doc-05"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "查支付方式",
+      "expected": "doc-02",
+      "hits": [
+        "doc-02",
+        "doc-04"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "查订单详情",
+      "expected": "doc-02",
+      "hits": [
+        "doc-02",
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "付款记录在哪里",
+      "expected": "doc-02",
+      "hits": [
+        "doc-02",
+        "doc-04"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "怎么查订单号",
+      "expected": "doc-03",
+      "hits": [
+        "doc-03",
+        "doc-05"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "下单记录在哪",
+      "expected": "doc-03",
+      "hits": [
+        "doc-03",
+        "doc-05"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单列表找不到",
+      "expected": "doc-03",
+      "hits": [
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "我下单后去哪里查询",
+      "expected": "doc-03",
+      "hits": [
+        "doc-03",
+        "doc-00",
+        "doc-05"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "付款失败怎么办",
+      "expected": "doc-04",
+      "hits": [
+        "doc-04"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "支付异常扣款了",
+      "expected": "doc-04",
+      "hits": [
+        "doc-04"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "支付失败如何重试",
+      "expected": "doc-04",
+      "hits": [
+        "doc-04"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单付款失败怎么处理",
+      "expected": "doc-04",
+      "hits": [
+        "doc-04",
+        "doc-02"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单完成了怎么看状态",
+      "expected": "doc-05",
+      "hits": [
+        "doc-05",
+        "doc-03"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "下单状态查询",
+      "expected": "doc-05",
+      "hits": [
+        "doc-05",
+        "doc-03"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "如何查看交易状态",
+      "expected": "doc-05",
+      "hits": [
+        "doc-05"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "我的订单显示什么状态",
+      "expected": "doc-05",
+      "hits": [
+        "doc-05",
+        "doc-02",
+        "doc-03"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "订单快递单号在哪",
+      "expected": "doc-06",
+      "hits": [
+        "doc-06",
+        "doc-08"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "查看运单编号",
+      "expected": "doc-06",
+      "hits": [
+        "doc-06",
+        "doc-08",
+        "doc-09",
+        "doc-11"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "物流单号怎么查",
+      "expected": "doc-06",
+      "hits": [
+        "doc-06",
+        "doc-08",
+        "doc-09",
+        "doc-11"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "订单物流详情",
+      "expected": "doc-06",
+      "hits": [
+        "doc-06",
+        "doc-08",
+        "doc-11"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "订单配送时效",
+      "expected": "doc-07",
+      "hits": [
+        "doc-07"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "多久送达",
+      "expected": "doc-07",
+      "hits": [
+        "doc-07"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "发货后几天到货",
+      "expected": "doc-07",
+      "hits": [
+        "doc-07",
+        "doc-08"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "配送要多久",
+      "expected": "doc-07",
+      "hits": [
+        "doc-07"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单到哪了",
+      "expected": "doc-08",
+      "hits": [
+        "doc-08",
+        "doc-10",
+        "doc-06"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "包裹在哪里",
+      "expected": "doc-08",
+      "hits": [
+        "doc-08"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "物流怎么查",
+      "expected": "doc-08",
+      "hits": [
+        "doc-08",
+        "doc-06",
+        "doc-10",
+        "doc-11"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "快递到哪了",
+      "expected": "doc-08",
+      "hits": [
+        "doc-08",
+        "doc-06"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单签收异常",
+      "expected": "doc-09",
+      "hits": [
+        "doc-09"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "快递显示已签收",
+      "expected": "doc-09",
+      "hits": [
+        "doc-09",
+        "doc-11"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "签收了没收到",
+      "expected": "doc-09",
+      "hits": [
+        "doc-09"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "签收状态错了怎么办",
+      "expected": "doc-09",
+      "hits": [
+        "doc-09"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "包裹破损了",
+      "expected": "doc-10",
+      "hits": [
+        "doc-10"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "快递损坏怎么处理",
+      "expected": "doc-10",
+      "hits": [
+        "doc-10"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "物流凭证有哪些",
+      "expected": "doc-10",
+      "hits": [
+        "doc-10",
+        "doc-08",
+        "doc-06"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "配送中包裹坏了",
+      "expected": "doc-10",
+      "hits": [
+        "doc-10"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "快递一直没动",
+      "expected": "doc-11",
+      "hits": [
+        "doc-11",
+        "doc-06"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "物流停滞怎么办",
+      "expected": "doc-11",
+      "hits": [
+        "doc-11",
+        "doc-06",
+        "doc-10"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "运输进度怎么查",
+      "expected": "doc-11",
+      "hits": [
+        "doc-11",
+        "doc-08",
+        "doc-06"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "订单物流不更新",
+      "expected": "doc-11",
+      "hits": [
+        "doc-11",
+        "doc-08",
+        "doc-06",
+        "doc-09",
+        "doc-10"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "订单退款多久到账",
+      "expected": "doc-12",
+      "hits": [
+        "doc-12",
+        "doc-13",
+        "doc-14",
+        "doc-17"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "退款时间怎么算",
+      "expected": "doc-12",
+      "hits": [
+        "doc-12",
+        "doc-14",
+        "doc-13",
+        "doc-15",
+        "doc-17"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "钱什么时候退",
+      "expected": "doc-12",
+      "hits": [
+        "doc-12",
+        "doc-13",
+        "doc-17",
+        "doc-14",
+        "doc-15"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "款项返还到哪里",
+      "expected": "doc-12",
+      "hits": [
+        "doc-12"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "退款退到哪个账户",
+      "expected": "doc-13",
+      "hits": [
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-14",
+        "doc-15"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "退款会退到哪里",
+      "expected": "doc-13",
+      "hits": [
+        "doc-13",
+        "doc-12",
+        "doc-14",
+        "doc-17",
+        "doc-15",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "支付后退款渠道",
+      "expected": "doc-13",
+      "hits": [
+        "doc-13",
+        "doc-12",
+        "doc-16",
+        "doc-17",
+        "doc-14",
+        "doc-15"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "能退回款项到银行卡吗",
+      "expected": "doc-13",
+      "hits": [
+        "doc-13",
+        "doc-12",
+        "doc-14",
+        "doc-15",
+        "doc-17",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "订单怎么退款",
+      "expected": "doc-14",
+      "hits": [
+        "doc-14",
+        "doc-15",
+        "doc-13",
+        "doc-17",
+        "doc-12",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "发起退款申请",
+      "expected": "doc-14",
+      "hits": [
+        "doc-14",
+        "doc-15",
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "请问如何退钱",
+      "expected": "doc-14",
+      "hits": [
+        "doc-14",
+        "doc-15",
+        "doc-13",
+        "doc-17",
+        "doc-12",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "退款入口在哪",
+      "expected": "doc-14",
+      "hits": [
+        "doc-14",
+        "doc-12",
+        "doc-13",
+        "doc-17",
+        "doc-15",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "可以取消退款吗",
+      "expected": "doc-15",
+      "hits": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-12",
+        "doc-16",
+        "doc-17"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "退款申请怎么撤销",
+      "expected": "doc-15",
+      "hits": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "订单如何取消退款",
+      "expected": "doc-15",
+      "hits": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "不想退款怎么办",
+      "expected": "doc-15",
+      "hits": [
+        "doc-15",
+        "doc-14",
+        "doc-13",
+        "doc-12",
+        "doc-17",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "退款失败怎么办",
+      "expected": "doc-16",
+      "hits": [
+        "doc-16",
+        "doc-15",
+        "doc-14",
+        "doc-17",
+        "doc-12",
+        "doc-13"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "返款失败",
+      "expected": "doc-16",
+      "hits": [
+        "doc-16",
+        "doc-12",
+        "doc-15",
+        "doc-13",
+        "doc-14",
+        "doc-17"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "支付后退款失败怎么办",
+      "expected": "doc-16",
+      "hits": [
+        "doc-16",
+        "doc-13",
+        "doc-15",
+        "doc-14",
+        "doc-17",
+        "doc-12"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "退款失败可以重试吗",
+      "expected": "doc-16",
+      "hits": [
+        "doc-16",
+        "doc-15",
+        "doc-12",
+        "doc-17",
+        "doc-14",
+        "doc-13"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "查退款进度",
+      "expected": "doc-17",
+      "hits": [
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-14",
+        "doc-15",
+        "doc-16"
+      ],
+      "scored": 6
+    },
+    {
+      "question": "退款进展怎么看",
+      "expected": "doc-17",
+      "hits": [
+        "doc-17",
+        "doc-12",
+        "doc-14",
+        "doc-13"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "查订单退款状态",
+      "expected": "doc-17",
+      "hits": [
+        "doc-17",
+        "doc-14",
+        "doc-12",
+        "doc-13",
+        "doc-15"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "退钱进度在哪",
+      "expected": "doc-17",
+      "hits": [
+        "doc-17",
+        "doc-12",
+        "doc-13",
+        "doc-14"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "订单退货条件",
+      "expected": "doc-18",
+      "hits": [
+        "doc-18",
+        "doc-21",
+        "doc-19",
+        "doc-22",
+        "doc-23"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "商品能退吗",
+      "expected": "doc-18",
+      "hits": [
+        "doc-18",
+        "doc-22",
+        "doc-19",
+        "doc-23",
+        "doc-21"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "无理由需要什么条件",
+      "expected": "doc-18",
+      "hits": [
+        "doc-18",
+        "doc-22"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "退货有什么要求",
+      "expected": "doc-18",
+      "hits": [
+        "doc-18"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "退货寄回地址",
+      "expected": "doc-19",
+      "hits": [
+        "doc-19",
+        "doc-21",
+        "doc-22",
+        "doc-18",
+        "doc-23"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "订单退货地址在哪",
+      "expected": "doc-19",
+      "hits": [
+        "doc-19",
+        "doc-21"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "货物寄回哪里",
+      "expected": "doc-19",
+      "hits": [
+        "doc-19",
+        "doc-21"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "退回商品地址怎么查",
+      "expected": "doc-19",
+      "hits": [
+        "doc-19",
+        "doc-22",
+        "doc-21"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "谁承担退货运费",
+      "expected": "doc-20",
+      "hits": [
+        "doc-20",
+        "doc-23"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "快递寄回费用",
+      "expected": "doc-20",
+      "hits": [
+        "doc-20",
+        "doc-19",
+        "doc-21",
+        "doc-23"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "退回运费谁出",
+      "expected": "doc-20",
+      "hits": [
+        "doc-20",
+        "doc-21",
+        "doc-19",
+        "doc-23"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "退换货邮费怎么算",
+      "expected": "doc-20",
+      "hits": [
+        "doc-20",
+        "doc-21",
+        "doc-23",
+        "doc-19"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "退货怎么填写运单号",
+      "expected": "doc-21",
+      "hits": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "寄回后填快递单号",
+      "expected": "doc-21",
+      "hits": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "退货物流怎么填",
+      "expected": "doc-21",
+      "hits": [
+        "doc-21",
+        "doc-19"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单退货单号在哪填",
+      "expected": "doc-21",
+      "hits": [
+        "doc-21",
+        "doc-19",
+        "doc-23"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "商品质量问题怎么退换",
+      "expected": "doc-22",
+      "hits": [
+        "doc-22",
+        "doc-18"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "商品坏了能退吗",
+      "expected": "doc-22",
+      "hits": [
+        "doc-22",
+        "doc-18",
+        "doc-19"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "申请换货",
+      "expected": "doc-22",
+      "hits": [
+        "doc-22",
+        "doc-19",
+        "doc-18"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "退换货申请材料",
+      "expected": "doc-22",
+      "hits": [
+        "doc-22",
+        "doc-19",
+        "doc-18"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "签收后多久可以退货",
+      "expected": "doc-23",
+      "hits": [
+        "doc-23",
+        "doc-18",
+        "doc-21",
+        "doc-19",
+        "doc-22"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "退货期限怎么算",
+      "expected": "doc-23",
+      "hits": [
+        "doc-23",
+        "doc-19",
+        "doc-21",
+        "doc-20"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "商品收到几天能退",
+      "expected": "doc-23",
+      "hits": [
+        "doc-23",
+        "doc-18",
+        "doc-22",
+        "doc-19",
+        "doc-21"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "无理由期限多少天",
+      "expected": "doc-23",
+      "hits": [
+        "doc-23",
+        "doc-18"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "发票抬头怎么写",
+      "expected": "doc-24",
+      "hits": [
+        "doc-24"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单开票税号",
+      "expected": "doc-24",
+      "hits": [
+        "doc-24",
+        "doc-25",
+        "doc-29"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "抬头能改吗",
+      "expected": "doc-24",
+      "hits": [
+        "doc-24"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "税号填错怎么办",
+      "expected": "doc-24",
+      "hits": [
+        "doc-24"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单开票条件",
+      "expected": "doc-25",
+      "hits": [
+        "doc-25",
+        "doc-29",
+        "doc-27",
+        "doc-28",
+        "doc-26"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "如何开票",
+      "expected": "doc-25",
+      "hits": [
+        "doc-25",
+        "doc-29",
+        "doc-26",
+        "doc-28",
+        "doc-27"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "电子发票申请入口",
+      "expected": "doc-25",
+      "hits": [
+        "doc-25",
+        "doc-29",
+        "doc-27",
+        "doc-26"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "票据怎么申请",
+      "expected": "doc-25",
+      "hits": [
+        "doc-25",
+        "doc-29",
+        "doc-26",
+        "doc-27",
+        "doc-28"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "发票发送到哪",
+      "expected": "doc-26",
+      "hits": [
+        "doc-26",
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "发票邮箱怎么填",
+      "expected": "doc-26",
+      "hits": [
+        "doc-26",
+        "doc-27"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "收票邮箱错了",
+      "expected": "doc-26",
+      "hits": [
+        "doc-26",
+        "doc-28",
+        "doc-01"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "开票后邮件在哪里",
+      "expected": "doc-26",
+      "hits": [
+        "doc-26",
+        "doc-25",
+        "doc-28",
+        "doc-27",
+        "doc-29"
+      ],
+      "scored": 5
+    },
+    {
+      "question": "订单发票下载",
+      "expected": "doc-27",
+      "hits": [
+        "doc-27",
+        "doc-25",
+        "doc-29",
+        "doc-26"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "票据下载入口",
+      "expected": "doc-27",
+      "hits": [
+        "doc-27",
+        "doc-25",
+        "doc-26",
+        "doc-29"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "发票在哪下载",
+      "expected": "doc-27",
+      "hits": [
+        "doc-27",
+        "doc-25",
+        "doc-26"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "怎么保存电子发票",
+      "expected": "doc-27",
+      "hits": [
+        "doc-27",
+        "doc-25",
+        "doc-26"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "开票失败怎么办",
+      "expected": "doc-28",
+      "hits": [
+        "doc-28"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "发票信息有误",
+      "expected": "doc-28",
+      "hits": [
+        "doc-28",
+        "doc-25",
+        "doc-29"
+      ],
+      "scored": 3
+    },
+    {
+      "question": "开票异常如何处理",
+      "expected": "doc-28",
+      "hits": [
+        "doc-28"
+      ],
+      "scored": 1
+    },
+    {
+      "question": "订单开票失败",
+      "expected": "doc-28",
+      "hits": [
+        "doc-28",
+        "doc-25",
+        "doc-27",
+        "doc-29"
+      ],
+      "scored": 4
+    },
+    {
+      "question": "查开票进度",
+      "expected": "doc-29",
+      "hits": [
+        "doc-29",
+        "doc-28"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "订单发票状态",
+      "expected": "doc-29",
+      "hits": [
+        "doc-29",
+        "doc-25"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "开票多久完成",
+      "expected": "doc-29",
+      "hits": [
+        "doc-29",
+        "doc-25"
+      ],
+      "scored": 2
+    },
+    {
+      "question": "发票申请怎么查进度",
+      "expected": "doc-29",
+      "hits": [
+        "doc-29",
+        "doc-28"
+      ],
+      "scored": 2
+    }
+  ],
+  "split": "dev",
+  "backend": "postgres",
+  "limit": 9,
+  "min_cosine": 0.6,
+  "corpus_sha256": "ae47c3afdb56dfc5bba935a406dbab1e36d9571f4e604c3cdd1f434e08a0ba45",
+  "split_sha256": "ae47c3afdb56dfc5bba935a406dbab1e36d9571f4e604c3cdd1f434e08a0ba45",
+  "weights": {
+    "model_optimized.onnx": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+    "flashrank-MultiBERT-L12_Q.onnx": "ff24c4abf96a982ce24b021bab80d9d8a1c3c2ba6926fb41e372a9be1d8cba9b",
+    "vocab.txt": "87b44292b452f6c05afa49b2e488e7eedf79ea4f4c39db6f2f4b37764228ef3f",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "config.json": "b32201ee1c654b59f4c97b2139286edcae9cce525217c6d2131425fa50161946"
+  }
+}

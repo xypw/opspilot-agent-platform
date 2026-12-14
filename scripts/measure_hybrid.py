@@ -57,12 +57,12 @@ class MonitoredRanker(LocalReranker):
         return values
 
 
-def measure(split, embedding, ranker, corpus, store):
+def measure(split, embedding, ranker, corpus, store, use_focus):
     expected, _ = labels(split)
     rows = []
     for question in expected:
         ranker.scored = 0
-        options = dict(limit=LIMIT, min_semantic_similarity=THRESHOLD, reranker=ranker)
+        options = dict(limit=LIMIT, min_semantic_similarity=THRESHOLD, reranker=ranker, use_focus=use_focus)
         if store is not None:
             results = store.search_hybrid(question, **options)
         else:
@@ -77,7 +77,7 @@ def measure(split, embedding, ranker, corpus, store):
     return {"metrics":summarize(rows), "rows":rows}
 
 
-def run(split, postgres):
+def run(split, postgres, *, use_focus=True):
     base = Path(setting("MEMORY_EMBEDDING_PATH") or ROOT/".models/memory-bge")
     rerank_dir = Path(setting("LOCAL_RERANKER_PATH") or DEFAULT_DIR)
     service = LocalEmbeddingService(model=cached_embedder(str(base)))
@@ -85,9 +85,9 @@ def run(split, postgres):
     corpus, _ = corpus_and_labels()
     if postgres:
         with database(corpus, service) as store:
-            report = measure(split, service, ranker, corpus, store)
+            report = measure(split, service, ranker, corpus, store, use_focus)
     else:
-        report = measure(split, service, ranker, attach_embeddings(corpus, service), None)
+        report = measure(split, service, ranker, attach_embeddings(corpus, service), None, use_focus)
     report.update(split=split, backend="postgres" if postgres else "memory",
                   limit=LIMIT, min_cosine=THRESHOLD, corpus_sha256=normalized_hash("routing_fixtures.tsv"),
                   split_sha256=normalized_hash("routing_fixtures.tsv" if split=="dev" else "routing_transfer.tsv"),
@@ -101,11 +101,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev","transfer"], required=True)
     parser.add_argument("--postgres",action="store_true")
+    parser.add_argument("--baseline", action="store_true", help="reproduce the pre-focus baseline")
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("choose a new output path")
-    report = run(args.split, args.postgres)
+    report = run(args.split, args.postgres, use_focus=not args.baseline)
     with args.output.open("x", encoding="utf8", newline="\n") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
         f.write("\n")

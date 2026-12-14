@@ -75,6 +75,10 @@ def query_focus(query: str) -> Focus | None:
     # No rewriting of identifiers, long contextual messages or mixed intents.
     if len(query) > 96 or re.search(r"[a-zA-Z0-9_-]|[；;。]|以及|同时|或者|还是|另外|并且|不考虑|无需|除外", query):
         return None
+    # A negated action must not turn into positive search advice. For contrastive
+    # or compound requests leave both the embedding and ranking untouched.
+    if re.search(r"不(?:要|用|必|想|打算|需要)(?:再)?(?:取消|撤销|撤回|下载|寄回)|而是|[，,]?(?:只想|只查|仅查|改查)", query):
+        return None
     topic = route_question(query).library
     for pattern, keywords, anchors in _FIELDS.get(topic, ()):
         if re.search(pattern, query):

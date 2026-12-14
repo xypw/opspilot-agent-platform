@@ -57,6 +57,7 @@ jobs:
           python -X utf8 -m scripts.verify_routing > "$RUNNER_TEMP/routes.json"
           python -X utf8 -m scripts.replay_local_cases
           python -X utf8 -m scripts.check_retrieval_report
+          python -X utf8 -m scripts.check_hybrid_pair
           python -X utf8 -m scripts.replay_evidence > "$RUNNER_TEMP/evidence.json"
 
       - name: Verify pgvector retrieval and publication in disposable schemas

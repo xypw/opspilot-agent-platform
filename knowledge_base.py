@@ -271,7 +271,7 @@ def search_knowledge_candidates(
                     for key, value in result.items()
                     if key not in {"semantic_score", "keyword_score", "rrf_score", "rerank_score"}
                 },
-                # 有精排分数就代表最终排序由模型决定；否则使用融合分数。
+                # 分数来自重排或 RRF 阶段，属性分组后不保证单调，不能作为答案置信度。
                 "score": result.get("rerank_score", result["rrf_score"]),
             }
             for result in hybrid_results

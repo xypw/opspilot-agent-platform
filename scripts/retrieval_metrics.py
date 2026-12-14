@@ -1,6 +1,5 @@
 from hashlib import sha256
 from pathlib import Path
-import json
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "evaluation_data"

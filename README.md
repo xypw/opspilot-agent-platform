@@ -1,6 +1,6 @@
 # 电商售后智能助手
 
-[检索与回放实验](docs/route-replay.md) · [逐题检索结果](reports/postgres-rerank-comparison.json) · [联合查询轨迹](reports/local-trace-plan.ndjson) · [引用回归](reports/evidence-graph-replay.json)
+[检索与回放实验](docs/route-replay.md) · [检索优化对照](docs/attribute-retrieval.md) · [联合查询轨迹](reports/local-trace-plan.ndjson) · [引用回归](reports/evidence-graph-replay.json)
 
 Docker Compose 默认使用本地模型；等待提示、异常响应、失败重试及政策单例验证见 [本地修复报告](reports/local-model-bugfix-20261022.md) 与 [运行说明](docs/local-model-runtime.md)。一条真实政策任务已通过但耗时约64秒，不代表通用效果或速度达标。历史账号/云端429记录及 [持久化链路](reports/persistent-stack-20261021.md) 保留，不混写评测口径。
 
@@ -13,9 +13,10 @@ Python 服务负责 PDF 入库、检索、证据复核、引用及受控业务 A
 
 ## 快速核对结果
 
-用下列命令从已提交的合成问题标签和逐题排名重算命中数、Recall@3、MRR@3。第一条命令只需 Python 标准库。
+用下列命令从已提交的合成问题标签和逐题排名重算命中数、Recall@3、MRR@3。前两条命令只需 Python 标准库。
 
 ```sh
+python -X utf8 -m scripts.check_hybrid_pair
 python -m scripts.check_retrieval_report
 # 安装 requirements.txt 后可在没有模型密钥、数据库和 Docker 的情况下重放
 python -X utf8 -m scripts.replay_local_cases
@@ -23,7 +24,7 @@ python -X utf8 -m scripts.replay_evidence
 python -X utf8 -m scripts.verify_routing
 ```
 
-120 条合成开发问法中，PostgreSQL 双路召回经 RRF 融合后首条命中 95 条。直接采用重排模型顺序只命中 90 条。只在第一名与第二名分差至少为 0.50 时提升首条候选，命中 97 条，Recall@3 仍为 90%。分差在这批开发样本上选择，尚未在独立数据集上验证。
+在 30 个售后短文档上，通过咨询属性改写向量查询，对已入选候选做稳定分组。120 条合成开发问法的首条命中从 **97 提升至 120**，另 30 条预先固定的同语料改写问法从 **20 提升至 25**。开发集参与了规则设计，两个数字都只衡量检索排名。参见[前后对照、5 个剩余失败和复现步骤](docs/attribute-retrieval.md)。
 
 ## 业务问题
 
@@ -233,7 +234,7 @@ mvn -B -ntp test
 - [会话上下文管理](docs/conversation-context.md)：近期对话、带来源的抽取摘要、本人当前会话的 BGE 持久语义召回、Qwen 文本 token 计数和历史分页；不继承历史确认。已完成[本机部署与校准](reports/context-validation-20261024.md)，保留图片估算偏差与失败记录，不宣称摘要无损或端到端模型成功率。
 
 - 这是使用虚构数据的可复现个人项目，不宣称生产用户、线上流量或商业收益。
-- 持久化混合检索、事务和审批链路已有本机验收；本轮使用固定向量、重排测试替身及模拟模型验证工程行为，没有新增真实模型或真实重排效果指标。
+- 持久化混合检索、事务和审批链路已有本机验收；固定向量与模拟服务用于工程回归，真实本地检索实验见[检索优化对照](docs/attribute-retrieval.md)。
 - 三态规则只负责便宜且可解释的前置分流；真实模式的语义审查仍受模型质量、限流和测试集规模影响，不能视为通用事实正确性保证。
 - 当前支持普通用户自助注册、自动登录和归属演示订单；管理员可查看用户与启停账号，禁用撤销会话。管理员身份仅由本机维护配置，不能通过注册选择角色；未提供邮箱/手机验证、密码找回或企业OAuth/OIDC。自动清理、集中式可观测性和更大规模真实模型评测仍属后续工作。详见[账号与图片问答说明](docs/customer-portal-and-vision.md)。
 

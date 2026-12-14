@@ -28,6 +28,7 @@ class RetrievalFocusTests(unittest.TestCase):
 
     def test_no_change_for_identifiers_ambiguous_general_or_multi_intent_prompts(self):
         for question in ("退款还是物流？","退款失败 PAYMENT_207","O-2001 的退货运费","今晚吃什么",
+                         "退款不想撤销，只查进度", "发票不要下载",
                          "怎么开票，同时想退款","退货费用"+"如何"*60):
             self.assertIsNone(query_focus(question))
             self.assertEqual(semantic_query(question,query_focus(question)),question)
